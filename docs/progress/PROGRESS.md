@@ -23,3 +23,10 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
   0 RAGTruth source pairs at Jaccard >= 0.8.
 - Found and fixed: `.gitignore` hid evals/data/ (commit 6b34a25 is incomplete). Report:
   docs/progress/reports/phase-2.md.
+
+## 2026-11-24 — P3 code done; blocked on free RAM
+
+- Ingestion, hybrid retrieval, Compose services, migration; generator client and claim splitter.
+  Tests pass at 191ec44.
+- The first retrieval run was refused and then aborted by the memory guard (0.318 GiB free).
+  Stopped to ask the owner to free RAM. Report: docs/progress/reports/phase-3-blocked.md.

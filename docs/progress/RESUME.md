@@ -4,10 +4,10 @@ Any new session reads this file, then [PROGRESS.md](PROGRESS.md) and [TASKS.md](
 
 | Item | Value |
 |---|---|
-| Current phase | P3 (ingestion and hybrid retrieval) |
-| Last verified commit | d161a8a (splits frozen; hooks passed) |
-| Running now | nothing |
-| Next | P3: Postgres + pgvector schema, chunker, embeddings, hybrid retrieval, recall@k/MRR on SQuAD calibration |
+| Current phase | P3 (BLOCKED on free RAM; see reports/phase-3-blocked.md) |
+| Last verified commit | 191ec44 (62 unit + 2 integration tests pass) |
+| Running now | nothing. Docker services groundcheck-postgres-1 and groundcheck-redis-1 are up |
+| Next | After RAM is freed: `bash scripts/tasks.sh retrieval-eval` (calibration), then P4 cost measurement (CPU vs GPU ADR) |
 
 ## Standing rules (short form; the full brief is the owner's prompt)
 
