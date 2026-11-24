@@ -50,6 +50,8 @@ select = ["E", "F", "I", "UP", "B", "S", "C4", "SIM", "RUF"]
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106", "S603"]
 "../evals/tests/**" = ["S101", "S105", "S106", "S603"]
+# Seeded random.Random is used for reproducible splits, not for security.
+"../evals/**" = ["S311"]
 
 [tool.mypy]
 python_version = "3.12"
