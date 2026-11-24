@@ -1,0 +1,12 @@
+SQuAD 2.0 split counts: {"calibration": {"articles": 18, "paragraphs": 644, "questions": 6168, "answerable": 3169, "unanswerable": 2999}, "test": {"articles": 17, "paragraphs": 560, "questions": 5705, "answerable": 2759, "unanswerable": 2946}}
+SQuAD paragraphs, calibration vs test: 0 pairs {}
+SQuAD questions, calibration vs test, exact: 1 pairs
+RAGTruth counts: {"cal": {"sources": 225, "responses": 1350}, "test": {"sources": 225, "responses": 1350}, "train_sources": {"sources": 2515, "responses": -1}}
+RAGTruth sources across train/cal/test: 0 pairs {}
+--- inspection (2026-11-24, same data, run interactively)
+SQuAD exact duplicate question: calibration Southern_California 'What is the population of Los Angeles?' | test Fresno,_California 'What is the population of Los Angeles?'
+  Same text in two articles with different retrieval pools; kept (not a leak). See ADR-0005.
+RAGTruth sensitivity, same check at lower Jaccard thresholds:
+  >= 0.5: 0 pairs
+  >= 0.3: 4 pairs (rt-cal~rt-train near: 2, rt-test~rt-train near: 2), Jaccard 0.4286, 0.4304, 0.4179, 0.3171
+  The check finds partial overlaps, so the 0 at >= 0.8 is not a blind spot.

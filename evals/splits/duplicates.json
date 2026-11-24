@@ -1,0 +1,17 @@
+{
+ "seed": 20261124,
+ "near_threshold": 0.8,
+ "shingle_words": 5,
+ "squad_paragraphs": [],
+ "squad_questions_exact": [
+  {
+   "split_a": "calibration",
+   "id_a": "5705e63175f01819005e7721",
+   "split_b": "test",
+   "id_b": "5a7b054521c2de001afe9cce",
+   "kind": "exact",
+   "jaccard": 1.0
+  }
+ ],
+ "ragtruth_sources": []
+}
