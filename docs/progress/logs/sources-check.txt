@@ -1,0 +1,46 @@
+checked_utc=2026-11-24T16:25:03+00:00
+--- papers (status, final url, title)
+200 https://arxiv.org/abs/2402.10978 | [2402.10978] Language Models with Conformal Factuality Guarantees
+200 https://arxiv.org/abs/2110.01052 | [2110.01052] Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control
+200 https://arxiv.org/abs/2208.02814 | [2208.02814] Conformal Risk Control
+200 https://arxiv.org/abs/2306.10193 | [2306.10193] Conformal Language Modeling
+200 https://aclanthology.org/2020.acl-main.503/ | Selective Question Answering under Domain Shift - ACL Anthology
+200 https://arxiv.org/abs/2405.01563 | [2405.01563] Mitigating LLM Hallucinations via Conformal Abstention
+200 https://arxiv.org/abs/2406.09714 | [2406.09714] Large language model validity via enhanced conformal prediction methods
+200 https://aclanthology.org/2024.naacl-long.210/ | TRAQ: Trustworthy Retrieval Augmented Question Answering via Conformal Prediction - ACL Anthology
+200 https://arxiv.org/abs/2402.03181 | [2402.03181] C-RAG: Certified Generation Risks for Retrieval-Augmented Language Models
+200 https://aclanthology.org/2023.emnlp-main.741/ | FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation - ACL Anthology
+200 https://aclanthology.org/2023.emnlp-main.557/ | SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models - ACL Anthology
+200 https://aclanthology.org/2024.acl-long.585/ | RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models - ACL Anthology
+200 https://arxiv.org/abs/2502.17125 | [2502.17125] LettuceDetect: A Hallucination Detection Framework for RAG Applications
+200 https://arxiv.org/abs/2506.20978 | [2506.20978] Response Quality Assessment for Retrieval-Augmented Generation via Conditional Conformal Factuality
+200 https://openreview.net/challenge?redirect=%2Fforum%3Fid%3DBYVo4s8AcE | Verifying your browser | OpenReview | UNVERIFIED: bot check, no content
+200 https://arxiv.org/abs/2603.16817 | [2603.16817] Is Conformal Factuality for RAG-based LLMs Robust? Novel Metrics and Systematic Insights
+200 https://arxiv.org/abs/2609.38222 | [2609.38222] Conformal Factuality Control for Multi-Hop Retrieval-Augmented Generation
+200 https://arxiv.org/abs/2610.34872 | [2610.34872] Adaptive Retrieval, Selective Answers: Evaluating Conformal Factuality in Agentic RAG
+200 https://proceedings.mlr.press/v306/jiang26f.html | CiteGuard: Conformal False-Discovery Control for Faithful Retrieval-Augmented Generation
+200 https://arxiv.org/abs/2512.15068 | [2512.15068] The Semantic Illusion: Certified Limits of Embedding-Based Hallucination Detection in RAG Systems
+200 https://arxiv.org/abs/2605.20084 | [2605.20084] BalanceRAG: Joint Risk Calibration for Cascaded Retrieval-Augmented Generation
+200 https://arxiv.org/abs/2608.17994 | [2608.17994] Judge, Retrieve, or Abstain: Uncertainty-Guarded LLM Judging with Provable Risk Guarantees
+200 https://arxiv.org/abs/2510.10193 | [2510.10193] SAFER: Risk-Constrained Sample-then-Filter in Large Language Models
+200 https://arxiv.org/abs/2607.08456 | [2607.08456] Two Axes of LLM Abstention: Answer Correctness and Question Answerability
+200 https://arxiv.org/abs/2509.07475 | [2509.07475] HALT-RAG: A Task-Adaptable Framework for Hallucination Detection with Calibrated NLI Ensembles and Abstention
+200 https://arxiv.org/abs/2511.17908 | [2511.17908] Principled Context Engineering for RAG: Statistical Guarantees via Conformal Prediction
+--- Hugging Face models (id, sha, lastModified, cardData.license, gated)
+vectara/hallucination_evaluation_model sha=de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8 modified=2026-10-06T18:53:37.000Z license=apache-2.0 gated=False
+KRLabsOrg/tinylettuce-ettin-17m-en sha=358bde44e672cc11d838f1de1c1bda140109385b modified=2025-09-01T23:17:33.000Z license=mit gated=False
+KRLabsOrg/tinylettuce-ettin-32m-en sha=6de4fce44172c405f661093726700a43055ee94e modified=2025-08-31T11:38:02.000Z license=mit gated=False
+KRLabsOrg/tinylettuce-ettin-68m-en sha=b4600806974fd5ad5808972f611e7f0a130bbde0 modified=2025-09-02T09:32:35.000Z license=mit gated=False
+KRLabsOrg/lettucedect-base-modernbert-en-v1 sha=bbd77832f52f9bd87546a3924c032467921f5c34 modified=2025-04-01T10:21:06.000Z license=mit gated=False
+cross-encoder/nli-deberta-v3-xsmall sha=a150876415327c80daeff35ca6f68f5ed8cf5c24 modified=2025-04-11T09:26:22.000Z license=apache-2.0 gated=False
+cross-encoder/nli-deberta-v3-small sha=fa2804872c3b4bd748f38c0185cc85775361e735 modified=2025-04-15T08:18:25.000Z license=apache-2.0 gated=False
+BAAI/bge-small-en-v1.5 sha=5c38ec7c405ec4b44b94cc5a9bb96e735b38267a modified=2024-02-22T03:36:23.000Z license=mit gated=False
+cross-encoder/ms-marco-MiniLM-L6-v2 sha=233902d25c440f23af6f7d6e94d2946bac0bee0a modified=2026-08-09T15:22:24.000Z license=apache-2.0 gated=False
+--- licence files (first non-empty line)
+RAGTruth LICENSE: 200 | MIT License
+LettuceDetect LICENSE: 200 | MIT License
+Llama 3.2 LICENSE: 200 | LLAMA 3.2 COMMUNITY LICENSE AGREEMENT
+kubernetes/website LICENSE: 200 | Attribution 4.0 International
+--- licence statements on pages
+SQuAD 2.0 site: 200 statement_found=True
+FAILURES=0 UNVERIFIED=1

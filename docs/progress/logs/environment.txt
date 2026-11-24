@@ -1,0 +1,33 @@
+captured_utc=2026-11-24T16:02:32Z
+--- os
+Microsoft Windows 11 Home 10.0.26300
+--- cpu
+13th Gen Intel(R) Core(TM) i5-13420H
+8
+12
+--- ram (KiB total / free)
+16397524
+3549640
+--- power (PowerOnline from root/wmi BatteryStatus)
+False
+--- gpu
+NVIDIA GeForce RTX 3050 6GB Laptop GPU, 6144 MiB
+--- disk C: free bytes
+69899378688
+--- tools
+git version 2.55.0.windows.3
+uv 0.11.29 (901092ee1 2026-07-15 x86_64-pc-windows-msvc)
+node v22.19.0
+npm 10.9.3
+Docker version 29.7.2, build a7dcaa6
+Docker Compose version v5.5.0
+ollama version is 0.40.15
+make: missing
+gitleaks: missing
+psql: missing
+--- env
+OLLAMA_MAX_LOADED_MODELS=1
+--- ollama models (name digest size)
+qwen3:4b 359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7 2497293931
+nomic-embed-text:latest 0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f 274302450
+llama3.2:3b a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72 2019393189

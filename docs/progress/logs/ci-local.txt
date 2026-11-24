@@ -1,0 +1,79 @@
+
+=== lint
+$ bash scripts/tasks.sh lint
+All checks passed!
+18 files already formatted
+STEP_EXIT[lint]=0
+
+=== typecheck
+$ bash scripts/tasks.sh typecheck
+Success: no issues found in 19 source files
+STEP_EXIT[typecheck]=0
+
+=== tests
+$ bash scripts/tasks.sh test
+....................................                                     [100%]
+36 passed in 11.25s
+
+> groundcheck-frontend@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.0 C:/Users/jknm6/Desktop/GroundCheck/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  21:21:51
+   Duration  9.19s (environment 76%, setup 18%, import 2%, tests 2%, transform 1%)
+
+STEP_EXIT[tests]=0
+
+=== attribution
+$ bash scripts/check_attribution.sh
+ATTRIBUTION_CHECK=clean
+STEP_EXIT[attribution]=0
+
+=== npm-lint
+$ npm run lint
+
+> groundcheck-frontend@0.1.0 lint
+> oxlint --deny-warnings src
+
+STEP_EXIT[npm-lint]=0
+
+=== npm-typecheck
+$ npm run typecheck
+
+> groundcheck-frontend@0.1.0 typecheck
+> tsc -b
+
+STEP_EXIT[npm-typecheck]=0
+
+=== npm-build
+$ npm run build
+
+> groundcheck-frontend@0.1.0 build
+> tsc -b && vite build
+
+[36mvite v8.3.6 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 16 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.26 kB
+dist/assets/index-J3u6sAt8.css    4.97 kB │ gzip:  1.72 kB
+dist/assets/index-CFkA-eyK.js   219.76 kB │ gzip: 68.71 kB
+
+[32m✓ built in 314ms[39m
+STEP_EXIT[npm-build]=0
+
+=== gitleaks-full-history
+$ /c/Users/jknm6/.cache/pre-commit/repomsx10mrf/golangenv-default/bin/gitleaks.exe detect --source . --no-banner --redact --log-opts=--all
+[90m9:22PM[0m [32mINF[0m 4 commits scanned.
+[90m9:22PM[0m [32mINF[0m scan completed in 77.1ms
+[90m9:22PM[0m [32mINF[0m no leaks found
+STEP_EXIT[gitleaks-full-history]=0
+
+CI_LOCAL_EXIT=0
+COMMIT=6b34a25c09cef4a9d77aec34ae06b837e1edacec
