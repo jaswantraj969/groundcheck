@@ -1,0 +1,65 @@
+0/1000
+200/1000
+400/1000
+600/1000
+800/1000
+{
+ "metrics": {
+  "dense": {
+   "n": 1000,
+   "recall@1": 0.751,
+   "recall@3": 0.894,
+   "recall@5": 0.938,
+   "recall@10": 0.961,
+   "mrr@10": 0.8290353174603176
+  },
+  "lexical": {
+   "n": 1000,
+   "recall@1": 0.431,
+   "recall@3": 0.674,
+   "recall@5": 0.753,
+   "recall@10": 0.862,
+   "mrr@10": 0.5728412698412699
+  },
+  "hybrid": {
+   "n": 1000,
+   "recall@1": 0.657,
+   "recall@3": 0.857,
+   "recall@5": 0.91,
+   "recall@10": 0.959,
+   "mrr@10": 0.7670468253968254
+  },
+  "hybrid_rerank": {
+   "n": 1000,
+   "recall@1": 0.887,
+   "recall@3": 0.966,
+   "recall@5": 0.979,
+   "recall@10": 0.984,
+   "mrr@10": 0.927731746031746
+  }
+ },
+ "cost": {
+  "run_seconds_total": 1199.16,
+  "ingest_seconds": 13.18,
+  "query_embedding_seconds_total": 7.69,
+  "per_question_seconds_excluding_embedding": {
+   "median": 1.1461,
+   "p95": 1.4417
+  },
+  "power": {
+   "label": "ac",
+   "ac": 1000,
+   "battery": 0,
+   "unknown": 0,
+   "latency_quotable": true
+  },
+  "memory": {
+   "peak_process_rss_gib": 0.655,
+   "peak_runner_rss_gib": 0.0,
+   "lowest_free_gib": 0.993,
+   "total_gib": 15.638,
+   "abort_below_gib": 0.4
+  }
+ }
+}
+EXIT=0

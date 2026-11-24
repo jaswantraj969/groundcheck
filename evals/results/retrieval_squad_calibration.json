@@ -1,0 +1,103 @@
+{
+ "split": "calibration",
+ "questions_answerable_scored": 1000,
+ "questions_without_relevant_chunk": 0,
+ "chunks": 685,
+ "articles": 18,
+ "metrics": {
+  "dense": {
+   "n": 1000,
+   "recall@1": 0.751,
+   "recall@3": 0.894,
+   "recall@5": 0.938,
+   "recall@10": 0.961,
+   "mrr@10": 0.8290353174603176
+  },
+  "lexical": {
+   "n": 1000,
+   "recall@1": 0.431,
+   "recall@3": 0.674,
+   "recall@5": 0.753,
+   "recall@10": 0.862,
+   "mrr@10": 0.5728412698412699
+  },
+  "hybrid": {
+   "n": 1000,
+   "recall@1": 0.657,
+   "recall@3": 0.857,
+   "recall@5": 0.91,
+   "recall@10": 0.959,
+   "mrr@10": 0.7670468253968254
+  },
+  "hybrid_rerank": {
+   "n": 1000,
+   "recall@1": 0.887,
+   "recall@3": 0.966,
+   "recall@5": 0.979,
+   "recall@10": 0.984,
+   "mrr@10": 0.927731746031746
+  }
+ },
+ "settings": {
+  "retrieval_version": "1",
+  "chunk_max_words": 200,
+  "pool_per_ranker": 50,
+  "rerank_pool": 20,
+  "rrf_k": 60,
+  "embedding_model": {
+   "repo": "BAAI/bge-small-en-v1.5",
+   "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+   "licence": "mit",
+   "weights": {
+    "onnx/model.onnx": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35"
+   },
+   "files": [
+    "config.json",
+    "tokenizer.json"
+   ]
+  },
+  "reranker_model": {
+   "repo": "cross-encoder/ms-marco-MiniLM-L6-v2",
+   "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+   "licence": "apache-2.0",
+   "weights": {
+    "onnx/model.onnx": "5d3e70fd0c9ff14b9b5169a51e957b7a9c74897afd0a35ce4bd318150c1d4d4a"
+   },
+   "files": [
+    "config.json",
+    "tokenizer.json"
+   ]
+  }
+ },
+ "cost": {
+  "run_seconds_total": 1199.16,
+  "ingest_seconds": 13.18,
+  "query_embedding_seconds_total": 7.69,
+  "per_question_seconds_excluding_embedding": {
+   "median": 1.1461,
+   "p95": 1.4417
+  },
+  "power": {
+   "label": "ac",
+   "ac": 1000,
+   "battery": 0,
+   "unknown": 0,
+   "latency_quotable": true
+  },
+  "memory": {
+   "peak_process_rss_gib": 0.655,
+   "peak_runner_rss_gib": 0.0,
+   "lowest_free_gib": 0.993,
+   "total_gib": 15.638,
+   "abort_below_gib": 0.4
+  }
+ },
+ "provenance": {
+  "commit": "3ef6de62493648a153eeea8d7cea36070df32480",
+  "tree_dirty": false,
+  "created_utc": "2026-11-24T17:57:25+00:00",
+  "python": "3.12.13",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "limit": 1000
+ }
+}
