@@ -39,3 +39,13 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
 - Staged pipeline (retrieve with Docker, generate without). Docker stopped; Ollama started: 2432 MB free.
 - CPU generation aborted after 1 of 20 items: free RAM fell to 0.328 GiB with llama-server at
   2507 MB and Chrome at 3453 MB. Stopped as instructed (docs/progress/logs/run-generation-cpu-cal20.log).
+
+## 2026-11-24/25 — GPU offload, P4 done, verifiers ready, calibration run prepared
+
+- Owner approved GPU offload (ADR-0006). Generator on 20 calibration questions: 100% in VRAM,
+  median 1.39 s per question, 20/20 schema-valid.
+- Minimal pipeline, API and chat UI (P4). V1, V2 (no remote code) and the V3 sizes implemented
+  and measured on 20 items. ADR-0007 (N = 2000, RAGTruth one per source, V3 rule, V4 dropped),
+  ADR-0008 (error definition, systems, G3 rule).
+- Standalone calibration run ready (scripts/run_calibration.ps1). Reports: phase-4.md,
+  phase-5-6-prep.md.

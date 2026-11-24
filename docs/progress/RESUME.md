@@ -4,10 +4,10 @@ Any new session reads this file, then [PROGRESS.md](PROGRESS.md) and [TASKS.md](
 
 | Item | Value |
 |---|---|
-| Current phase | P4 (BLOCKED on free RAM during CPU generation) |
-| Last verified commit | edccacb (70 unit tests pass; retrieval results 08a1273) |
-| Running now | nothing. Docker Desktop stopped; Ollama running with llama3.2:3b loaded (keep-alive) |
-| Next | Free RAM, then resume `python -m evals.runners.stage_generate --split calibration --n 20 --mode cpu` (1 of 20 rows done), then `--mode gpu`; GPU/CPU ADR; set SQuAD N |
+| Current phase | P5/P6: waiting for the owner to start the calibration run |
+| Last verified commit | see `git log -1`; 97 unit + 3 frontend tests pass |
+| Running now | nothing. Docker Desktop stopped. |
+| Next | Owner runs `powershell -ExecutionPolicy Bypass -File scripts\run_calibration.ps1`; then analyse evals/results/calibration_squad.json and verifiers_ragtruth_cal.json; then P7 |
 
 ## Standing rules (short form; the full brief is the owner's prompt)
 
