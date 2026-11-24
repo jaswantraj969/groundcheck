@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from groundcheck.models import registry
 from groundcheck.runtime.memory import check_step
@@ -46,7 +46,7 @@ class HhemVerifier:
         weights = weights_dir or registry.ensure("hhem-2.1-open")
         base = base_dir or registry.ensure("flan-t5-base-tokenizer")
         config = AutoConfig.from_pretrained(str(base))
-        self.model = T5ForTokenClassification(config)
+        self.model: Any = cast(Any, T5ForTokenClassification(config))
         state = load_file(str(weights / "model.safetensors"))
         stripped = {k.removeprefix("t5."): v for k, v in state.items()}
         missing, unexpected = self.model.load_state_dict(stripped, strict=False)

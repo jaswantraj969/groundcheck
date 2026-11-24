@@ -40,3 +40,14 @@ def test_no_claims_no_call() -> None:
     verifier = Overlap()
     assert score_claims(verifier, [], {}) == []
     assert verifier.calls == []
+
+
+def test_nli_windows_cover_long_text_with_overlap() -> None:
+    from groundcheck.verify.nli import windows
+
+    assert windows("short text") == ["short text"]
+    words = [f"w{i}" for i in range(700)]
+    parts = windows(" ".join(words), size=300, overlap=50)
+    assert [p.split()[0] for p in parts] == ["w0", "w250", "w500"]
+    assert parts[-1].split()[-1] == "w699"
+    assert all(len(p.split()) <= 300 for p in parts)

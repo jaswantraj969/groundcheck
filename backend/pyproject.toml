@@ -80,6 +80,8 @@ select = ["E", "F", "I", "UP", "B", "S", "C4", "SIM", "RUF"]
 "../evals/tests/**" = ["S101", "S105", "S106", "S603"]
 # Seeded random.Random is used for reproducible splits, not for security.
 "../evals/**" = ["S311"]
+# Orchestration scripts run fixed commands (git, docker, python) by design.
+"../scripts/**" = ["S603", "S607", "E402"]
 
 [tool.mypy]
 python_version = "3.12"

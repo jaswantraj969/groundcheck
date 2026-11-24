@@ -49,8 +49,11 @@ def test_seal_and_tamper_detection(tmp_path: Path) -> None:
 
 def test_test_split_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
     check_split("calibration")
+    check_split("ragtruth-cal")
     monkeypatch.delenv("GROUNDCHECK_FINAL_TEST_READ", raising=False)
     with pytest.raises(StageError):
         check_split("test")
+    with pytest.raises(StageError):
+        check_split("ragtruth-test")
     with pytest.raises(StageError):
         check_split("train")

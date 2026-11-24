@@ -131,3 +131,26 @@ def test_selection_risk_control_simulation() -> None:
         if 0.2 * (1 - sel.threshold) > alpha:
             violations += 1
     assert violations / reps <= delta + 0.03
+
+
+def test_never_answerable_items_are_not_counted() -> None:
+    # 300 correct answers, then 100 questions the system cannot answer at all (-inf).
+    scores = [1.0 - i / 1000 for i in range(300)] + [float("-inf")] * 100
+    sel = select_threshold(scores, [False] * 400, alpha=0.05)
+    assert sel.n_answered == 300
+    assert sel.coverage == 0.75
+    assert all(c.n_answered <= 300 for c in sel.candidates)
+    assert apply_threshold([float("-inf"), 0.5], -1e9).tolist() == [False, True]
+
+
+def test_errors_can_depend_on_the_threshold() -> None:
+    # Error flags that change with t: at t >= 0.5 nothing is wrong, below it everything is.
+    scores = [0.9 - i / 1000 for i in range(400)] + [0.1] * 100
+
+    def errors_at(t: float) -> np.ndarray:
+        return np.full(500, t < 0.5)
+
+    sel = select_threshold(scores, errors_at, alpha=0.05)
+    assert sel.n_answered == 400 and sel.n_errors == 0
+    with pytest.raises(ValueError):
+        select_threshold([0.1, 0.2], lambda t: np.zeros(3, dtype=bool), alpha=0.1)

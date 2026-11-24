@@ -29,10 +29,14 @@ class StageError(RuntimeError):
     pass
 
 
+CALIBRATION_SPLITS = ("calibration", "ragtruth-cal")
+TEST_SPLITS = ("test", "ragtruth-test")
+
+
 def check_split(split: str) -> None:
-    if split == "calibration":
+    if split in CALIBRATION_SPLITS:
         return
-    if split == "test" and os.environ.get("GROUNDCHECK_FINAL_TEST_READ") == "1":
+    if split in TEST_SPLITS and os.environ.get("GROUNDCHECK_FINAL_TEST_READ") == "1":
         return
     raise StageError(f"split {split!r} is not readable here (test is read only at G1)")
 

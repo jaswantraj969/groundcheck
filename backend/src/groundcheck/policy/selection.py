@@ -25,7 +25,7 @@ once (ADR-0004).
 from __future__ import annotations
 
 import math
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass
 
 import numpy as np
@@ -65,19 +65,34 @@ class Selection:
         return record
 
 
+ErrorsAt = Callable[[float], np.ndarray]
+
+
 def select_threshold(
-    scores: Sequence[float],
-    errors: Sequence[bool],
+    scores: Sequence[float] | np.ndarray,
+    errors: Sequence[bool] | ErrorsAt,
     alpha: float,
     delta: float = 0.05,
     grid: int = DEFAULT_GRID,
 ) -> Selection:
+    """`errors` is either fixed per question, or a function giving, for a threshold t, the
+    error flag of every question when the system runs at t (G2 drops claims below t, so what it
+    says, and whether that is wrong, depends on t). A score of -inf means "never answers"."""
     s = np.asarray(scores, dtype=float)
-    e = np.asarray(errors, dtype=bool)
-    if s.shape != e.shape or s.ndim != 1 or s.size == 0:
-        raise ValueError("scores and errors must be non-empty, 1-D and the same length")
-    if np.isnan(s).any():
-        raise ValueError("scores contain NaN")
+    if callable(errors):
+        errors_at: ErrorsAt = errors
+    else:
+        fixed = np.asarray(errors, dtype=bool)
+        if fixed.shape != s.shape:
+            raise ValueError("scores and errors must be the same length")
+
+        def errors_at(_: float) -> np.ndarray:
+            return fixed
+
+    if s.ndim != 1 or s.size == 0:
+        raise ValueError("scores must be non-empty and 1-D")
+    if np.isnan(s).any() or np.isposinf(s).any():
+        raise ValueError("scores contain NaN or +inf")
     if not 0 < alpha < 1:
         raise ValueError(f"alpha must be in (0, 1), got {alpha}")
     if grid < 1:
@@ -85,14 +100,21 @@ def select_threshold(
     n = int(s.size)
     per_test_delta = delta / grid
 
-    descending = np.sort(s)[::-1]
+    finite = np.isfinite(s)
+    descending = np.sort(s[finite])[::-1]
     candidates: list[Candidate] = []
     for j in range(1, grid + 1):
         level = j / grid
         k = max(1, math.ceil(level * n - 1e-9))
-        t = float(descending[k - 1])
-        answered_mask = s >= t
+        if descending.size == 0:
+            break
+        # A level above the share of answerable questions falls back to the lowest finite score.
+        t = float(descending[min(k, descending.size) - 1])
+        answered_mask = finite & (s >= t)
         answered = int(answered_mask.sum())
+        e = np.asarray(errors_at(t), dtype=bool)
+        if e.shape != s.shape:
+            raise ValueError("errors_at(t) must return one flag per question")
         wrong = int(e[answered_mask].sum())
         bound = cp_upper(wrong, answered, per_test_delta)
         candidates.append(Candidate(level, t, answered, wrong, bound, bound <= alpha))
@@ -117,5 +139,6 @@ def select_threshold(
 
 
 def apply_threshold(scores: Sequence[float], threshold: float) -> np.ndarray:
-    """Boolean mask of answered items."""
-    return np.asarray(scores, dtype=float) >= threshold
+    """Boolean mask of answered items (a score of -inf is never answered)."""
+    s = np.asarray(scores, dtype=float)
+    return np.isfinite(s) & (s >= threshold)

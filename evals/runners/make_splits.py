@@ -20,7 +20,7 @@ from typing import Any
 
 from evals.data.download import path_of
 from evals.data.duplicates import DuplicatePair, cross_split_duplicates
-from evals.data.ragtruth import TASKS, split_official_test
+from evals.data.ragtruth import TASKS, one_per_source, split_official_test
 from evals.data.squad import build_splits, check_disjoint, iter_questions, paragraphs, split_summary
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -108,6 +108,18 @@ def main() -> int:
                 "sources_per_task": {t: tasks.get(t, 0) for t in TASKS},
                 "source_ids": part["source_ids"],
                 "response_ids": part["response_ids"],
+            },
+        )
+        write_json(
+            SPLITS / "ragtruth" / f"{name}_one_per_source.json",
+            {
+                "rule": "evals/data/ragtruth.py one_per_source (ADR-0007)",
+                "seed": SEED,
+                "response_ids": one_per_source(
+                    [r for r in responses if str(r["id"]) in set(part["response_ids"])],
+                    part["source_ids"],
+                    SEED,
+                ),
             },
         )
     train_sources = sorted({str(r["source_id"]) for r in responses if r.get("split") == "train"})

@@ -55,3 +55,42 @@ def test_unknown_task_rejected() -> None:
 def test_example_label() -> None:
     assert response_is_hallucinated({"labels": [{"start": 0, "end": 3}]})
     assert not response_is_hallucinated({"labels": []})
+
+
+def test_context_per_task() -> None:
+    from evals.data.ragtruth import context_and_question
+
+    assert context_and_question({"task_type": "Summary", "source_info": "Article."}) == (
+        "Article.",
+        None,
+    )
+    qa = {"task_type": "QA", "source_info": {"question": "Why?", "passages": "P1 text"}}
+    assert context_and_question(qa) == ("P1 text", "Why?")
+    d2t = {"task_type": "Data2txt", "source_info": {"name": "Cafe", "city": "Reno"}}
+    assert context_and_question(d2t) == ('{"city": "Reno", "name": "Cafe"}', None)
+
+
+def test_claim_labels_follow_span_overlap() -> None:
+    from evals.data.ragtruth import labelled_claims
+
+    text = "Cafe Rio is in Reno. It opened in 1990. It serves tacos."
+    start = text.index("1990")
+    claims = labelled_claims({"response": text, "labels": [{"start": start, "end": start + 4}]})
+    assert [(c[0], c[3]) for c in claims] == [
+        ("Cafe Rio is in Reno.", False),
+        ("It opened in 1990.", True),
+        ("It serves tacos.", False),
+    ]
+    assert all(text[s:e] == piece for piece, s, e, _ in claims)
+
+
+def test_one_per_source_is_deterministic_and_complete() -> None:
+    from evals.data.ragtruth import one_per_source
+
+    responses, _ = fixture(3)
+    sources = sorted({r["source_id"] for r in responses if r["split"] == "test"})
+    picked = one_per_source(responses, sources, seed=5)
+    assert len(picked) == len(sources)
+    owner = {r["id"]: r["source_id"] for r in responses}
+    assert sorted(owner[p] for p in picked) == sources
+    assert picked == one_per_source(responses, sources, seed=5)
