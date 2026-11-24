@@ -28,14 +28,33 @@ from groundcheck.generation.ollama import OllamaGenerator
 from groundcheck.generation.prompt import PROMPT_VERSION
 from groundcheck.runtime.atomic import mark_done, write_text_atomic
 from groundcheck.runtime.cache import OutputCache
-from groundcheck.runtime.gpu import ollama_split, preload, vram_used_mib
-from groundcheck.runtime.memory import MemoryGuard, check_step
+from groundcheck.runtime.gpu import ollama_split, preload, runner_rss_gib, unload, vram_used_mib
+from groundcheck.runtime.memory import MemoryGuard, check_step, run_guarded
 from groundcheck.runtime.power import PowerTracker
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "evals" / "cache" / "generation"
 MODEL = "llama3.2:3b"
-MIN_VRAM_FRACTION = 0.5  # ADR-0006: "loaded mostly on the GPU"
+FULL_GPU = 0.999  # GPU mode requires the whole model in VRAM (ADR-0006 amendment, ADR-0009)
+# Ollama 0.40.15's runner grows by about 120 MB per request on this machine and never gives it
+# back (docs/progress/logs/diagnose-runner-memory.txt). Unloading and reloading the model frees
+# it; outputs are identical after a reload (5/5 checked). Reload after RELOAD_EVERY fresh calls,
+# or earlier when the runner holds more than RUNNER_RSS_CAP_GIB.
+RELOAD_EVERY = 10
+RUNNER_RSS_CAP_GIB = 2.0
+
+
+def load_checked(base_url: str, options: dict[str, Any], mode: str) -> dict[str, Any]:
+    """Load the model and check where it sits (ollama ps). GPU mode needs it fully in VRAM."""
+    preload(base_url, MODEL, options)
+    split = ollama_split(base_url, MODEL)
+    if split is None:
+        raise SystemExit("model did not load")
+    if mode == "gpu" and split["vram_fraction"] < FULL_GPU:
+        raise SystemExit(
+            f"refusing: {split['vram_fraction']:.1%} of the model is in VRAM; GPU mode needs 100%"
+        )
+    return split
 
 
 def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -98,27 +117,30 @@ def main(argv: list[str] | None = None) -> int:
         num_gpu=0 if args.mode == "cpu" else None,
     )
     base_url = get_settings().ollama_url
-    preload(base_url, MODEL, generator.options())
-    split_at_start = ollama_split(base_url, MODEL)
+    split_at_start = load_checked(base_url, generator.options(), args.mode)
     print(f"ollama split at start: {split_at_start}", flush=True)
-    if split_at_start is None:
-        raise SystemExit("model did not load")
-    if args.mode == "gpu" and split_at_start["vram_fraction"] < MIN_VRAM_FRACTION:
-        raise SystemExit(
-            f"refusing: only {split_at_start['vram_fraction']:.0%} of the model is in VRAM "
-            f"(ADR-0006 needs at least {MIN_VRAM_FRACTION:.0%})"
-        )
     vram_peak = vram_used_mib()
+    reloads = 0
+    fresh_since_load = 0
+    runner_peak = runner_rss_gib()
     power = PowerTracker()
     by_qid = {r["qid"]: r for r in retrieved}
     with MemoryGuard() as guard:
         for qid in writer.remaining:
+            if fresh_since_load >= RELOAD_EVERY or runner_rss_gib() > RUNNER_RSS_CAP_GIB:
+                unload(base_url, MODEL)
+                load_checked(base_url, generator.options(), args.mode)
+                reloads += 1
+                fresh_since_load = 0
             guard.check()
             row = by_qid[qid]
             state = power.sample()
             g = generator.generate(
                 row["question"], [(c["chunk_id"], c["text"]) for c in row["chunks"]]
             )
+            fresh_since_load += 0 if g.cached else 1
+            runner = runner_rss_gib()
+            runner_peak = max(runner_peak, runner)
             atoms = split_claims([(c.text, c.cited_chunk_ids) for c in g.claims])
             vram = vram_used_mib()
             if vram is not None:
@@ -145,6 +167,7 @@ def main(argv: list[str] | None = None) -> int:
                     "mode": args.mode,
                     "ollama_vram_fraction": split_now["vram_fraction"] if split_now else None,
                     "vram_used_mib": vram,
+                    "runner_rss_gib": round(runner, 3),
                 }
             )
             print(
@@ -169,6 +192,12 @@ def main(argv: list[str] | None = None) -> int:
             {r.get("ollama_vram_fraction") for r in rows}, key=lambda v: (v is None, v)
         ),
         "vram_peak_mib_this_session": vram_peak,
+        "runner_rss_peak_gib_this_session": round(runner_peak, 3),
+        "model_reloads_this_session": reloads,
+        "reload_rule": {
+            "every_fresh_calls": RELOAD_EVERY,
+            "runner_rss_cap_gib": RUNNER_RSS_CAP_GIB,
+        },
         "summary": summarise(rows),
         "power_this_session": power.as_dict(),
         "power_per_row": {
@@ -185,4 +214,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run_guarded(main))

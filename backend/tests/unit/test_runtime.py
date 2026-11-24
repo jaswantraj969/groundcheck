@@ -101,3 +101,11 @@ def test_power_tracker_labels() -> None:
     tracker.samples = ["ac", "battery"]
     assert tracker.label() == "mixed"
     assert power_state() in {"ac", "battery", "unknown"}
+
+
+def test_run_guarded_turns_memory_abort_into_the_documented_code() -> None:
+    def failing() -> int:
+        raise memory.MemoryAbort("free RAM 0.3 GiB is below 0.4 GiB")
+
+    assert memory.run_guarded(failing) == memory.ABORT_EXIT_CODE == 3
+    assert memory.run_guarded(lambda: 0) == 0

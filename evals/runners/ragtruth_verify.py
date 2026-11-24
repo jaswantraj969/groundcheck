@@ -21,7 +21,7 @@ from pathlib import Path
 from evals.data.download import path_of
 from evals.data.ragtruth import context_and_question, labelled_claims
 from evals.stages import StageWriter, check_split, seal, stage_path
-from groundcheck.runtime.memory import MemoryGuard, check_step
+from groundcheck.runtime.memory import MemoryGuard, check_step, run_guarded
 from groundcheck.runtime.power import PowerTracker
 from groundcheck.verify.factory import make_verifier
 
@@ -105,4 +105,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run_guarded(main))

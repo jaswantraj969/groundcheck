@@ -57,3 +57,17 @@ def test_test_split_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
         check_split("ragtruth-test")
     with pytest.raises(StageError):
         check_split("train")
+
+
+def test_extending_a_sealed_file_removes_its_marker(tmp_path: Path) -> None:
+    from groundcheck.runtime.atomic import marker_path
+
+    path = tmp_path / "s.jsonl"
+    w = StageWriter(path, ["q1", "q2"])
+    w.append({"qid": "q1"})
+    seal(path, 1)
+    assert marker_path(path).exists()
+    StageWriter(path, ["q1", "q2"]).append({"qid": "q2"})
+    assert not marker_path(path).exists()
+    seal(path, 2)
+    assert len(sealed_rows(path, 2)) == 2

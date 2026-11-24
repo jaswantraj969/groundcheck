@@ -11,7 +11,9 @@ Peak figures are reported for this process and for the Ollama runner, if one is 
 
 from __future__ import annotations
 
+import sys
 import threading
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import psutil
@@ -20,6 +22,11 @@ GIB = 1024**3
 STEP_ABORT_BELOW_GIB = 0.4
 LONG_RUN_MIN_FREE_GIB = 2.0
 RUNNER_NAMES = ("ollama", "llama-server")
+
+
+# Documented exit code of every runner that stops because free RAM fell below a gate (the
+# orchestrator reports it as "RAM ABORT"). Finished rows are kept; a rerun resumes.
+ABORT_EXIT_CODE = 3
 
 
 class MemoryAbort(RuntimeError):
@@ -128,3 +135,12 @@ class MemoryGuard(threading.Thread):
 
     def __exit__(self, *exc: object) -> None:
         self._stop_event.set()
+
+
+def run_guarded(main: Callable[[], int]) -> int:
+    """Run a command-line main; a MemoryAbort ends it with ABORT_EXIT_CODE and one clear line."""
+    try:
+        return main()
+    except MemoryAbort as exc:
+        print(f"RAM ABORT (exit {ABORT_EXIT_CODE}): {exc}", file=sys.stderr, flush=True)
+        return ABORT_EXIT_CODE

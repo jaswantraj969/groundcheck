@@ -7,6 +7,7 @@ import subprocess
 from typing import Any
 
 import httpx
+import psutil
 
 
 def ollama_split(base_url: str, model: str) -> dict[str, Any] | None:
@@ -60,3 +61,14 @@ def vram_used_mib() -> int | None:
         return int(out.strip().splitlines()[0])
     except (OSError, subprocess.SubprocessError, ValueError, IndexError):
         return None
+
+
+def runner_rss_gib() -> float:
+    """Resident memory of Ollama's model runner (llama-server), in GiB; 0 when none runs."""
+    total = 0
+    for process in psutil.process_iter(["name", "memory_info"]):
+        name = (process.info.get("name") or "").lower()
+        info = process.info.get("memory_info")
+        if info is not None and "llama-server" in name:
+            total += int(info.rss)
+    return total / 1024**3

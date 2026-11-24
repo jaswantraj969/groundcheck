@@ -19,7 +19,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from groundcheck.runtime.atomic import is_done, mark_done, write_text_atomic
+from groundcheck.runtime.atomic import is_done, mark_done, marker_path, write_text_atomic
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = ROOT / "evals" / "cache" / "stages"
@@ -72,6 +72,8 @@ class StageWriter:
         return self.order[len(self.rows) :]
 
     def append(self, row: dict[str, Any]) -> None:
+        # A file sealed at a smaller n is being extended: its done-marker no longer describes it.
+        marker_path(self.path).unlink(missing_ok=True)
         expected = self.order[len(self.rows)]
         if row["qid"] != expected:
             raise StageError(f"out of order: got {row['qid']}, expected {expected}")

@@ -15,7 +15,7 @@ import sys
 import time
 
 from evals.stages import StageWriter, check_split, read_rows, seal, sealed_rows, stage_path
-from groundcheck.runtime.memory import MemoryGuard, check_step
+from groundcheck.runtime.memory import MemoryGuard, check_step, run_guarded
 from groundcheck.runtime.power import PowerTracker
 from groundcheck.verify.base import score_claims
 from groundcheck.verify.factory import make_verifier
@@ -77,4 +77,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run_guarded(main))

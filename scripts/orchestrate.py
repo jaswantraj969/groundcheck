@@ -4,6 +4,12 @@ Plans:
 - calibration: SQuAD calibration stages (N questions) and RAGTruth calibration verifier runs,
   then the V3 size choice and the threshold/frontier analysis. Never reads a test split.
 
+Time (calibration, measured where possible): retrieval 81.5 min for 1980 questions
+(about 2.5 s each, run of 2026-11-24); generation about 1.2 s per question plus a 3.5 s reload
+every 10 questions (ADR-0009), about 50 min for 2000; RAGTruth verifiers about 3 h (HHEM most
+of it); SQuAD verifiers about 35 min. A full calibration run is about 6 h; resuming after the
+finished retrieval, about 4.5 h.
+
 Every step is resumable: stage files keep finished rows and are sealed with a sha256 marker, so
 rerunning the same command continues where it stopped. Docker runs only for the retrieval step;
 Ollama only for generation (ADR-0006).
@@ -31,7 +37,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "backend" / "src")]
 
 import httpx
 
-from groundcheck.runtime.memory import LONG_RUN_MIN_FREE_GIB, free_gib
+from groundcheck.runtime.memory import ABORT_EXIT_CODE, LONG_RUN_MIN_FREE_GIB, free_gib
 from groundcheck.runtime.power import power_state
 
 PYTHON = sys.executable
@@ -40,6 +46,8 @@ MODEL = "llama3.2:3b"
 MODEL_DIGEST = "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
 COMPOSE = ["docker", "compose", "-f", str(ROOT / "infra" / "docker-compose.yml")]
 N_SQUAD = 2000
+TIMEOUT_EXIT_CODE = 4
+VM_PROCESS_NAMES = ("vmmem", "vmmemwsl")
 
 
 class Run:
@@ -50,16 +58,21 @@ class Run:
         self.deadline = time.monotonic() + total_hours * 3600
         self.step = "start"
         self.stop = threading.Event()
+        self.lock = threading.Lock()
         self.env = os.environ | {
             "PYTHONPATH": os.pathsep.join([str(ROOT), str(ROOT / "backend" / "src")]),
             "PYTHONUNBUFFERED": "1",
         }
 
+    def write(self, line: str) -> None:
+        """The only writer of the log, so heartbeats and step output never interleave."""
+        with self.lock:
+            print(line, flush=True)
+            with self.log_path.open("a", encoding="utf-8", newline="\n") as handle:
+                handle.write(line + "\n")
+
     def log(self, message: str) -> None:
-        line = f"{datetime.now(UTC).isoformat(timespec='seconds')} {message}"
-        print(line, flush=True)
-        with self.log_path.open("a", encoding="utf-8", newline="\n") as handle:
-            handle.write(line + "\n")
+        self.write(f"{datetime.now(UTC).isoformat(timespec='seconds')} {message}")
 
     def heartbeat(self) -> None:
         while not self.stop.wait(60):
@@ -73,17 +86,37 @@ class Run:
         timeout = min(timeout_minutes * 60, remaining)
         self.log(f"STEP START {label}: {' '.join(args)} (timeout {timeout / 60:.0f} min)")
         start = time.monotonic()
-        with self.log_path.open("a", encoding="utf-8", newline="\n") as handle:
-            process = subprocess.Popen(
-                args, cwd=ROOT, env=self.env, stdout=handle, stderr=subprocess.STDOUT
-            )
-            try:
-                code = process.wait(timeout=timeout)
-            except subprocess.TimeoutExpired:
-                process.kill()
-                self.log(f"STEP TIMEOUT {label} after {timeout / 60:.0f} min")
-                raise SystemExit(4) from None
+        process = subprocess.Popen(
+            args,
+            cwd=ROOT,
+            env=self.env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        stream = process.stdout
+
+        def pump() -> None:
+            if stream is not None:
+                for line in stream:
+                    self.write(line.rstrip("\n"))
+
+        reader = threading.Thread(target=pump, daemon=True)
+        reader.start()
+        try:
+            code = process.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            reader.join(10)
+            self.log(f"STEP TIMEOUT {label} after {timeout / 60:.0f} min")
+            raise SystemExit(TIMEOUT_EXIT_CODE) from None
+        reader.join(30)
         self.log(f"STEP END {label}: exit {code} in {(time.monotonic() - start) / 60:.1f} min")
+        if code == ABORT_EXIT_CODE:
+            self.log(f"RAM ABORT in step {label}: finished rows are kept; rerun to resume")
+            raise SystemExit(ABORT_EXIT_CODE)
         if code != 0:
             raise SystemExit(f"step {label} failed with exit {code}")
 
@@ -184,6 +217,57 @@ def docker_up(run: Run) -> None:
 def docker_down(run: Run) -> None:
     run.run("compose-stop", [*COMPOSE, "stop"], 5)
     run.run("docker-desktop-stop", ["docker", "desktop", "stop"], 5)
+    wait_for_vm_release(run)
+
+
+def vm_rss_gib() -> float:
+    import psutil
+
+    total = 0
+    for process in psutil.process_iter(["name", "memory_info"]):
+        name = (process.info.get("name") or "").lower().removesuffix(".exe")
+        info = process.info.get("memory_info")
+        if info is not None and name in VM_PROCESS_NAMES:
+            total += int(info.rss)
+    return total / 1024**3
+
+
+def wait_for_vm_release(run: Run, limit_seconds: int = 180) -> None:
+    """After Docker Desktop stops, wait until the WSL VM (vmmem) has given its memory back."""
+    deadline = time.monotonic() + limit_seconds
+    while time.monotonic() < deadline:
+        held = vm_rss_gib()
+        if held < 0.3:
+            run.log(f"WSL VM released (vmmem {held:.3f} GiB); free RAM {free_gib():.3f} GiB")
+            return
+        time.sleep(5)
+    run.log(
+        f"WSL VM still holds {vm_rss_gib():.3f} GiB after {limit_seconds} s; running wsl --shutdown"
+    )
+    subprocess.run(["wsl", "--shutdown"], cwd=ROOT, check=False, timeout=120)
+    time.sleep(10)
+    run.log(f"after wsl --shutdown: vmmem {vm_rss_gib():.3f} GiB, free RAM {free_gib():.3f} GiB")
+
+
+def ram_gate(run: Run, before: str) -> None:
+    """Re-check the long-run RAM minimum before a model step; below it, stop with code 3."""
+    free = free_gib()
+    run.log(f"RAM GATE before {before}: free {free:.3f} GiB (minimum {LONG_RUN_MIN_FREE_GIB})")
+    if free < LONG_RUN_MIN_FREE_GIB:
+        run.log(f"RAM ABORT before {before}: close other applications and rerun to resume")
+        raise SystemExit(ABORT_EXIT_CODE)
+
+
+def stage_sealed(split: str, name: str, n: int) -> bool:
+    from evals.stages import read_rows, stage_path
+
+    from groundcheck.runtime.atomic import IntegrityError, is_done
+
+    path = stage_path(split, name)
+    try:
+        return is_done(path) and len(read_rows(path)) == n
+    except IntegrityError:
+        return False
 
 
 def module(name: str, *args: str) -> list[str]:
@@ -191,18 +275,24 @@ def module(name: str, *args: str) -> list[str]:
 
 
 def plan_calibration(run: Run) -> None:
-    docker_up(run)
-    run.run("retrieve-squad-cal",
-            module("evals.runners.stage_retrieve", "--split", "calibration", "--n", str(N_SQUAD)),
-            120)  # fmt: skip
-    docker_down(run)
+    # Measured 2026-11-24: 1980 questions in 81.5 min (about 2.5 s each), so 180 min allows margin.
+    if stage_sealed("calibration", "retrieval", N_SQUAD):
+        run.log("retrieve-squad-cal: already sealed with all rows; skipped (Docker not started)")
+    else:
+        docker_up(run)
+        run.run("retrieve-squad-cal",
+                module("evals.runners.stage_retrieve", "--split", "calibration",
+                       "--n", str(N_SQUAD)), 180)  # fmt: skip
+        docker_down(run)
 
+    ram_gate(run, "generate-squad-cal")
     ensure_ollama(run)
     run.run("generate-squad-cal",
             module("evals.runners.stage_generate", "--split", "calibration",
                    "--n", str(N_SQUAD), "--mode", "gpu"), 150)  # fmt: skip
     unload_model(run)
 
+    ram_gate(run, "verifiers")
     for verifier, minutes in (("V3-17m", 30), ("V3-32m", 45), ("V3-68m", 90), ("V1", 90),
                               ("V2", 240)):  # fmt: skip
         run.run(f"ragtruth-cal-{verifier}",
@@ -230,6 +320,21 @@ def plan_calibration(run: Run) -> None:
     )
 
 
+def report_progress(run: Run) -> None:
+    """What a calibration run would find on disk: sealed stages are skipped or resumed."""
+    from evals.stages import read_rows, stage_path
+
+    retrieval_done = stage_sealed("calibration", "retrieval", N_SQUAD)
+    run.log(f"DRY RUN retrieval sealed with {N_SQUAD} rows: {retrieval_done} "
+            f"({'skipped, Docker not started' if retrieval_done else 'will run'})")  # fmt: skip
+    stages = [("calibration", s) for s in ("generation_gpu", "verify_V1", "verify_V2")] + [
+        ("ragtruth-cal", f"verify_{v}") for v in ("V1", "V2", "V3-17m", "V3-32m", "V3-68m")
+    ]
+    for split, name in stages:
+        rows = len(read_rows(stage_path(split, name)))
+        run.log(f"DRY RUN {split}/{name}: {rows} rows present (resumes from row {rows + 1})")
+
+
 PLANS: dict[str, tuple[Callable[[Run], None], float]] = {"calibration": (plan_calibration, 10.0)}
 
 
@@ -237,6 +342,9 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("plan", choices=sorted(PLANS))
     parser.add_argument("--preflight-only", action="store_true")
+    parser.add_argument(
+        "--dry-run", action="store_true", help="pre-flight, then report what a run would skip"
+    )
     args = parser.parse_args()
     plan, hours = PLANS[args.plan]
     run = Run(args.plan, hours)
@@ -256,11 +364,15 @@ def main() -> int:
         if args.preflight_only:
             run.log("preflight only: no step run")
             return 0
+        if args.dry_run:
+            report_progress(run)
+            return 0
         plan(run)
         run.log(f"RUN {args.plan} FINISHED OK")
     except SystemExit as exc:
         code = exc.code if isinstance(exc.code, int) else 1
-        run.log(f"RUN {args.plan} STOPPED: {exc.code}")
+        label = {ABORT_EXIT_CODE: "RAM ABORT", TIMEOUT_EXIT_CODE: "TIMEOUT"}.get(code, "FAILED")
+        run.log(f"RUN {args.plan} STOPPED ({label}, exit {code}): {exc.code}")
     finally:
         run.stop.set()
         if keep_awake is not None:

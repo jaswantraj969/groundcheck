@@ -41,7 +41,7 @@ from groundcheck.models import registry
 from groundcheck.models.onnx import CrossEncoder, Embedder
 from groundcheck.retrieval.hybrid import RETRIEVAL_VERSION, HybridRetriever, rrf_fuse
 from groundcheck.runtime.atomic import mark_done, write_text_atomic
-from groundcheck.runtime.memory import MemoryGuard, check_step
+from groundcheck.runtime.memory import MemoryGuard, check_step, run_guarded
 from groundcheck.runtime.power import PowerTracker
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -183,4 +183,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run_guarded(main))
