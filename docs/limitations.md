@@ -16,3 +16,11 @@ Recorded as they are found (R13). Each entry says where it came from.
   semantic atomic facts. A sentence ending in a one-letter word ("plan B.") is not split, because
   that pattern is treated as an initial (backend/tests/unit/test_claims.py).
 - PDF pages without a text layer are reported but not OCR'd.
+- The keyword arm of hybrid retrieval is Postgres full-text ranking (`ts_rank_cd` over an OR of
+  English lexemes), not BM25. It is not called BM25 anywhere in this project.
+- SQuAD retrieval is easier than retrieval over real enterprise documents: SQuAD questions were
+  written by annotators looking at the paragraph, so they share its wording. The retrieval
+  figures (evals/results/retrieval_squad_calibration.json) should not be read as what to expect
+  on a client's documents.
+- Generation runs with GPU offload on an RTX 3050 6 GB laptop GPU (ADR-0006). Latency figures are
+  GPU-assisted; a CPU-only machine would be slower.

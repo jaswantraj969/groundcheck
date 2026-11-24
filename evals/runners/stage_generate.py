@@ -28,12 +28,14 @@ from groundcheck.generation.ollama import OllamaGenerator
 from groundcheck.generation.prompt import PROMPT_VERSION
 from groundcheck.runtime.atomic import mark_done, write_text_atomic
 from groundcheck.runtime.cache import OutputCache
+from groundcheck.runtime.gpu import ollama_split, preload, vram_used_mib
 from groundcheck.runtime.memory import MemoryGuard, check_step
 from groundcheck.runtime.power import PowerTracker
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "evals" / "cache" / "generation"
 MODEL = "llama3.2:3b"
+MIN_VRAM_FRACTION = 0.5  # ADR-0006: "loaded mostly on the GPU"
 
 
 def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -95,6 +97,18 @@ def main(argv: list[str] | None = None) -> int:
         cache=OutputCache(CACHE),
         num_gpu=0 if args.mode == "cpu" else None,
     )
+    base_url = get_settings().ollama_url
+    preload(base_url, MODEL, generator.options())
+    split_at_start = ollama_split(base_url, MODEL)
+    print(f"ollama split at start: {split_at_start}", flush=True)
+    if split_at_start is None:
+        raise SystemExit("model did not load")
+    if args.mode == "gpu" and split_at_start["vram_fraction"] < MIN_VRAM_FRACTION:
+        raise SystemExit(
+            f"refusing: only {split_at_start['vram_fraction']:.0%} of the model is in VRAM "
+            f"(ADR-0006 needs at least {MIN_VRAM_FRACTION:.0%})"
+        )
+    vram_peak = vram_used_mib()
     power = PowerTracker()
     by_qid = {r["qid"]: r for r in retrieved}
     with MemoryGuard() as guard:
@@ -106,6 +120,10 @@ def main(argv: list[str] | None = None) -> int:
                 row["question"], [(c["chunk_id"], c["text"]) for c in row["chunks"]]
             )
             atoms = split_claims([(c.text, c.cited_chunk_ids) for c in g.claims])
+            vram = vram_used_mib()
+            if vram is not None:
+                vram_peak = max(vram_peak or 0, vram)
+            split_now = ollama_split(base_url, MODEL)
             writer.append(
                 {
                     "qid": qid,
@@ -124,6 +142,9 @@ def main(argv: list[str] | None = None) -> int:
                         for a in atoms
                     ],
                     "stats": g.stats,
+                    "mode": args.mode,
+                    "ollama_vram_fraction": split_now["vram_fraction"] if split_now else None,
+                    "vram_used_mib": vram,
                 }
             )
             print(
@@ -142,6 +163,12 @@ def main(argv: list[str] | None = None) -> int:
         "prompt_version": PROMPT_VERSION,
         "claim_splitter": SPLITTER_VERSION,
         "options": generator.options(),
+        "latency_label": "GPU-assisted" if args.mode == "gpu" else "CPU only",
+        "ollama_split_at_start": split_at_start,
+        "ollama_vram_fraction_per_row": sorted(
+            {r.get("ollama_vram_fraction") for r in rows}, key=lambda v: (v is None, v)
+        ),
+        "vram_peak_mib_this_session": vram_peak,
         "summary": summarise(rows),
         "power_this_session": power.as_dict(),
         "power_per_row": {
