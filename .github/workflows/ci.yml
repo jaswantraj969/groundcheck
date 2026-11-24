@@ -1,0 +1,64 @@
+name: ci
+
+# Needs no secrets, no datasets and no Ollama. Network is used only to install packages and the
+# pinned tools below. Every action is pinned to a full commit SHA (the tag is in the comment).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+      - name: Install backend dependencies (locked)
+        run: uv sync --locked --python 3.12
+        working-directory: backend
+      - name: Lint and format check (ruff)
+        run: bash scripts/tasks.sh lint
+      - name: Type check (mypy, backend and evals)
+        run: bash scripts/tasks.sh typecheck
+      - name: Unit tests (no datasets, no models)
+        run: .venv/bin/python -m pytest -q -m "not integration and not slow"
+        working-directory: backend
+      - name: No attribution strings, single commit identity
+        run: bash scripts/check_attribution.sh
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - name: gitleaks over the full history (pinned release, checksum verified)
+        env:
+          VERSION: 8.18.4
+          SHA256: ba6dbb656933921c775ee5a2d1c13a91046e7952e9d919f9bac4cec61d628e7d
+        run: |
+          curl -sSfL -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "${SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks detect --source . --no-banner --redact --log-opts=--all

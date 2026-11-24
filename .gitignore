@@ -1,0 +1,40 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data, models, caches (R8: never committed; downloaded by scripts with pinned revisions)
+data/
+models/
+*.parquet
+*.safetensors
+*.onnx
+*.gguf
+*.bin
+*.pt
+evals/cache/
+evals/results/raw/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Local
+var/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,32 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: check-merge-conflict
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.4
+    hooks:
+      - id: gitleaks
+  # Local hooks use the locked tool versions, so pre-commit and CI cannot disagree.
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: bash scripts/tasks.sh lint
+        language: system
+        pass_filenames: false
+        files: ^(backend|evals)/
+      - id: mypy
+        name: mypy
+        entry: bash scripts/tasks.sh typecheck
+        language: system
+        pass_filenames: false
+        files: ^(backend|evals)/
+      - id: no-attribution-trailers
+        name: no tool attribution strings in tracked files
+        entry: bash scripts/check_attribution.sh
+        language: system
+        pass_filenames: false
