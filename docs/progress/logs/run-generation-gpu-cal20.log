@@ -1,0 +1,52 @@
+ollama split at start: {'model': 'llama3.2:3b', 'digest': 'a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72', 'size_bytes': 2561000078, 'size_vram_bytes': 2561000078, 'vram_fraction': 1.0, 'context_length': 4096}
+1/20 63.9s claims=1 valid=True cached=False
+2/20 1.9s claims=1 valid=True cached=False
+3/20 1.0s claims=0 valid=True cached=False
+4/20 1.2s claims=1 valid=True cached=False
+5/20 1.4s claims=1 valid=True cached=False
+6/20 1.2s claims=1 valid=True cached=False
+7/20 1.2s claims=1 valid=True cached=False
+8/20 2.4s claims=2 valid=True cached=False
+9/20 2.6s claims=1 valid=True cached=False
+10/20 1.9s claims=1 valid=True cached=False
+11/20 3.0s claims=3 valid=True cached=False
+12/20 1.1s claims=0 valid=True cached=False
+13/20 1.4s claims=1 valid=True cached=False
+14/20 1.4s claims=1 valid=True cached=False
+15/20 2.0s claims=1 valid=True cached=False
+16/20 1.1s claims=1 valid=True cached=False
+17/20 1.3s claims=1 valid=True cached=False
+18/20 1.7s claims=1 valid=True cached=False
+19/20 1.1s claims=1 valid=True cached=False
+20/20 1.6s claims=1 valid=True cached=False
+{
+ "n": 20,
+ "schema_valid": 20,
+ "empty_answers": 2,
+ "empty_answers_on_unanswerable": 2,
+ "unanswerable": 10,
+ "claims_total": 21,
+ "atomic_claims_total": 21,
+ "claims_without_valid_citation": 0,
+ "invalid_citation_refs": 0,
+ "fresh_calls": 20,
+ "wall_seconds_excluding_first_fresh_call": {
+  "n": 19,
+  "median": 1.39,
+  "p90": 2.6,
+  "max": 3.05
+ },
+ "first_fresh_call_load_seconds": 0.04,
+ "prompt_tokens_median": 1128.0,
+ "output_tokens_median": 27.5,
+ "memory": {
+  "peak_process_rss_gib": 0.053,
+  "peak_runner_rss_gib": 3.053,
+  "lowest_free_gib": 0.655,
+  "total_gib": 15.638,
+  "abort_below_gib": 0.4
+ }
+}
+EXIT=0
+NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               
+llama3.2:3b    a80c4f17acd5    2.6 GB    100% GPU     4096       llamacpp    29 minutes from now    
