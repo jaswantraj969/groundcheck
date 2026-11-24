@@ -1,0 +1,13 @@
+2026-11-24T21:12:28+00:00 RUN calibration log=C:\Users\jknm6\Desktop\GroundCheck\docs\progress\logs\run-calibration-20261124T211228Z.log total timeout 10.0 h
+2026-11-24T21:12:28+00:00 keep-awake on
+2026-11-24T21:12:28+00:00 PREFLIGHT commit=3432bc962ad12a5fddfe9d37d5a41337452df591 free_gib=3.884 power=ac
+2026-11-24T21:12:28+00:00 PREFLIGHT OK
+2026-11-24T21:12:29+00:00 DRY RUN retrieval sealed with 2000 rows: True (skipped, Docker not started)
+2026-11-24T21:12:29+00:00 DRY RUN calibration/generation_gpu: 100 rows present (resumes from row 101)
+2026-11-24T21:12:29+00:00 DRY RUN calibration/verify_V1: 20 rows present (resumes from row 21)
+2026-11-24T21:12:29+00:00 DRY RUN calibration/verify_V2: 20 rows present (resumes from row 21)
+2026-11-24T21:12:29+00:00 DRY RUN ragtruth-cal/verify_V1: 0 rows present (resumes from row 1)
+2026-11-24T21:12:29+00:00 DRY RUN ragtruth-cal/verify_V2: 0 rows present (resumes from row 1)
+2026-11-24T21:12:29+00:00 DRY RUN ragtruth-cal/verify_V3-17m: 0 rows present (resumes from row 1)
+2026-11-24T21:12:29+00:00 DRY RUN ragtruth-cal/verify_V3-32m: 0 rows present (resumes from row 1)
+2026-11-24T21:12:29+00:00 DRY RUN ragtruth-cal/verify_V3-68m: 0 rows present (resumes from row 1)
