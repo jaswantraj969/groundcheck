@@ -4,6 +4,10 @@
 # GitHub Actions run: it uses this machine's OS, tools and services.
 set -u
 cd "$(dirname "$0")/.." || exit 2
+# Git Bash on Windows: use an upper-case drive letter (/C/...). With /c/..., Vitest can load its
+# internals twice and every suite fails with "Cannot read properties of undefined (reading
+# 'config')" (seen on this machine, 2026-11-24).
+case "$PWD" in /[a-z]/*) cd "/$(printf '%s' "${PWD:1:1}" | tr '[:lower:]' '[:upper:]')${PWD:2}" || exit 2 ;; esac
 root=$PWD
 failures=0
 

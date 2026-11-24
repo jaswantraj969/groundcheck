@@ -54,6 +54,58 @@ MODELS: dict[str, ModelSpec] = {
             "onnx/model.onnx": "7105da41f625c42eca24e9465ec99150d02a80e644659d7a1daa93a6357155d4"
         },
     ),
+    # V2: HHEM-2.1-Open weights. Loaded without trust_remote_code: the inference code is
+    # reimplemented in groundcheck/verify/hhem.py, with config and tokenizer from the pinned
+    # flan-t5-base files below (the remote code would fetch them unpinned).
+    "hhem-2.1-open": ModelSpec(
+        repo="vectara/hallucination_evaluation_model",
+        revision="de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8",
+        licence="apache-2.0",
+        weights={
+            "model.safetensors": "634de18a38cf1e991c1acd0f7a9e0d30f7ea187fba42bb4798f862d3edd31e72"
+        },
+        files=("config.json", "configuration_hhem_v2.py", "modeling_hhem_v2.py"),
+    ),
+    "flan-t5-base-tokenizer": ModelSpec(
+        repo="google/flan-t5-base",
+        revision="7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+        licence="apache-2.0",
+        weights={
+            "spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86"
+        },
+        files=("config.json", "tokenizer.json", "tokenizer_config.json", "special_tokens_map.json"),
+    ),
+    **{
+        f"tinylettuce-ettin-{size}-en": ModelSpec(
+            repo=f"KRLabsOrg/tinylettuce-ettin-{size}-en",
+            revision=revision,
+            licence="mit",
+            weights={"model.safetensors": sha},
+            files=(
+                "config.json",
+                "tokenizer.json",
+                "tokenizer_config.json",
+                "special_tokens_map.json",
+            ),
+        )
+        for size, revision, sha in (
+            (
+                "17m",
+                "358bde44e672cc11d838f1de1c1bda140109385b",
+                "a156b63146bc0d297d83872a94d936968490569e2afe62c820990b3cf1c074e2",
+            ),
+            (
+                "32m",
+                "6de4fce44172c405f661093726700a43055ee94e",
+                "b85752f1f51a1b3fc25270302dc73f93417e4653dea42f12c9ac487a9b7533bb",
+            ),
+            (
+                "68m",
+                "b4600806974fd5ad5808972f611e7f0a130bbde0",
+                "12f2d22bb4b4ec31e11e8cb85cfafa874b961f9a7cfec30fdd8eaa5c25710c2b",
+            ),
+        )
+    },
 }
 
 

@@ -89,5 +89,5 @@ packages = ["groundcheck", "evals"]
 exclude = ["(^|/)evals/(cache|results|splits)/"]
 
 [[tool.mypy.overrides]]
-module = ["psutil", "psutil.*", "scipy", "scipy.*", "onnxruntime", "onnxruntime.*", "pypdfium2", "pypdfium2.*", "pgvector", "pgvector.*", "rq", "rq.*"]
+module = ["psutil", "psutil.*", "scipy", "scipy.*", "onnxruntime", "onnxruntime.*", "pypdfium2", "pypdfium2.*", "pgvector", "pgvector.*", "rq", "rq.*", "torch", "torch.*", "transformers", "transformers.*", "safetensors", "safetensors.*", "lettucedetect", "lettucedetect.*"]
 ignore_missing_imports = true
