@@ -1,0 +1,80 @@
+{
+ "split": "calibration",
+ "mode": "gpu",
+ "model": "llama3.2:3b",
+ "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+ "prompt_version": "GEN-1",
+ "claim_splitter": "CS-1",
+ "options": {
+  "temperature": 0,
+  "seed": 42,
+  "num_ctx": 4096
+ },
+ "latency_label": "GPU-assisted",
+ "ollama_split_at_start": {
+  "model": "llama3.2:3b",
+  "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "size_bytes": 2561000078,
+  "size_vram_bytes": 2561000078,
+  "vram_fraction": 1.0,
+  "context_length": 4096
+ },
+ "ollama_vram_fraction_per_row": [
+  1.0
+ ],
+ "vram_peak_mib_this_session": 2634,
+ "runner_rss_peak_gib_this_session": 1.843,
+ "model_reloads_this_session": 2,
+ "reload_rule": {
+  "every_fresh_calls": 10,
+  "runner_rss_cap_gib": 2.0
+ },
+ "summary": {
+  "n": 100,
+  "schema_valid": 100,
+  "empty_answers": 10,
+  "empty_answers_on_unanswerable": 9,
+  "unanswerable": 48,
+  "claims_total": 98,
+  "atomic_claims_total": 98,
+  "claims_without_valid_citation": 0,
+  "invalid_citation_refs": 0,
+  "fresh_calls": 100,
+  "wall_seconds_excluding_first_fresh_call": {
+   "n": 99,
+   "median": 1.2,
+   "p90": 1.76,
+   "max": 9.54
+  },
+  "first_fresh_call_load_seconds": 0.04,
+  "prompt_tokens_median": 1029.0,
+  "output_tokens_median": 24.0
+ },
+ "power_this_session": {
+  "label": "ac",
+  "ac": 22,
+  "battery": 0,
+  "unknown": 0,
+  "latency_quotable": true
+ },
+ "power_per_row": {
+  "ac": 100,
+  "battery": 0,
+  "unknown": 0
+ },
+ "memory_this_session": {
+  "peak_process_rss_gib": 0.06,
+  "peak_runner_rss_gib": 1.843,
+  "lowest_free_gib": 3.166,
+  "total_gib": 15.638,
+  "abort_below_gib": 0.4
+ },
+ "provenance": {
+  "commit": "ad3f2e870259db3db3b56cff72a992d2c97f2960",
+  "tree_dirty": true,
+  "created_utc": "2026-11-24T21:09:54+00:00",
+  "python": "3.12.13",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "n": 100
+ }
+}

@@ -38,5 +38,5 @@ All timings on AC. With 170 claims these differences are not reliable; they set 
 
 ## Next
 
-The owner starts the calibration run (about 5.3 hours estimated). Then P6 results: thresholds per
+The owner starts the calibration run (first estimate 5.3 hours; revised to about 6 hours from scratch after the measured retrieval time, see phase-5-6-run1-stopped.md). Then P6 results: thresholds per
 alpha, frontier on calibration, verifier metrics, the V3 size and the G3 choice.

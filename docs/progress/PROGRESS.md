@@ -49,3 +49,13 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
   ADR-0008 (error definition, systems, G3 rule).
 - Standalone calibration run ready (scripts/run_calibration.ps1). Reports: phase-4.md,
   phase-5-6-prep.md.
+
+## 2026-11-25 — calibration run 1 stopped; cause found and fixed
+
+- Retrieval finished (2000 rows, 81.5 min). Generation stopped at row 78:
+  "MemoryAbort: free RAM 0.325 GiB fell below 0.400 GiB", reported as exit 1.
+- Cause: Ollama's runner grows by about 120 MB per request even with the model 100% on the GPU;
+  WSL had released its memory. Fix: reload the model every 10 calls (ADR-0009); verified on 22
+  rows (runner peak 1.843 GiB, lowest free 3.166 GiB). RAM aborts now exit 3; log writer fixed;
+  RAM gate after Docker stops; retrieval skipped when sealed.
+  Report: docs/progress/reports/phase-5-6-run1-stopped.md.

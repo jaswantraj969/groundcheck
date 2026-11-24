@@ -35,3 +35,11 @@ Date: 2026-11-25. Decided from calibration-side measurements only; no test data 
 
 - RAGTruth verifier metrics rest on about 1900 claims per part rather than all responses.
 - The 20-item numbers above are feasibility measurements, not results.
+
+## Addendum 2026-11-25: measured time
+
+The first calibration run measured retrieval at 81.5 min for 1980 questions (about 2.5 s per
+question, docs/progress/logs/run-calibration-20261124T192243Z.log), not the estimated 38 min:
+the estimate came from the retrieval evaluation, which embedded all queries in one batch. With
+the generator reloads of ADR-0009 (about 12 min), a full calibration run is about 6 h, not 5.3 h.
+The test run will take about as long. N stays at 2000.

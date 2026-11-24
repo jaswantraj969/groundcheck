@@ -52,4 +52,4 @@ VERIFIED needs a log or result file as evidence.
 | P4 | Pipeline and minimal chat UI | IMPLEMENTED BUT UNVERIFIED (unit tests only) | backend/tests/unit/test_decide.py, frontend/src/components/AnswerView.test.tsx |
 | P5 | V1, V2, V3 implemented; known-answer tests | VERIFIED | backend/tests/slow/test_verifiers_known_answers.py |
 | P5 | Verifier feasibility (RAM, latency, 20 items) | VERIFIED | docs/progress/logs/run-verifier-feasibility-*.log |
-| P5/P6 | Calibration run | NOT STARTED (owner starts scripts/run_calibration.ps1) | |
+| P5/P6 | Calibration run | IN PROGRESS (run 1 stopped by RAM ABORT at generation row 78; cause fixed, ADR-0009; retrieval 2000/2000 sealed, generation 100/2000) | docs/progress/logs/run-calibration-20261124T192243Z.log, docs/progress/logs/diagnose-runner-memory.txt |

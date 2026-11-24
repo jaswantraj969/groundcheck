@@ -4,9 +4,9 @@ Any new session reads this file, then [PROGRESS.md](PROGRESS.md) and [TASKS.md](
 
 | Item | Value |
 |---|---|
-| Current phase | P5/P6: waiting for the owner to start the calibration run |
+| Current phase | P5/P6: calibration run stopped (RAM ABORT in generation); fixed; waiting for the owner to restart it |
 | Last verified commit | see `git log -1`; 97 unit + 3 frontend tests pass |
-| Running now | nothing. Docker Desktop stopped. |
+| Running now | nothing. Docker Desktop stopped. Stage files: retrieval 2000/2000 sealed, generation_gpu 100/2000 |
 | Next | Owner runs `powershell -ExecutionPolicy Bypass -File scripts\run_calibration.ps1`; then analyse evals/results/calibration_squad.json and verifiers_ragtruth_cal.json; then P7 |
 
 ## Standing rules (short form; the full brief is the owner's prompt)

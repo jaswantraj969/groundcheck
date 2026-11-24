@@ -1,0 +1,46 @@
+Diagnosis of the stopped calibration run (run-calibration-20261124T192243Z.log), 2026-11-24/25
+
+1. The error, quoted from the run log:
+   groundcheck.runtime.memory.MemoryAbort: free RAM 0.325 GiB fell below 0.400 GiB
+   2026-11-24T20:47:34+00:00 STEP END generate-squad-cal: exit 1 in 2.6 min
+   The guard raised MemoryAbort; the runner did not catch it, so Python exited with 1.
+
+2. What used the RAM:
+   - Model placement at the start of generation (ollama ps via /api/ps, from the run log):
+     size_bytes 2561000078, size_vram_bytes 2561000078, vram_fraction 1.0 (fully on the GPU).
+   - WSL/Docker: free RAM was 3.842 GiB right after "docker desktop stop" (heartbeat in the
+     run log). After the run, Get-Process showed no vmmem/vmmemWSL process; Docker was stopped.
+     WSL released its memory; it was not the cause.
+   - Ollama's runner: after the run, with the model 100% on the GPU, llama-server held 2421 MB
+     of working set.
+   - Rows finished before the abort: 78 of 2000 in evals/cache/stages/calibration/
+     generation_gpu.jsonl (rows 1-20 from the earlier 20-question measurement, rows 21-78 from
+     this run); 79 replies in the generation cache.
+
+3. Measurements (scratch diagnostic, calibration retrieval rows 79-108, outputs not stored):
+   llama-server working set in MB after loading, then after every 5 generation calls:
+     default options:          [718, 1244, 1855, 2475, 3101, 3453, 2107]  free 0.901 GiB at end
+     use_mmap = false:         [718, 1245, 1856, 2476, 3101, 3678, 4283]  free 0.279 GiB at end
+     no JSON format (20 calls):[718, 1244, 1855, 2476, 3096, 3673, 4278]
+   The runner grows by about 120 MB per request whether or not memory mapping or the JSON
+   schema is used, and does not give it back. (The one drop in the default series is Windows
+   trimming the working set, not a release.) At load it holds 718 MB in every mode.
+   Unload + reload: 3.61 s, 3.53 s, 3.53 s; the runner is back at 718 MB each time.
+   Determinism across reloads: the first 5 calibration questions regenerated on a freshly
+   loaded model, bypassing the cache: 5/5 byte-identical to the stored replies.
+
+4. Fix (ADR-0009): the generation stage unloads and reloads the model after every 10 fresh
+   calls, or earlier if llama-server exceeds 2.0 GiB, and checks after each load that the model
+   is 100% in VRAM. Check run (docs/progress/logs/run-generation-reload-check.log, rows 79-100):
+   runner_rss_gib per row 0.723 ... 1.79, reload, 0.724 ... 1.843, reload, 0.724, 0.832;
+   2 reloads; vram_fraction 1.0 on every row; lowest free RAM 3.166 GiB; 22 of 22 timings on AC.
+
+5. Other faults found and fixed:
+   - A RAM abort ended with exit 1. All runners now exit with ABORT_EXIT_CODE = 3 and print
+     "RAM ABORT"; the orchestrator reports "RAM ABORT" and exits 3.
+   - Heartbeat lines and step output were written through two file handles, so some log lines
+     were cut ("1-24T19:30:43...", "RTBEAT ..."). Step output now goes through one locked writer.
+   - Appending to a sealed stage file left its old done-marker in place; appending now removes it.
+   - The orchestrator now waits for vmmem to release after Docker stops (wsl --shutdown if it
+     has not after 180 s), re-checks free RAM >= 2 GiB before generation and before the
+     verifiers, and skips retrieval (and Docker) when the retrieval stage is already sealed.

@@ -36,3 +36,6 @@ Recorded as they are found (R13). Each entry says where it came from.
   trained on single sentences, and its support scores are poorly calibrated on long contexts
   (feasibility run: Brier 0.784 on 170 RAGTruth claims,
   evals/results/dev/verifiers_ragtruth_cal_first20.json).
+- Ollama 0.40.15's runner grows by about 120 MB per request on this machine. Generation
+  reloads the model every 10 requests to stay within RAM (ADR-0009); outputs were identical
+  after a reload in the 5 cases checked, but not every reload was checked.
