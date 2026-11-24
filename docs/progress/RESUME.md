@@ -4,10 +4,10 @@ Any new session reads this file, then [PROGRESS.md](PROGRESS.md) and [TASKS.md](
 
 | Item | Value |
 |---|---|
-| Current phase | P3 (BLOCKED on free RAM; see reports/phase-3-blocked.md) |
-| Last verified commit | 191ec44 (62 unit + 2 integration tests pass) |
-| Running now | nothing. Docker services groundcheck-postgres-1 and groundcheck-redis-1 are up |
-| Next | After RAM is freed: `bash scripts/tasks.sh retrieval-eval` (calibration), then P4 cost measurement (CPU vs GPU ADR) |
+| Current phase | P4 (BLOCKED on free RAM during CPU generation) |
+| Last verified commit | edccacb (70 unit tests pass; retrieval results 08a1273) |
+| Running now | nothing. Docker Desktop stopped; Ollama running with llama3.2:3b loaded (keep-alive) |
+| Next | Free RAM, then resume `python -m evals.runners.stage_generate --split calibration --n 20 --mode cpu` (1 of 20 rows done), then `--mode gpu`; GPU/CPU ADR; set SQuAD N |
 
 ## Standing rules (short form; the full brief is the owner's prompt)
 

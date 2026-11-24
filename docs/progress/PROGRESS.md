@@ -30,3 +30,12 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
   Tests pass at 191ec44.
 - The first retrieval run was refused and then aborted by the memory guard (0.318 GiB free).
   Stopped to ask the owner to free RAM. Report: docs/progress/reports/phase-3-blocked.md.
+
+## 2026-11-24 — retrieval measured; generation blocked on RAM
+
+- Owner allowed restarting Ollama and stopping Docker when not needed. Ollama stopped: 4446 MB free.
+- Retrieval on 1000 SQuAD calibration questions (08a1273): recall@5 dense 0.938, lexical 0.753,
+  hybrid 0.91, hybrid + rerank 0.979. RRF below dense alone; the reranker recovers it.
+- Staged pipeline (retrieve with Docker, generate without). Docker stopped; Ollama started: 2432 MB free.
+- CPU generation aborted after 1 of 20 items: free RAM fell to 0.328 GiB with llama-server at
+  2507 MB and Chrome at 3453 MB. Stopped as instructed (docs/progress/logs/run-generation-cpu-cal20.log).

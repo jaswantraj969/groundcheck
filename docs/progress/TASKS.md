@@ -10,7 +10,7 @@ VERIFIED needs a log or result file as evidence.
 | A1 | Repo, CI, RESUME/PROGRESS/TASKS/ADRs in place | IMPLEMENTED BUT UNVERIFIED (local CI mirror passes; GitHub CI runs only after G2) | docs/progress/logs/ci-local.txt |
 | A2 | Licences and sources of all data and models verified and documented | IN PROGRESS (licences recorded; revision pins and checksums added when files are downloaded) | docs/datasets.md, docs/models.md |
 | A3 | Splits fixed, cross-split duplicates checked before any test read | VERIFIED | evals/splits/, docs/progress/logs/cross-split-duplicates.txt (commit d161a8a) |
-| A4 | Hybrid retrieval with recall@k and MRR reported (calibration split) | BLOCKED (free RAM) | docs/progress/logs/run-retrieval-smoke-abort.txt |
+| A4 | Hybrid retrieval with recall@k and MRR reported (calibration split) | VERIFIED | evals/results/retrieval_squad_calibration.json (n=1000, commit 08a1273) |
 | A5 | Cited generation with schema validation; claim splitting tested | IN PROGRESS (unit-tested; no model call yet) | backend/tests/unit/test_generation.py, test_claims.py |
 | A6 | At least 3 verifiers implemented, with measured RAM, latency and RAGTruth metrics | NOT STARTED | |
 | A7 | Threshold selection implemented with unit-tested statistics; thresholds fixed per alpha before the test read | IN PROGRESS (statistics and rule implemented and tested; thresholds not chosen yet) | backend/tests/unit/test_policy_stats.py, docs/adr/0004-threshold-rule.md |
@@ -46,5 +46,7 @@ VERIFIED needs a log or result file as evidence.
 | P3 | Schema, migration, Compose services | VERIFIED | backend/tests/integration/ (2 passed at 191ec44) |
 | P3 | Chunker and parsers | VERIFIED | backend/tests/unit/test_chunking.py, test_parsers.py |
 | P3 | Hybrid retrieval | IMPLEMENTED BUT UNVERIFIED on SQuAD | backend/tests/integration/test_retrieval_pg.py |
-| P3 | Retrieval metrics on SQuAD calibration | BLOCKED (free RAM) | docs/progress/logs/run-retrieval-smoke-abort.txt |
+| P3 | Retrieval metrics on SQuAD calibration | VERIFIED | evals/results/retrieval_squad_calibration.json, docs/progress/logs/run-retrieval-squad-calibration.log |
 | P4 | Generator client, prompt GEN-1, claim splitter CS-1 | IMPLEMENTED BUT UNVERIFIED | backend/tests/unit/ |
+| P4 | Generator RAM and latency on 20 items (CPU) | BLOCKED (free RAM; 1 of 20 done) | docs/progress/logs/run-generation-cpu-cal20.log |
+| P5 | Verifier interface and V1 (NLI) | IMPLEMENTED BUT UNVERIFIED | backend/tests/unit/test_verify_base.py |
