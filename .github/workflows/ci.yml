@@ -14,6 +14,17 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.0-pg16@sha256:a132765ec351c65111b5b675928a3a0515a466a40f97277329db8b8209ad8bc9
+        env:
+          POSTGRES_DB: groundcheck
+          POSTGRES_USER: groundcheck
+          POSTGRES_PASSWORD: ci-only
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U groundcheck -d groundcheck"
+          --health-interval 5s --health-timeout 3s --health-retries 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
@@ -27,6 +38,11 @@ jobs:
       - name: Unit tests (no datasets, no models)
         run: .venv/bin/python -m pytest -q -m "not integration and not slow"
         working-directory: backend
+      - name: Integration tests (PostgreSQL with pgvector; fake embedder, no model files)
+        run: .venv/bin/python -m pytest -q -m integration
+        working-directory: backend
+        env:
+          GROUNDCHECK_TEST_POSTGRES: postgresql+psycopg://groundcheck:ci-only@127.0.0.1:5433
       - name: No attribution strings, single commit identity
         run: bash scripts/check_attribution.sh
 

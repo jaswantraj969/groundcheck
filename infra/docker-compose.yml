@@ -1,0 +1,30 @@
+# Development services. Ports are bound to 127.0.0.1 only and differ from the defaults
+# (5433, 6380) so they do not collide with other local projects.
+name: groundcheck
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg16@sha256:a132765ec351c65111b5b675928a3a0515a466a40f97277329db8b8209ad8bc9
+    environment:
+      POSTGRES_DB: groundcheck
+      POSTGRES_USER: groundcheck
+      POSTGRES_PASSWORD: ${GROUNDCHECK_DB_PASSWORD:-groundcheck}
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U groundcheck -d groundcheck"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine@sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f
+    ports: ["127.0.0.1:6380:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:

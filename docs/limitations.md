@@ -12,3 +12,7 @@ Recorded as they are found (R13). Each entry says where it came from.
   them only on the official RAGTruth test split (ADR-0003), which leaves 450 sources for
   calibration and test together.
 - The reranker's training data (MS MARCO) has terms that were not checked (docs/models.md).
+- The claim splitter (CS-1) is rule-based: it splits at sentence ends and semicolons, not into
+  semantic atomic facts. A sentence ending in a one-letter word ("plan B.") is not split, because
+  that pattern is treated as an initial (backend/tests/unit/test_claims.py).
+- PDF pages without a text layer are reported but not OCR'd.

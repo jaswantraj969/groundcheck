@@ -1,0 +1,11 @@
+2026-11-24 (local), commit before the P3 code commit
+Command: bash scripts/tasks.sh retrieval-eval --limit 50   (SQuAD calibration split only)
+Attempt 1: refused to start under the 2 GiB long-run rule: "refusing to start: 0.506 GiB free,
+  at least 2.000 GiB needed". The runner was then changed to use the per-step 0.4 GiB guard,
+  because this evaluation takes minutes, not 20+.
+Attempt 2: aborted during ingestion: "MemoryAbort: free RAM 0.318 GiB is below 0.400 GiB".
+  The database transaction rolled back; no result file was written.
+Largest processes at the time (Get-Process working set): vmmemWSL 2360 MB (Docker VM),
+  "ollama app" 1472 MB (no model loaded; started at 20:47 by the first `ollama --version` call),
+  VS Code about 1080 MB over four processes, Windows Defender 438 MB.
+Free physical memory: 523 MB.

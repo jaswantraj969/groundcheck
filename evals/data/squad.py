@@ -25,6 +25,8 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
+from groundcheck.ingest.chunking import Chunk, Section
+
 
 @dataclass(frozen=True)
 class Question:
@@ -122,3 +124,35 @@ def check_disjoint(splits: Sequence[SquadSplit]) -> None:
                 if item in seen:
                     raise ValueError(f"{attribute[:-1]} {item!r} in {seen[item]} and {split.name}")
                 seen[item] = split.name
+
+
+def article_sections(dev: Mapping[str, Any], title: str) -> list[Section]:
+    """One section per paragraph, in paragraph order, so chunks never span two paragraphs."""
+    for article in dev["data"]:
+        if str(article["title"]) == title:
+            return [
+                Section(text=str(p["context"]), title=paragraph_id(title, i))
+                for i, p in enumerate(article["paragraphs"])
+            ]
+    raise KeyError(title)
+
+
+def answer_starts(dev: Mapping[str, Any]) -> dict[str, list[int]]:
+    """question id -> character offsets of its gold answers within its paragraph."""
+    out: dict[str, list[int]] = {}
+    for article in dev["data"]:
+        for paragraph in article["paragraphs"]:
+            for qa in paragraph["qas"]:
+                out[str(qa["id"])] = sorted({int(a["answer_start"]) for a in qa.get("answers", [])})
+    return out
+
+
+def relevant_chunks(
+    chunks: Sequence[Chunk], paragraph_index: int, starts: Sequence[int]
+) -> set[str]:
+    """Chunks of the gold paragraph that contain the start of at least one gold answer."""
+    return {
+        c.chunk_id
+        for c in chunks
+        if c.section_index == paragraph_index and any(c.start <= s < c.end for s in starts)
+    }

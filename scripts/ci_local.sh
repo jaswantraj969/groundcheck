@@ -19,6 +19,7 @@ step() {
 step lint bash scripts/tasks.sh lint
 step typecheck bash scripts/tasks.sh typecheck
 step tests bash scripts/tasks.sh test
+step tests-integration bash scripts/tasks.sh test-integration
 step attribution bash scripts/check_attribution.sh
 
 if [ -f frontend/package.json ]; then

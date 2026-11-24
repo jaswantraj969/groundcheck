@@ -12,8 +12,11 @@ separator=":"
 case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) separator=";" ;; esac
 export PYTHONPATH="$root$separator$root/backend/src"
 
+compose=(docker compose -f infra/docker-compose.yml)
+export GROUNDCHECK_TEST_POSTGRES="${GROUNDCHECK_TEST_POSTGRES:-postgresql+psycopg://groundcheck:groundcheck@127.0.0.1:5433}"
+
 usage() {
-  echo "usage: scripts/tasks.sh <test|lint|format|typecheck|ci>"
+  echo "usage: scripts/tasks.sh <test|test-integration|lint|format|typecheck|ci|db-up|db-down|migrate|models|data|retrieval-eval>"
 }
 
 case "${1:-}" in
@@ -21,6 +24,14 @@ case "${1:-}" in
     (cd backend && ../"$python" -m pytest -q -m "not integration and not slow") || exit $?
     if [ -f frontend/package.json ]; then npm --prefix frontend test; fi
     ;;
+  test-integration)
+    (cd backend && ../"$python" -m pytest -q -m integration) ;;
+  db-up) "${compose[@]}" up -d --wait postgres redis ;;
+  db-down) "${compose[@]}" down ;;
+  migrate) (cd backend && ../"$python" -m alembic upgrade head) ;;
+  models) "$python" -m groundcheck.models.registry ;;
+  data) "$python" -m evals.data.download ;;
+  retrieval-eval) "$python" -m evals.runners.retrieval_squad "${@:2}" ;;
   lint)
     (cd backend &&
       ../"$python" -m ruff check . ../evals ../scripts --config pyproject.toml &&
