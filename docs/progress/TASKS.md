@@ -9,7 +9,7 @@ VERIFIED needs a log or result file as evidence.
 |---|---|---|---|
 | A1 | Repo, CI, RESUME/PROGRESS/TASKS/ADRs in place | IMPLEMENTED BUT UNVERIFIED (local CI mirror passes; GitHub CI runs only after G2) | docs/progress/logs/ci-local.txt |
 | A2 | Licences and sources of all data and models verified and documented | IN PROGRESS (licences recorded; revision pins and checksums added when files are downloaded) | docs/datasets.md, docs/models.md |
-| A3 | Splits fixed, cross-split duplicates checked before any test read | NOT STARTED | |
+| A3 | Splits fixed, cross-split duplicates checked before any test read | VERIFIED | evals/splits/, docs/progress/logs/cross-split-duplicates.txt (commit d161a8a) |
 | A4 | Hybrid retrieval with recall@k and MRR reported (calibration split) | NOT STARTED | |
 | A5 | Cited generation with schema validation; claim splitting tested | NOT STARTED | |
 | A6 | At least 3 verifiers implemented, with measured RAM, latency and RAGTruth metrics | NOT STARTED | |
@@ -39,4 +39,7 @@ VERIFIED needs a log or result file as evidence.
 | P1 | Contribution statement adjusted | VERIFIED | docs/adr/0002-contribution-statement.md |
 | P1 | RAGTruth contamination handled | VERIFIED | docs/adr/0003-ragtruth-splits.md |
 | P6 (early) | Clopper-Pearson and threshold rule | VERIFIED | backend/tests/unit/test_policy_stats.py, docs/adr/0004-threshold-rule.md |
-| P2 (early) | Split builders and duplicate check (logic only) | VERIFIED on synthetic data | evals/tests/ |
+| P2 | Split builders and duplicate check | VERIFIED | evals/tests/, docs/progress/logs/cross-split-duplicates.txt |
+| P2 | Pinned downloads with sha256 | VERIFIED | evals/data/manifest.json, docs/progress/logs/download-record.log |
+| P2 | Demo corpus download | NOT STARTED | |
+| P2 | SQuAD sample size N | NOT STARTED | set after P4 (ADR-0005) |

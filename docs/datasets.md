@@ -1,11 +1,34 @@
 # Datasets
 
 Every fact below was read from the official source on 2026-11-24 (rule R2). No dataset file is
-committed (R8). Download scripts pin the revision and check sha256 (added in P2).
+committed (R8). `python -m evals.data.download` fetches each file from a pinned URL, resumes
+interrupted downloads, and checks the sha256 recorded in `evals/data/manifest.json`
+(first download log: docs/progress/logs/download-record.log).
+
+| File | Pinned URL | sha256 | Bytes |
+|---|---|---|---|
+| RAGTruth response.jsonl | raw.githubusercontent.com/ParticleMedia/RAGTruth/c103204b9ce28d6bbad859304bf30de72b8ed8fe/dataset/response.jsonl | e4c2e4ac24fff676d8984cc61c35d791612fadc58015335d97dd632375e18073 | 21458735 |
+| RAGTruth source_info.jsonl | raw.githubusercontent.com/ParticleMedia/RAGTruth/c103204b9ce28d6bbad859304bf30de72b8ed8fe/dataset/source_info.jsonl | 0dffc26ea9f3c1c3d7c7e8336b56ef1646e3cec876edffcca3c9c624d12d578b | 15117971 |
+| SQuAD dev-v2.0.json | rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json (no versioned URL; the sha256 pins it) | 80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8 | 4370528 |
+
+## Splits (IDs only, evals/splits/)
+
+| Split | Unit | Size | Rule |
+|---|---|---|---|
+| squad_v2/calibration | article | 18 articles, 644 paragraphs, 6168 questions (3169 answerable, 2999 unanswerable) | ADR-0005 |
+| squad_v2/test | article | 17 articles, 560 paragraphs, 5705 questions (2759 answerable, 2946 unanswerable) | ADR-0005 |
+| ragtruth/cal | source | 225 sources, 1350 responses | ADR-0003 |
+| ragtruth/test | source | 225 sources, 1350 responses | ADR-0003 |
+
+Counts from evals/splits/squad_v2/summary.json and docs/progress/logs/cross-split-duplicates.txt.
+
+Cross-split duplicates (checked before any test read; docs/progress/logs/cross-split-duplicates.txt):
+SQuAD paragraphs 0 pairs; SQuAD questions 1 exact pair (kept, ADR-0005); RAGTruth sources across
+train, cal and test 0 pairs at word 5-gram Jaccard >= 0.8 (4 pairs at >= 0.3, 0 at >= 0.5).
 
 | ID | Dataset | Use | Licence (as stated) | Source |
 |---|---|---|---|---|
-| D1 | RAGTruth v1.1 | Verifier evaluation | MIT ("MIT License / Copyright (c) 2023 Particle Media", repository LICENSE file, covers `dataset/`) | https://github.com/ParticleMedia/RAGTruth |
+| D1 | RAGTruth (commit c103204, after release v1.1) | Verifier evaluation | MIT ("MIT License / Copyright (c) 2023 Particle Media", repository LICENSE file, covers `dataset/`) | https://github.com/ParticleMedia/RAGTruth |
 | D2 | SQuAD 2.0 dev | End-to-end answer/abstain evaluation | CC BY-SA 4.0 ("distributed under the CC BY-SA 4.0 license", official site) | https://rajpurkar.github.io/SQuAD-explorer/ |
 | D3 | Kubernetes documentation (subset) | Demo corpus for the app and screenshots | CC BY 4.0 ("Documentation Distributed under CC BY 4.0", kubernetes.io footer; LICENSE in kubernetes/website) | https://github.com/kubernetes/website |
 | D4 | FinanceBench or an owner-reviewed set | Optional | Not checked; not planned | — |

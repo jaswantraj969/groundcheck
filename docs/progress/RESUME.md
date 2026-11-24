@@ -4,10 +4,10 @@ Any new session reads this file, then [PROGRESS.md](PROGRESS.md) and [TASKS.md](
 
 | Item | Value |
 |---|---|
-| Current phase | P2 (data) |
-| Last verified commit | 6b34a25 (local CI mirror, docs/progress/logs/ci-local.txt) |
+| Current phase | P3 (ingestion and hybrid retrieval) |
+| Last verified commit | d161a8a (splits frozen; hooks passed) |
 | Running now | nothing |
-| Next | P2: download scripts (pinned, checksummed), SQuAD and RAGTruth splits, duplicate check |
+| Next | P3: Postgres + pgvector schema, chunker, embeddings, hybrid retrieval, recall@k/MRR on SQuAD calibration |
 
 ## Standing rules (short form; the full brief is the owner's prompt)
 

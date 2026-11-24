@@ -15,3 +15,11 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
 - P1: licences checked and logged (docs/progress/logs/sources-check.txt); related work written;
   ADR-0002 (narrower contribution), ADR-0003 (RAGTruth contamination), ADR-0004 (threshold rule).
 - Reports: docs/progress/reports/phase-0.md, phase-1.md.
+
+## 2026-11-24 — P2 done
+
+- Datasets downloaded with pinned URLs and sha256; splits frozen (IDs only) in d161a8a.
+- Duplicate check before any test read: 0 SQuAD paragraph pairs, 1 exact SQuAD question (kept),
+  0 RAGTruth source pairs at Jaccard >= 0.8.
+- Found and fixed: `.gitignore` hid evals/data/ (commit 6b34a25 is incomplete). Report:
+  docs/progress/reports/phase-2.md.
