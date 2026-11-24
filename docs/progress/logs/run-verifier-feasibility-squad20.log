@@ -1,0 +1,26 @@
+=== V1
+{"load_seconds": 1.91, "memory": {"peak_process_rss_gib": 0.493, "peak_runner_rss_gib": 0.042, "lowest_free_gib": 3.492, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 20, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\calibration\verify_V1.jsonl sha256=b8771630754d4a07a894d9933cb47b3800459f8af6290fe38d2a2b8917606427 claims=21 seconds_total=1.96
+EXIT=0
+=== V2
+{"load_seconds": 9.67, "memory": {"peak_process_rss_gib": 0.895, "peak_runner_rss_gib": 0.042, "lowest_free_gib": 3.121, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 20, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\calibration\verify_V2.jsonl sha256=aa9334db511c9dd023e9ad0fd2ad5c58e1cae3bce76a52edbf1c643bea207fb3 claims=21 seconds_total=10.93
+EXIT=0
+=== V3-17m
+Loading weights:   0%|          | 0/48 [00:00<?, ?it/s]Loading weights: 100%|██████████| 48/48 [00:00<00:00, 3428.29it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{"load_seconds": 6.96, "memory": {"peak_process_rss_gib": 0.432, "peak_runner_rss_gib": 0.042, "lowest_free_gib": 3.487, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 20, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\calibration\verify_V3-17m.jsonl sha256=ce529aacc430b4a8ae0113d4ec35945aa01a7eede8a4979efc78ba034aae7049 claims=21 seconds_total=8.38
+EXIT=0
+=== V3-32m
+Loading weights:   0%|          | 0/66 [00:00<?, ?it/s]Loading weights: 100%|██████████| 66/66 [00:00<00:00, 1179.82it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{"load_seconds": 8.0, "memory": {"peak_process_rss_gib": 0.491, "peak_runner_rss_gib": 0.042, "lowest_free_gib": 3.363, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 20, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\calibration\verify_V3-32m.jsonl sha256=e48476882523d52aa4d3b50d53efe88a30839c79cf73778ee9b22d05fb0069e7 claims=21 seconds_total=8.81
+EXIT=0
+=== V3-68m
+Loading weights:   0%|          | 0/120 [00:00<?, ?it/s]Loading weights:  12%|█▎        | 15/120 [00:00<00:00, 137.11it/s]Loading weights:  25%|██▌       | 30/120 [00:00<00:00, 139.02it/s]Loading weights: 100%|██████████| 120/120 [00:00<00:00, 520.40it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{"load_seconds": 7.88, "memory": {"peak_process_rss_gib": 0.631, "peak_runner_rss_gib": 0.042, "lowest_free_gib": 3.207, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 20, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\calibration\verify_V3-68m.jsonl sha256=461897b7a878f122e4ea708ac2e6e449d46144e900fb88f61e40f64e6f8adc80 claims=21 seconds_total=9.73
+EXIT=0

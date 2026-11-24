@@ -1,0 +1,27 @@
+=== V1 2026-11-24T18:40:22Z
+{"load_seconds": 1.92, "memory": {"peak_process_rss_gib": 0.848, "peak_runner_rss_gib": 0.044, "lowest_free_gib": 2.886, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 20, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\ragtruth-cal\verify_V1_first20.jsonl sha256=f72edc9d8c9a0d9ce2bce38680b3801d9c8c46bdadc9ce5e8a586da77b7abe6c
+EXIT=0
+=== V2 2026-11-24T18:44:20Z
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1033 > 512). Running this sequence through the model will result in indexing errors
+{"load_seconds": 10.42, "memory": {"peak_process_rss_gib": 1.649, "peak_runner_rss_gib": 0.043, "lowest_free_gib": 2.055, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 20, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\ragtruth-cal\verify_V2_first20.jsonl sha256=366ed015145c1f3f82ae67612e07a3fd6e992c4149927e3ac642abab6c8a921c
+EXIT=0
+=== V3-17m 2026-11-24T18:54:08Z
+Loading weights:   0%|          | 0/48 [00:00<?, ?it/s]Loading weights: 100%|██████████| 48/48 [00:00<00:00, 13515.48it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{"load_seconds": 5.36, "memory": {"peak_process_rss_gib": 0.472, "peak_runner_rss_gib": 0.042, "lowest_free_gib": 3.661, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 20, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\ragtruth-cal\verify_V3-17m_first20.jsonl sha256=5aac74e30981e2f64816e97715150a2a1474123bd0eb400acd5a006fc3b97291
+EXIT=0
+=== V3-32m 2026-11-24T18:55:01Z
+Loading weights:   0%|          | 0/66 [00:00<?, ?it/s]Loading weights: 100%|██████████| 66/66 [00:00<00:00, 2055.91it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{"load_seconds": 5.24, "memory": {"peak_process_rss_gib": 0.539, "peak_runner_rss_gib": 0.042, "lowest_free_gib": 3.623, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 20, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\ragtruth-cal\verify_V3-32m_first20.jsonl sha256=e20d18534eacb8eeadcddb2776bb63c11e356ccda4905c8983606cee3722092c
+EXIT=0
+=== V3-68m 2026-11-24T18:56:29Z
+Loading weights:   0%|          | 0/120 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 17/120 [00:00<00:00, 141.99it/s]Loading weights: 100%|██████████| 120/120 [00:00<00:00, 976.62it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{"load_seconds": 5.58, "memory": {"peak_process_rss_gib": 0.679, "peak_runner_rss_gib": 0.042, "lowest_free_gib": 3.452, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 20, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\ragtruth-cal\verify_V3-68m_first20.jsonl sha256=53ab05c3eaedefa449afaf6d5c0ac18451ceee6ec4e83588151ac2e30dc81321
+EXIT=0

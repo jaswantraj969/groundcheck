@@ -1,0 +1,272 @@
+"""Long-run orchestrator: pre-flight, keep-awake, heartbeats, per-step and total timeouts, one log.
+
+Plans:
+- calibration: SQuAD calibration stages (N questions) and RAGTruth calibration verifier runs,
+  then the V3 size choice and the threshold/frontier analysis. Never reads a test split.
+
+Every step is resumable: stage files keep finished rows and are sealed with a sha256 marker, so
+rerunning the same command continues where it stopped. Docker runs only for the retrieval step;
+Ollama only for generation (ADR-0006).
+
+Usage (from the repository root):
+  backend/.venv/Scripts/python.exe scripts/orchestrate.py calibration
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import threading
+import time
+from collections.abc import Callable
+from datetime import UTC, datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "backend" / "src")]
+
+import httpx
+
+from groundcheck.runtime.memory import LONG_RUN_MIN_FREE_GIB, free_gib
+from groundcheck.runtime.power import power_state
+
+PYTHON = sys.executable
+OLLAMA_URL = os.environ.get("GROUNDCHECK_OLLAMA_URL", "http://127.0.0.1:11434")
+MODEL = "llama3.2:3b"
+MODEL_DIGEST = "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+COMPOSE = ["docker", "compose", "-f", str(ROOT / "infra" / "docker-compose.yml")]
+N_SQUAD = 2000
+
+
+class Run:
+    def __init__(self, name: str, total_hours: float) -> None:
+        stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+        self.log_path = ROOT / "docs" / "progress" / "logs" / f"run-{name}-{stamp}.log"
+        self.log_path.parent.mkdir(parents=True, exist_ok=True)
+        self.deadline = time.monotonic() + total_hours * 3600
+        self.step = "start"
+        self.stop = threading.Event()
+        self.env = os.environ | {
+            "PYTHONPATH": os.pathsep.join([str(ROOT), str(ROOT / "backend" / "src")]),
+            "PYTHONUNBUFFERED": "1",
+        }
+
+    def log(self, message: str) -> None:
+        line = f"{datetime.now(UTC).isoformat(timespec='seconds')} {message}"
+        print(line, flush=True)
+        with self.log_path.open("a", encoding="utf-8", newline="\n") as handle:
+            handle.write(line + "\n")
+
+    def heartbeat(self) -> None:
+        while not self.stop.wait(60):
+            self.log(f"HEARTBEAT step={self.step} free_gib={free_gib():.3f} power={power_state()}")
+
+    def run(self, label: str, args: list[str], timeout_minutes: float) -> None:
+        self.step = label
+        remaining = self.deadline - time.monotonic()
+        if remaining <= 0:
+            raise SystemExit(f"TOTAL TIMEOUT before step {label}")
+        timeout = min(timeout_minutes * 60, remaining)
+        self.log(f"STEP START {label}: {' '.join(args)} (timeout {timeout / 60:.0f} min)")
+        start = time.monotonic()
+        with self.log_path.open("a", encoding="utf-8", newline="\n") as handle:
+            process = subprocess.Popen(
+                args, cwd=ROOT, env=self.env, stdout=handle, stderr=subprocess.STDOUT
+            )
+            try:
+                code = process.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                self.log(f"STEP TIMEOUT {label} after {timeout / 60:.0f} min")
+                raise SystemExit(4) from None
+        self.log(f"STEP END {label}: exit {code} in {(time.monotonic() - start) / 60:.1f} min")
+        if code != 0:
+            raise SystemExit(f"step {label} failed with exit {code}")
+
+
+def check(condition: bool, message: str, failures: list[str]) -> None:
+    print(("ok   " if condition else "FAIL ") + message, flush=True)
+    if not condition:
+        failures.append(message)
+
+
+def preflight(run: Run) -> None:
+    failures: list[str] = []
+    status = subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=no"],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    ).stdout.strip()  # fmt: skip
+    commit = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    ).stdout.strip()
+    check(status == "", "working tree has no uncommitted changes to tracked files", failures)
+    check(power_state() == "ac", f"on AC power (now: {power_state()})", failures)
+    free = free_gib()
+    check(
+        free >= LONG_RUN_MIN_FREE_GIB,
+        f"free RAM {free:.2f} GiB >= {LONG_RUN_MIN_FREE_GIB}",
+        failures,
+    )
+    check(shutil.which("docker") is not None, "docker CLI found", failures)
+    from evals.data.download import load_manifest, path_of
+
+    from groundcheck.models import registry
+
+    for name in load_manifest():
+        try:
+            path_of(name)
+            ok = True
+        except (FileNotFoundError, SystemExit):
+            ok = False
+        check(ok, f"dataset {name} present and matches its sha256", failures)
+    for name in ("bge-small-en-v1.5", "ms-marco-MiniLM-L6-v2", "nli-deberta-v3-xsmall",
+                 "hhem-2.1-open", "flan-t5-base-tokenizer", "tinylettuce-ettin-17m-en",
+                 "tinylettuce-ettin-32m-en", "tinylettuce-ettin-68m-en"):  # fmt: skip
+        present = all(
+            (registry.local_dir(name) / p).exists() for p in registry.MODELS[name].weights
+        )
+        check(present, f"model files present: {name}", failures)
+    run.log(f"PREFLIGHT commit={commit} free_gib={free:.3f} power={power_state()}")
+    if failures:
+        run.log("PREFLIGHT FAILED: " + "; ".join(failures))
+        raise SystemExit(2)
+    run.log("PREFLIGHT OK")
+
+
+def ollama_up() -> bool:
+    try:
+        return httpx.get(f"{OLLAMA_URL}/api/version", timeout=5).status_code == 200
+    except httpx.HTTPError:
+        return False
+
+
+def ensure_ollama(run: Run) -> None:
+    if not ollama_up():
+        exe = Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "Ollama" / "ollama app.exe"
+        run.log(f"starting Ollama: {exe}")
+        subprocess.Popen([str(exe)], cwd=ROOT)
+        for _ in range(60):
+            if ollama_up():
+                break
+            time.sleep(2)
+    if not ollama_up():
+        raise SystemExit("Ollama did not start")
+    tags = httpx.get(f"{OLLAMA_URL}/api/tags", timeout=30).json()
+    digests = {m["name"]: m["digest"] for m in tags.get("models", [])}
+    if digests.get(MODEL) != MODEL_DIGEST:
+        raise SystemExit(f"{MODEL} digest {digests.get(MODEL)} is not the pinned {MODEL_DIGEST}")
+    run.log(f"Ollama up; {MODEL} digest matches")
+
+
+def unload_model(run: Run) -> None:
+    if ollama_up():
+        httpx.post(
+            f"{OLLAMA_URL}/api/generate", json={"model": MODEL, "keep_alive": 0}, timeout=120
+        )
+        run.log(f"unloaded {MODEL} (frees RAM and VRAM for the verifiers)")
+
+
+def docker_up(run: Run) -> None:
+    run.run("docker-desktop-start", ["docker", "desktop", "start"], 10)
+    run.run("compose-up", [*COMPOSE, "up", "-d", "--wait", "postgres"], 10)
+    run.run("migrate", [PYTHON, "-m", "alembic", "-c", str(ROOT / "backend" / "alembic.ini"),
+                        "upgrade", "head"], 5)  # fmt: skip
+
+
+def docker_down(run: Run) -> None:
+    run.run("compose-stop", [*COMPOSE, "stop"], 5)
+    run.run("docker-desktop-stop", ["docker", "desktop", "stop"], 5)
+
+
+def module(name: str, *args: str) -> list[str]:
+    return [PYTHON, "-m", name, *args]
+
+
+def plan_calibration(run: Run) -> None:
+    docker_up(run)
+    run.run("retrieve-squad-cal",
+            module("evals.runners.stage_retrieve", "--split", "calibration", "--n", str(N_SQUAD)),
+            120)  # fmt: skip
+    docker_down(run)
+
+    ensure_ollama(run)
+    run.run("generate-squad-cal",
+            module("evals.runners.stage_generate", "--split", "calibration",
+                   "--n", str(N_SQUAD), "--mode", "gpu"), 150)  # fmt: skip
+    unload_model(run)
+
+    for verifier, minutes in (("V3-17m", 30), ("V3-32m", 45), ("V3-68m", 90), ("V1", 90),
+                              ("V2", 240)):  # fmt: skip
+        run.run(f"ragtruth-cal-{verifier}",
+                module("evals.runners.ragtruth_verify", "--split", "ragtruth-cal",
+                       "--verifier", verifier), minutes)  # fmt: skip
+    run.run(
+        "ragtruth-cal-metrics",
+        module("evals.runners.verifier_metrics", "--out", "verifiers_ragtruth_cal"),
+        10,
+    )
+    run.run("choose-v3",
+            module("evals.runners.choose_v3", "--metrics",
+                   str(ROOT / "evals" / "results" / "verifiers_ragtruth_cal.json")), 5)  # fmt: skip
+    chosen = json.loads((ROOT / "evals/results/v3_choice.json").read_text())["chosen"]
+    run.log(f"V3 size chosen: {chosen}")
+
+    for verifier, minutes in (("V1", 60), ("V2", 120), (chosen, 90)):
+        run.run(f"verify-squad-cal-{verifier}",
+                module("evals.runners.stage_verify", "--split", "calibration",
+                       "--n", str(N_SQUAD), "--verifier", verifier), minutes)  # fmt: skip
+    run.run(
+        "calibrate-squad",
+        module("evals.runners.calibrate_squad", "--n", str(N_SQUAD), "--v3", chosen),
+        30,
+    )
+
+
+PLANS: dict[str, tuple[Callable[[Run], None], float]] = {"calibration": (plan_calibration, 10.0)}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("plan", choices=sorted(PLANS))
+    parser.add_argument("--preflight-only", action="store_true")
+    args = parser.parse_args()
+    plan, hours = PLANS[args.plan]
+    run = Run(args.plan, hours)
+    run.log(f"RUN {args.plan} log={run.log_path} total timeout {hours} h")
+    keep_awake = None
+    if sys.platform == "win32":
+        keep_awake = subprocess.Popen(
+            ["powershell", "-NoProfile", "-File", str(ROOT / "scripts" / "keep_awake.ps1"),
+             "-Minutes", str(int(hours * 60))]
+        )  # fmt: skip
+        run.log("keep-awake on")
+    beat = threading.Thread(target=run.heartbeat, daemon=True)
+    beat.start()
+    code = 0
+    try:
+        preflight(run)
+        if args.preflight_only:
+            run.log("preflight only: no step run")
+            return 0
+        plan(run)
+        run.log(f"RUN {args.plan} FINISHED OK")
+    except SystemExit as exc:
+        code = exc.code if isinstance(exc.code, int) else 1
+        run.log(f"RUN {args.plan} STOPPED: {exc.code}")
+    finally:
+        run.stop.set()
+        if keep_awake is not None:
+            keep_awake.terminate()
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

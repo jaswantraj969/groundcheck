@@ -24,3 +24,15 @@ Recorded as they are found (R13). Each entry says where it came from.
   on a client's documents.
 - Generation runs with GPU offload on an RTX 3050 6 GB laptop GPU (ADR-0006). Latency figures are
   GPU-assisted; a CPU-only machine would be slower.
+- On SQuAD, an answer counts as wrong only when it misses every gold answer or answers an
+  unanswerable question. An answer that contains the gold answer plus an unsupported extra claim
+  counts as correct, because SQuAD has no claim labels (ADR-0008). Claim support is measured on
+  RAGTruth instead.
+- RAGTruth verifier metrics use one response per source (225 per part), not every response,
+  for run time (ADR-0007).
+- LettuceDetect is run one claim at a time, the same way as the other verifiers, not on whole
+  responses, so its numbers are not comparable with its published RAGTruth results.
+- The NLI verifier scores long evidence in 300-word windows and takes the best window; it was
+  trained on single sentences, and its support scores are poorly calibrated on long contexts
+  (feasibility run: Brier 0.784 on 170 RAGTruth claims,
+  evals/results/dev/verifiers_ragtruth_cal_first20.json).
