@@ -1,0 +1,19 @@
+1/20 35.1s claims=1 valid=True cached=False
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "c:\Users\jknm6\Desktop\GroundCheck\evals\runners\stage_generate.py", line 161, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "c:\Users\jknm6\Desktop\GroundCheck\evals\runners\stage_generate.py", line 102, in main
+    guard.check()
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\src\groundcheck\runtime\memory.py", line 112, in check
+    raise MemoryAbort(self.abort_reason)
+groundcheck.runtime.memory.MemoryAbort: free RAM 0.328 GiB fell below 0.400 GiB
+EXIT=1
+--- memory at stop (2026-11-24, after the abort; Get-Process working sets, summed by name)
+ollama ps: llama3.2:3b a80c4f17acd5 2.6 GB 100% CPU, num_ctx 4096 (still loaded, keep-alive)
+chrome 3453 MB (all processes), llama-server 2507 MB, msedgewebview2 1228 MB, Code 1101 MB,
+svchost 1079 MB, editor helper processes 745 MB, MsMpEng 278 MB. Docker Desktop stopped (vmmemWSL ~500 MB earlier).
+Free physical memory: 907 MB (model still loaded). At start of the run: 2432 MB.
+The stage file keeps the 1 finished row; a rerun resumes at row 2 without repeating the call.

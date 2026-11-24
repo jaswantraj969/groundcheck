@@ -30,6 +30,8 @@ dependencies = [
 
 [project.optional-dependencies]
 eval = ["matplotlib>=3.9"]
+# Verifiers that need PyTorch (HHEM-2.1-Open, LettuceDetect). CPU wheels only (see [tool.uv.sources]).
+verifiers = ["torch>=2.4", "transformers>=4.45", "lettucedetect>=0.2.3"]
 
 [dependency-groups]
 dev = [
@@ -40,6 +42,14 @@ dev = [
     "pytest-cov>=5.0",
     "ruff>=0.6",
 ]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [build-system]
 requires = ["hatchling"]
