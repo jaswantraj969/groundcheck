@@ -1,0 +1,17 @@
+2026-11-26T15:53:57+00:00 RUN calibration log=C:\Users\jknm6\Desktop\GroundCheck\docs\progress\logs\run-calibration-20261126T155357Z.log total timeout 12.0 h
+2026-11-26T15:53:57+00:00 keep-awake on
+2026-11-26T15:53:57+00:00 PREFLIGHT commit=4a6a5c6486ae584eab8a29360f97401cdd2cb04f free_gib=4.244 power=ac
+2026-11-26T15:53:57+00:00 PREFLIGHT OK
+2026-11-26T15:53:57+00:00 DRY RUN retrieval sealed with 2000 rows: True (skipped, Docker not started)
+2026-11-26T15:53:57+00:00 DRY RUN calibration/retrieval: 2000/2000 rows; item set matches the pre-registered order: True
+2026-11-26T15:53:57+00:00 DRY RUN calibration/generation_gpu: 2000/2000 rows; item set matches the pre-registered order: True
+2026-11-26T15:53:57+00:00 DRY RUN calibration/verify_V1: 50/2000 rows; item set matches the pre-registered order: True
+2026-11-26T15:53:57+00:00 DRY RUN calibration/verify_V2: 50/2000 rows; item set matches the pre-registered order: True
+2026-11-26T15:53:57+00:00 DRY RUN calibration/verify_V3-17m: 50/2000 rows; item set matches the pre-registered order: True
+2026-11-26T15:53:57+00:00 DRY RUN calibration/verify_V3-32m: 50/2000 rows; item set matches the pre-registered order: True
+2026-11-26T15:53:57+00:00 DRY RUN calibration/verify_V3-68m: 50/2000 rows; item set matches the pre-registered order: True
+2026-11-26T15:53:57+00:00 DRY RUN ragtruth-cal/verify_V1: 50/225 rows; item set matches the pre-registered order: True; 0 more reusable from verify_V1_all
+2026-11-26T15:53:57+00:00 DRY RUN ragtruth-cal/verify_V2: 50/225 rows; item set matches the pre-registered order: True; 0 more reusable from verify_V2_all
+2026-11-26T15:53:57+00:00 DRY RUN ragtruth-cal/verify_V3-17m: 191/225 rows; item set matches the pre-registered order: True; 0 more reusable from verify_V3-17m_all
+2026-11-26T15:53:57+00:00 DRY RUN ragtruth-cal/verify_V3-32m: 50/225 rows; item set matches the pre-registered order: True; 0 more reusable from verify_V3-32m_all
+2026-11-26T15:53:57+00:00 DRY RUN ragtruth-cal/verify_V3-68m: 50/225 rows; item set matches the pre-registered order: True; 0 more reusable from verify_V3-68m_all
