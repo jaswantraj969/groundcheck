@@ -8,7 +8,7 @@ from typing import Any
 
 from evals.data.download import path_of
 from evals.data.squad import iter_questions
-from evals.selective import Record
+from evals.selective import Record, is_absence_only
 from evals.stages import check_split, read_rows, sealed_rows, stage_path
 
 
@@ -19,8 +19,15 @@ def _as_list(value: object, name: str) -> list[Any]:
 
 
 def load_records(
-    split: str, n: int, verifiers: Sequence[str], generation: str = "generation_gpu"
+    split: str,
+    n: int,
+    verifiers: Sequence[str],
+    generation: str = "generation_gpu",
+    absence_rule: bool = True,
+    rule: str = "containment",
 ) -> list[Record]:
+    """`absence_rule`: a draft whose claims are all absence statements becomes an empty draft
+    (ADR-0012 4a). False reproduces the first calibration analysis. `rule`: correctness rule."""
     check_split(split)
     dev = json.loads(path_of("squad_v2_dev").read_text(encoding="utf-8"))
     questions = {q.qid: q for q in iter_questions(dev)}
@@ -52,16 +59,22 @@ def load_records(
             if len(values) != len(atoms):
                 raise SystemExit(f"{qid}: {v} has {len(values)} scores for {len(atoms)} claims")
             supports[v] = [float(x) for x in values]
+        claims = [str(a["text"]) for a in atoms]
+        absence = absence_rule and is_absence_only(claims)
+        if absence:
+            claims, supports = [], {v: [] for v in supports}
         records.append(
             Record(
                 qid=qid,
                 title=q.title,
                 answerable=q.answerable,
                 golds=list(q.answers),
-                claims=[str(a["text"]) for a in atoms],
+                claims=claims,
                 top_rerank=top,
                 supports=supports,
                 generation_failed=bool(generation_rows[i].get("generation_failed", False)),
+                absence_only=absence,
+                rule=rule,
             )
         )
     return records

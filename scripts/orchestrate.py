@@ -341,12 +341,25 @@ def plan_calibration(run: Run) -> None:
     )
 
 
+# V4a and V4b (ADR-0012): mean seconds per SQuAD question, measured on 50 calibration questions
+# on AC (docs/progress/logs/verifier-throughput-v4.txt). Filled in from that measurement.
+V4A_MEAN_SECONDS = 0.1434
+V4B_MEAN_SECONDS = 1.3029
+
 # Mean verifier seconds per item, measured on 50 items each on AC (2026-11-26,
 # docs/progress/logs/verifier-throughput.txt). One item = one RAGTruth response (all its claims)
 # or one SQuAD question (all its claims).
 MEAN_SECONDS: dict[str, dict[str, float]] = {
     "ragtruth": {"V1": 3.832, "V2": 13.3437, "V3-17m": 1.1142, "V3-32m": 1.8671, "V3-68m": 4.9792},
-    "squad": {"V1": 0.084, "V2": 0.5352, "V3-17m": 0.0558, "V3-32m": 0.1593, "V3-68m": 0.4145},
+    "squad": {
+        "V1": 0.084,
+        "V2": 0.5352,
+        "V3-17m": 0.0558,
+        "V3-32m": 0.1593,
+        "V3-68m": 0.4145,
+        "V4a": V4A_MEAN_SECONDS,
+        "V4b": V4B_MEAN_SECONDS,
+    },
 }
 RAGTRUTH_ITEMS = 225  # one response per source (ADR-0007)
 MARGIN = 2.0  # at least 50% required; 100% used
@@ -374,7 +387,7 @@ def report_progress(run: Run) -> None:
         ("calibration", "retrieval", squad_order),
         ("calibration", "generation_gpu", squad_order),
     ]
-    stages += [("calibration", f"verify_{v}", squad_order) for v in verifiers]
+    stages += [("calibration", f"verify_{v}", squad_order) for v in (*verifiers, "V4a", "V4b")]
     stages += [("ragtruth-cal", f"verify_{v}", ragtruth_order) for v in verifiers]
     bad = 0
     for split, name, expected in stages:
@@ -395,7 +408,29 @@ def report_progress(run: Run) -> None:
         raise SystemExit(FAILED_CHECK_EXIT_CODE)
 
 
-PLANS: dict[str, tuple[Callable[[Run], None], float]] = {"calibration": (plan_calibration, 12.0)}
+def plan_calibration_v2(run: Run) -> None:
+    """ADR-0012: verifiers on the rebuilt GENCFG-3 generation, V4a and V4b, the v2 analysis."""
+    if not stage_sealed("calibration", "generation_gpu", N_SQUAD):
+        raise SystemExit(FAILED_CHECK_EXIT_CODE)  # generation must be sealed (rebuilt first)
+    ram_gate(run, "verifiers")
+    chosen = json.loads((ROOT / "evals/results/v3_choice.json").read_text())["chosen"]
+    for verifier in ("V1", "V2", chosen, "V4a", "V4b"):
+        minutes = step_minutes(N_SQUAD, MEAN_SECONDS["squad"][verifier])
+        run.run(f"verify-squad-cal-{verifier}",
+                module("evals.runners.stage_verify", "--split", "calibration",
+                       "--n", str(N_SQUAD), "--verifier", verifier), minutes)  # fmt: skip
+    run.run(
+        "calibrate-squad-v2",
+        module("evals.runners.calibrate_squad_v2", "--n", str(N_SQUAD), "--v3", chosen),
+        30,
+    )
+    run.run("check-inputs", module("evals.runners.check_inputs"), 10)
+
+
+PLANS: dict[str, tuple[Callable[[Run], None], float]] = {
+    "calibration": (plan_calibration, 12.0),
+    "calibration-v2": (plan_calibration_v2, 6.0),
+}
 
 
 def main() -> int:

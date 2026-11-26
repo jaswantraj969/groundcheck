@@ -132,3 +132,34 @@ def test_full_set_rows_are_reused_only_for_the_same_verifier_and_version() -> No
     assert reusable_row(rows, "r1", "V3-a", "2") is None
     assert reusable_row(rows, "r1", "V3-b", "1") is None
     assert reusable_row(rows, "r2", "V3-a", "1") is None
+
+
+def _carry_case(text: str) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    config = {"version": "GENCFG-3", "prompt_version": "GEN-2", "model_digest": "d",
+              "options": {"temperature": 0, "num_predict": 256}, "mode": "gpu",
+              "isolation": "fresh-load-per-request"}  # fmt: skip
+    old = config | {"version": "GENCFG-2", "prompt_version": "GEN-1"}
+    row = {"qid": "q", "question": "Who built it?", "chunks": [{"chunk_id": "c", "text": text}]}
+    source = {"qid": "q", "generation_config": old, "raw": "{}", "claims": [],
+              "generation_failed": False}  # fmt: skip
+    return source, row, config
+
+
+def test_carry_over_only_byte_identical_requests() -> None:
+    source, row, config = _carry_case("Built by Gustave Eiffel in 1889.")
+    carried = stage_generate.carry_over(source, row, config)
+    assert carried is not None and carried["generation_config"] == config
+    assert carried["carried_over"]["from_prompt_version"] == "GEN-1"
+    assert len(carried["carried_over"]["request_sha256"]) == 64
+
+    source, row, config = _carry_case("Built by Eiffel & Co.")  # GEN-1 escaped the &
+    assert stage_generate.carry_over(source, row, config) is None
+
+    source, row, config = _carry_case("Plain text.")
+    source["generation_config"] = source["generation_config"] | {"options": {"temperature": 1}}
+    assert stage_generate.carry_over(source, row, config) is None  # other settings differ
+
+    source, row, config = _carry_case("Plain text.")
+    source["generation_failed"] = True
+    assert stage_generate.carry_over(source, row, config) is None
+    assert stage_generate.carry_over(None, row, config) is None

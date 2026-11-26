@@ -75,6 +75,31 @@ MODELS: dict[str, ModelSpec] = {
         },
         files=("config.json", "tokenizer.json", "tokenizer_config.json", "special_tokens_map.json"),
     ),
+    # V4a (ADR-0012): question-aware NLI.
+    "nli-deberta-v3-small": ModelSpec(
+        repo="cross-encoder/nli-deberta-v3-small",
+        revision="fa2804872c3b4bd748f38c0185cc85775361e735",
+        licence="apache-2.0",
+        weights={
+            "onnx/model.onnx": "59fd8dd78926e15907ab419303179e4196bdedd710e888773e2f0143fe430897"
+        },
+    ),
+    # V4b (ADR-0012): extractive QA no-answer score; in-domain upper bound (trained on SQuAD 2.0).
+    "roberta-base-squad2": ModelSpec(
+        repo="deepset/roberta-base-squad2",
+        revision="adc3b06f79f797d1c575d5479d6f5efe54a9e3b4",
+        licence="cc-by-4.0",
+        weights={
+            "model.safetensors": "ac5db66fdcfecb400345d09787b71009d60805ef9883451071669cf951b5e2c7"
+        },
+        files=(
+            "config.json",
+            "vocab.json",
+            "merges.txt",
+            "tokenizer_config.json",
+            "special_tokens_map.json",
+        ),
+    ),
     **{
         f"tinylettuce-ettin-{size}-en": ModelSpec(
             repo=f"KRLabsOrg/tinylettuce-ettin-{size}-en",

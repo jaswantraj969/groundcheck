@@ -27,7 +27,7 @@ NUM_CTX = 4096
 # 27053 tokens (docs/progress/logs/diagnose-runaway-generation.txt).
 NUM_PREDICT = 256
 # Version of the generation settings: model options, output cap, isolation (ADR-0010).
-GENERATION_CONFIG_VERSION = "GENCFG-2"
+GENERATION_CONFIG_VERSION = "GENCFG-3"  # GENCFG-2 with prompt GEN-2 (ADR-0012)
 GENERATION_OPTIONS: dict[str, Any] = {
     "temperature": 0,
     "seed": SEED,

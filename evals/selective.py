@@ -19,6 +19,7 @@ from __future__ import annotations
 import math
 import re
 import string
+from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 
@@ -28,12 +29,56 @@ _ARTICLES = re.compile(r"\b(a|an|the)\b")
 _PUNCT = set(string.punctuation)
 
 
+# Absence statements (ADR-0012 section 4a): a claim that only says the information is missing.
+_ABSENCE = re.compile(
+    r"no (information|mention|details?|data|answer|evidence)"
+    r"|not (mentioned|provided|stated|specified|given|included|available|discussed|found"
+    r"|contain(ed)?)"
+    r"|(does|do|did)(n't| not) (say|mention|provide|specify|state|contain|include|give|answer)"
+    r"|(cannot|can't|unable to) (be )?(determine|determined|answer|answered|find|found|tell)"
+    r"|there (is|are) no (information|mention|data|evidence|answer)"
+    r"|unanswerable",
+    re.IGNORECASE,
+)
+_SOURCE = re.compile(r"\b(passages?|text|context|documents?|sources?|provided|given)\b", re.I)
+ABSENCE_MAX_WORDS = 6
+
+
+def is_absence_statement(claim: str) -> bool:
+    """True when the claim says the information is missing: it matches the absence pattern and
+    either mentions the source or has at most ABSENCE_MAX_WORDS words."""
+    if not _ABSENCE.search(claim):
+        return False
+    return bool(_SOURCE.search(claim)) or len(claim.split()) <= ABSENCE_MAX_WORDS
+
+
+def is_absence_only(claims: Sequence[str]) -> bool:
+    """A draft whose every claim is an absence statement counts as an empty draft."""
+    return bool(claims) and all(is_absence_statement(c) for c in claims)
+
+
 def normalise_answer(text: str) -> str:
     """The official SQuAD evaluation normalisation."""
     text = text.lower()
     text = "".join(ch for ch in text if ch not in _PUNCT)
     text = _ARTICLES.sub(" ", text)
     return " ".join(text.split())
+
+
+F1_THRESHOLD = 0.5
+
+
+def token_f1(prediction: str, gold: str) -> float:
+    """The official SQuAD token F1 between a prediction and one gold answer."""
+    pred, ref = normalise_answer(prediction).split(), normalise_answer(gold).split()
+    if not pred or not ref:
+        return float(pred == ref)
+    common = Counter(pred) & Counter(ref)
+    overlap = sum(common.values())
+    if overlap == 0:
+        return 0.0
+    precision, recall = overlap / len(pred), overlap / len(ref)
+    return 2 * precision * recall / (precision + recall)
 
 
 def contains_gold(delivered: str, golds: Sequence[str]) -> bool:
@@ -53,12 +98,20 @@ class Record:
     # The generator failed on this question after its retries (no claims): every system
     # abstains on it, and it is counted separately (ADR-0010).
     generation_failed: bool = False
+    # Every claim of the draft was an absence statement, so the draft counts as empty (ADR-0012).
+    absence_only: bool = False
+    # Correctness rule: "containment" (primary, ADR-0008) or "f1" (token F1 >= 0.5, sensitivity
+    # only, ADR-0012).
+    rule: str = "containment"
 
     def wrong(self, delivered: Sequence[str]) -> bool:
         """Error flag for an ANSWERED question delivering these claims."""
         if not self.answerable:
             return True
-        return not contains_gold(" ".join(delivered), self.golds)
+        text = " ".join(delivered)
+        if self.rule == "f1":
+            return max((token_f1(text, g) for g in self.golds), default=0.0) < F1_THRESHOLD
+        return not contains_gold(text, self.golds)
 
 
 def sigmoid(x: float) -> float:
@@ -185,4 +238,41 @@ def summarise_at(
         "noans_abstention_rate": float((noans & ~answered).sum() / n_noans) if n_noans else None,
         "noans_wrong_answer_rate": float((noans & answered).sum() / n_noans) if n_noans else None,
         "generation_failures": sum(r.generation_failed for r in records),
+        "absence_only_drafts": sum(r.absence_only for r in records),
     }
+
+
+# G3 candidates after the calibration diagnosis (ADR-0012): answerability x faithfulness.
+# V4b is a question-level score repeated for every claim, so min/product act per claim.
+def _pair(a: str, b: str, op: Callable[[float, float], float]) -> Formula:
+    def formula(r: Record, names: Mapping[str, str]) -> list[float]:
+        left = r.supports[names.get(a, a)]
+        right = r.supports[names.get(b, b)]
+        return [op(x, y) for x, y in zip(left, right, strict=True)]
+
+    return formula
+
+
+def _product(x: float, y: float) -> float:
+    return x * y
+
+
+COMBINATIONS_V2: dict[str, Formula] = {
+    "V4a*V3": _pair("V4a", "V3", _product),
+    "min(V4a,V3)": _pair("V4a", "V3", min),
+    "V4a*V2": _pair("V4a", "V2", _product),
+    "min(V4a,V2)": _pair("V4a", "V2", min),
+    "V4b*V3": _pair("V4b", "V3", _product),
+    "min(V4b,V3)": _pair("V4b", "V3", min),
+    "V4b*V2": _pair("V4b", "V2", _product),
+    "min(V4b,V2)": _pair("V4b", "V2", min),
+}
+DEPLOYABLE_V2 = ("V4a*V3", "min(V4a,V3)", "V4a*V2", "min(V4a,V2)")
+
+
+def g3_candidates_v2(records: Sequence[Record], v3_id: str) -> list[System]:
+    names = {"V3": v3_id}
+    return [
+        claim_level(f"G3v2:{label}", records, _bind(formula, names))
+        for label, formula in COMBINATIONS_V2.items()
+    ]

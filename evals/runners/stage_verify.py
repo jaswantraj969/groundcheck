@@ -13,10 +13,12 @@ import argparse
 import json
 import sys
 import time
+from typing import Any
 
 from evals.stages import StageWriter, check_split, read_rows, seal, sealed_rows, stage_path
 from groundcheck.runtime.memory import MemoryGuard, check_step, run_guarded
 from groundcheck.runtime.power import PowerTracker
+from groundcheck.verify.answerability import NoAnswerScorer, QuestionNliVerifier, hypothesis
 from groundcheck.verify.base import score_claims
 from groundcheck.verify.factory import make_verifier
 
@@ -44,9 +46,16 @@ def main(argv: list[str] | None = None) -> int:
     writer = StageWriter(path, [g["qid"] for g in generated])
     if writer.remaining:
         chunks = {r["qid"]: {c["chunk_id"]: c["text"] for c in r["chunks"]} for r in retrieved}
+        questions = {r["qid"]: r["question"] for r in retrieved}
         by_qid = {g["qid"]: g for g in generated}
         t0 = time.perf_counter()
-        verifier = make_verifier(args.verifier)
+        verifier: Any
+        if args.verifier == "V4a":
+            verifier = QuestionNliVerifier()
+        elif args.verifier == "V4b":
+            verifier = NoAnswerScorer()
+        else:
+            verifier = make_verifier(args.verifier)
         load_seconds = time.perf_counter() - t0
         power = PowerTracker()
         with MemoryGuard() as guard:
@@ -57,9 +66,22 @@ def main(argv: list[str] | None = None) -> int:
                 atoms = by_qid[qid]["atomic_claims"]
                 state = power.sample()
                 start = time.perf_counter()
-                scored = score_claims(
-                    verifier, [(a["text"], a["cited_chunk_ids"]) for a in atoms], chunks[qid]
-                )
+                extra: dict[str, Any] = {}
+                if args.verifier == "V4b":
+                    # Question level: the same answerability score for every claim (ADR-0012).
+                    score = verifier.question_score(questions[qid], list(chunks[qid].values()))
+                    supports = [score] * len(atoms)
+                    extra = {"question_score": score, "upper_bound": "in-domain, SQuAD 2.0"}
+                else:
+                    texts = [a["text"] for a in atoms]
+                    if args.verifier == "V4a":
+                        texts = [hypothesis(questions[qid], t) for t in texts]
+                    scored = score_claims(
+                        verifier,
+                        [(t, a["cited_chunk_ids"]) for t, a in zip(texts, atoms, strict=True)],
+                        chunks[qid],
+                    )
+                    supports = [s.support for s in scored]
                 writer.append(
                     {
                         "qid": qid,
@@ -67,7 +89,8 @@ def main(argv: list[str] | None = None) -> int:
                         "verifier_version": verifier.version,
                         "power": state,
                         "seconds": round(time.perf_counter() - start, 4),
-                        "supports": [s.support for s in scored],
+                        "supports": supports,
+                        **extra,
                     }
                 )
             memory = guard.report().as_dict()

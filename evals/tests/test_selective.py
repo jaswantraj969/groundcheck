@@ -99,3 +99,65 @@ def test_threshold_search_end_to_end_known_answer() -> None:
     noise = _synthetic(list(rng.uniform(0, 1, 500)), list(rng.uniform(0, 1, 500)))
     system = g2(noise, "V1")
     assert math.isinf(select_threshold(system.scores, system.errors_at, alpha=0.10).threshold)
+
+
+def test_absence_statements() -> None:
+    from evals.selective import is_absence_only, is_absence_statement
+
+    yes = [
+        "There is no information about Raymond Sullivan in the passages.",
+        "Unable to answer based on given passages.",
+        "The passages do not mention the year.",
+        "The provided text does not specify who won.",
+        "Not mentioned.",
+        "No information available.",
+        "The context does not contain the answer.",
+        "This question is unanswerable from the text.",
+    ]
+    no = [
+        "Paris is the capital of France.",
+        "The treaty was not signed by Spain until 1763.",
+        "Spain is not mentioned anywhere in the 1713 treaty.",  # no source word, 9 words
+        "The war ended in 1748.",
+    ]
+    assert all(is_absence_statement(c) for c in yes), [
+        c for c in yes if not is_absence_statement(c)
+    ]
+    assert not any(is_absence_statement(c) for c in no), [c for c in no if is_absence_statement(c)]
+    # Rule as written: a short negative without a source word also counts (at most 6 words).
+    assert is_absence_statement("Spain is not mentioned.")
+    assert is_absence_only(["No information available.", "Not mentioned in the text."])
+    assert not is_absence_only(["No information available.", "The war ended in 1748."])
+    assert not is_absence_only([])
+
+
+def test_token_f1_secondary_rule() -> None:
+    from evals.selective import token_f1
+
+    assert token_f1("the Jin dynasty", "Jin dynasty") == 1.0
+    assert token_f1("inherited the Four Great Schools from the Jin dynasty",
+                    "inherited from the Jin dynasty") > 0.5  # fmt: skip
+    assert token_f1("Rome", "Paris") == 0.0
+    r = Record("q", "T", True, ["inherited from the Jin dynasty"], [], 1.0, rule="f1")
+    assert not r.wrong(["The Yuan inherited the schools from the Jin dynasty."])
+    assert Record("q", "T", True, ["inherited from the Jin dynasty"], [], 1.0).wrong(
+        ["The Yuan inherited the schools from the Jin dynasty."]
+    )  # containment (primary) does not credit it
+    assert Record("u", "T", False, [], [], 1.0, rule="f1").wrong(["anything"])
+
+
+def test_g3_v2_choice_rule() -> None:
+    from evals.runners.calibrate_squad_v2 import choose
+
+    def cand(name: str, c05: float, c10: float, c20: float) -> dict[str, object]:
+        return {"name": f"G3v2:{name}", "per_alpha": {"0.05": {"coverage": c05},
+                "0.1": {"coverage": c10}, "0.2": {"coverage": c20}}}  # fmt: skip
+
+    cands = [cand("V4a*V3", 0.0, 0.0, 0.3), cand("V4b*V3", 0.0, 0.0, 0.5),
+             cand("min(V4a,V2)", 0.1, 0.0, 0.3)]  # fmt: skip
+    assert choose(cands) == "G3v2:V4b*V3"  # all 0 at 0.10: decided by coverage at 0.20
+    assert choose(cands, ("V4a*V3", "min(V4a,V2)")) == "G3v2:min(V4a,V2)"  # then by 0.05
+    cands.append(cand("min(V4b,V2)", 0.0, 0.2, 0.0))
+    assert choose(cands) == "G3v2:min(V4b,V2)"  # 0.10 decides first
+    tied = [cand("V4a*V3", 0.0, 0.0, 0.0), cand("min(V4a,V3)", 0.0, 0.0, 0.0)]
+    assert choose(tied) == "G3v2:V4a*V3"  # full tie: listed order

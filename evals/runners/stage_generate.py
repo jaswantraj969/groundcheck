@@ -27,6 +27,7 @@ Usage: python -m evals.runners.stage_generate --split calibration --n 20 --mode 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import statistics
 import sys
@@ -41,7 +42,7 @@ from evals.stages import StageWriter, check_split, read_rows, seal, sealed_rows,
 from groundcheck.claims import SPLITTER_VERSION, split_claims
 from groundcheck.config import get_settings
 from groundcheck.generation.ollama import GENERATION_CONFIG_VERSION, OllamaGenerator
-from groundcheck.generation.prompt import PROMPT_VERSION
+from groundcheck.generation.prompt import PROMPT_VERSION, build_messages, build_messages_gen1
 from groundcheck.runtime import ollama_control
 from groundcheck.runtime.atomic import mark_done, write_text_atomic
 from groundcheck.runtime.cache import OutputCache
@@ -71,6 +72,45 @@ def generation_config(generator: OllamaGenerator, mode: str) -> dict[str, Any]:
         "isolation": ISOLATION,
         "request_timeout_seconds": generator.timeout,
         "max_retries": MAX_RETRIES,
+    }
+
+
+# Fields of the generation settings that may differ between a carried-over row and the current
+# settings: only the version labels. Everything else (model digest, options, mode, isolation,
+# timeout, retries) must be identical (ADR-0012 section 4b).
+CARRY_LABELS = ("version", "prompt_version")
+
+
+def request_sha(messages: list[dict[str, str]]) -> str:
+    text = json.dumps(messages, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def carry_over(
+    source: dict[str, Any] | None, row: dict[str, Any], config: dict[str, Any]
+) -> dict[str, Any] | None:
+    """The source row, relabelled with the current settings, if its GEN-1 request is
+    byte-identical to the current GEN-2 request and all other settings are equal; else None."""
+    if source is None or source.get("generation_failed"):
+        return None
+    old_cfg = source.get("generation_config") or {}
+    if {k: v for k, v in old_cfg.items() if k not in CARRY_LABELS} != {
+        k: v for k, v in config.items() if k not in CARRY_LABELS
+    }:
+        return None
+    passages = [c["text"] for c in row["chunks"]]
+    old = request_sha(build_messages_gen1(row["question"], passages))
+    new = request_sha(build_messages(row["question"], passages))
+    if old != new:
+        return None
+    return source | {
+        "generation_config": config,
+        "carried_over": {
+            "from_version": old_cfg.get("version"),
+            "from_prompt_version": old_cfg.get("prompt_version"),
+            "request_sha256": new,
+            "reason": "request byte-identical under both prompt versions (ADR-0012)",
+        },
     }
 
 
@@ -148,6 +188,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--split", required=True)
     parser.add_argument("--n", type=int, required=True)
     parser.add_argument("--mode", choices=["cpu", "gpu"], required=True)
+    parser.add_argument(
+        "--carry-from", default="", help="earlier stage file whose byte-identical rows are kept"
+    )
     args = parser.parse_args(argv)
     check_split(args.split)
     check_step()
@@ -179,6 +222,10 @@ def main(argv: list[str] | None = None) -> int:
         )
         return SETTINGS_MISMATCH_EXIT_CODE
 
+    sources: dict[str, dict[str, Any]] = {}
+    if args.carry_from:
+        sources = {str(r["qid"]): r for r in read_rows(Path(args.carry_from))}
+    carried_count = 0
     split_at_start = load_checked(base_url, generator.options(), args.mode)
     print(f"ollama split at start: {split_at_start}", flush=True)
     vram_peak = vram_used_mib()
@@ -188,6 +235,11 @@ def main(argv: list[str] | None = None) -> int:
     by_qid = {r["qid"]: r for r in retrieved}
     with MemoryGuard() as guard:
         for qid in writer.remaining:
+            carried = carry_over(sources.get(qid), by_qid[qid], config)
+            if carried is not None:
+                writer.append(carried)
+                carried_count += 1
+                continue
             guard.check()
             row = by_qid[qid]
             passages = [(c["chunk_id"], c["text"]) for c in row["chunks"]]
@@ -277,6 +329,8 @@ def main(argv: list[str] | None = None) -> int:
         "vram_peak_mib_this_session": vram_peak,
         "runner_rss_peak_gib_this_session": round(runner_peak, 3),
         "generation_failures_this_session": failures_this_session,
+        "rows_carried_over_this_session": carried_count,
+        "rows_carried_over_total": sum("carried_over" in r for r in rows),
         "summary": summarise(rows),
         "power_this_session": power.as_dict(),
         "power_per_row": {

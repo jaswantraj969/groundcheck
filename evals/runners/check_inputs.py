@@ -35,7 +35,10 @@ def main(argv: list[str] | None = None) -> int:
         ("calibration", "retrieval", squad_order),
         ("calibration", "generation_gpu", squad_order),
     ]
-    files += [("calibration", f"verify_{v}", squad_order) for v in ("V1", "V2", v3)]
+    squad_verifiers = ["V1", "V2", v3] + [
+        v for v in ("V4a", "V4b") if stage_path("calibration", f"verify_{v}").exists()
+    ]
+    files += [("calibration", f"verify_{v}", squad_order) for v in squad_verifiers]
     files += [
         ("ragtruth-cal", f"verify_{v}", rt_order)
         for v in ("V1", "V2", "V3-17m", "V3-32m", "V3-68m")
@@ -72,7 +75,13 @@ def main(argv: list[str] | None = None) -> int:
             if len(configs) != 1:
                 problems.append(f"{len(configs)} different generation settings")
             cfg = json.loads(next(iter(configs)))
-            extra = f"; settings {cfg.get('version')} for all rows" if cfg else "; no settings"
+            carried = sum("carried_over" in r for r in rows)
+            extra = (
+                f"; settings {cfg.get('version')} for all rows ({carried} carried over with "
+                "a byte-identical request)"
+                if cfg
+                else "; no settings"
+            )
         if name == "retrieval":
             versions = Counter(r["retrieval_version"] for r in rows)
             extra = f"; retrieval_version {dict(versions)}"
