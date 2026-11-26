@@ -68,3 +68,11 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
   loads); 60 s timeout, Ollama restart and 2 retries, counted failures; settings recorded per row;
   documented exit codes. The 412 earlier rows (two reload policies, no cap) were archived and are
   regenerated. Report: docs/progress/reports/phase-5-6-run2-stopped.md.
+
+## 2026-11-26 — generation finished; first verifier step timed out; fixed
+
+- Generation 2000/2000 under GENCFG-2: 0 failed, 3 truncated (evals/results/dev/generation_gpu_calibration_2000.json).
+- ragtruth-cal-V3-17m timed out at 850/1350: the runner used all 1350 responses instead of the
+  pre-registered 225 (ADR-0011). Fixed; 851 rows kept, 141 reused. All verifiers measured on 50
+  items; timeouts from throughput with 100% margin; memory-guard check 0.503 s -> 0.031 ms.
+  Remaining run about 2 h. Report: docs/progress/reports/phase-5-6-run3-timeout.md.

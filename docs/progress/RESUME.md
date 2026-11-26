@@ -4,9 +4,9 @@ Any new session reads this file, then [PROGRESS.md](PROGRESS.md) and [TASKS.md](
 
 | Item | Value |
 |---|---|
-| Current phase | P5/P6: calibration run stopped at generation row 413 (runaway output); fixed (ADR-0010); waiting for the owner to restart |
+| Current phase | P5/P6: generation done (2000); run stopped at the first verifier step (timeout; wrong RAGTruth set); fixed (ADR-0011); waiting for the owner |
 | Last verified commit | see `git log -1`; 97 unit + 3 frontend tests pass |
-| Running now | nothing. Stage files: retrieval 2000/2000 sealed; generation_gpu 30/2000 under GENCFG-2 (older rows archived) |
+| Running now | nothing. Retrieval and generation sealed (2000); RAGTruth subsample and SQuAD verifier stages partly done (50+ rows each) |
 | Next | Owner runs `powershell -ExecutionPolicy Bypass -File scripts\run_calibration.ps1`; then analyse evals/results/calibration_squad.json and verifiers_ragtruth_cal.json; then P7 |
 
 ## Standing rules (short form; the full brief is the owner's prompt)

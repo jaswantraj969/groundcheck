@@ -1,0 +1,11 @@
+ragtruth-cal/verify_V1: timed 50, mean 3.832 s, median 2.4602 s, power {'ac': 50}, remaining 175 -> 11.2 min
+ragtruth-cal/verify_V2: timed 50, mean 13.3437 s, median 11.1349 s, power {'ac': 50}, remaining 175 -> 38.9 min
+ragtruth-cal/verify_V3-17m: timed 50, mean 1.1142 s, median 0.7554 s, power {'ac': 50}, remaining 34 -> 0.6 min
+ragtruth-cal/verify_V3-32m: timed 50, mean 1.8671 s, median 1.5535 s, power {'ac': 50}, remaining 175 -> 5.4 min
+ragtruth-cal/verify_V3-68m: timed 50, mean 4.9792 s, median 4.1627 s, power {'ac': 50}, remaining 175 -> 14.5 min
+ragtruth-cal/verify_V3-17m_all: timed 851, mean 1.2354 s, median 0.6179 s, power {'ac': 851}, remaining 499 -> 10.3 min
+calibration/verify_V1: timed 50, mean 0.084 s, median 0.0819 s, power {'ac': 50}, remaining 1950 -> 2.7 min
+calibration/verify_V2: timed 50, mean 0.5352 s, median 0.5145 s, power {'ac': 50}, remaining 1950 -> 17.4 min
+calibration/verify_V3-17m: timed 50, mean 0.0558 s, median 0.0244 s, power {'ac': 50}, remaining 1950 -> 1.8 min
+calibration/verify_V3-32m: timed 50, mean 0.1593 s, median 0.0586 s, power {'ac': 50}, remaining 1950 -> 5.2 min
+calibration/verify_V3-68m: timed 50, mean 0.4145 s, median 0.4729 s, power {'ac': 50}, remaining 1950 -> 13.5 min

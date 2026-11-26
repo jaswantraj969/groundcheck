@@ -43,3 +43,6 @@ Recorded as they are found (R13). Each entry says where it came from.
   the evaluated ones.
 - Generation output is capped at 256 tokens. Replies cut by the cap, and requests that fail after
   two retries, count as abstentions and are reported separately.
+- RAGTruth verifier metrics use the pre-registered one-response-per-source subsample (225). A
+  partial full-set file (851 of 1350 responses, V3-17m only) exists from a run that used the
+  wrong file; it is not reported (ADR-0011).

@@ -52,4 +52,4 @@ VERIFIED needs a log or result file as evidence.
 | P4 | Pipeline and minimal chat UI | IMPLEMENTED BUT UNVERIFIED (unit tests only) | backend/tests/unit/test_decide.py, frontend/src/components/AnswerView.test.tsx |
 | P5 | V1, V2, V3 implemented; known-answer tests | VERIFIED | backend/tests/slow/test_verifiers_known_answers.py |
 | P5 | Verifier feasibility (RAM, latency, 20 items) | VERIFIED | docs/progress/logs/run-verifier-feasibility-*.log |
-| P5/P6 | Calibration run | IN PROGRESS (stopped at row 413: runaway output; fixed in ADR-0010; generation restarted from row 1 under GENCFG-2, 30/2000 done) | docs/progress/logs/diagnose-runaway-generation.txt, docs/progress/reports/phase-5-6-run2-stopped.md |
+| P5/P6 | Calibration run | IN PROGRESS (generation 2000/2000 sealed; verifier steps resumable; ADR-0011) | evals/results/dev/generation_gpu_calibration_2000.json, docs/progress/reports/phase-5-6-run3-timeout.md |

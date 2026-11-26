@@ -1,0 +1,52 @@
+=== ragtruth-cal V3-17m start 2026-11-26T15:17:30Z
+Loading weights:   0%|          | 0/48 [00:00<?, ?it/s]Loading weights: 100%|██████████| 48/48 [00:00<00:00, 3562.17it/s]
+150/225
+{"load_seconds": 5.5, "memory": {"peak_process_rss_gib": 0.525, "peak_runner_rss_gib": 0.055, "lowest_free_gib": 2.387, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 50, "battery": 0, "unknown": 0, "latency_quotable": true}}
+stopped after 50 new items: 191/225 rows (resumable)
+EXIT=0 end 2026-11-26T15:20:53Z
+=== ragtruth-cal V3-32m start 2026-11-26T15:20:53Z
+Loading weights:   0%|          | 0/66 [00:00<?, ?it/s]Loading weights: 100%|██████████| 66/66 [00:00<00:00, 2045.65it/s]
+50/225
+{"load_seconds": 5.83, "memory": {"peak_process_rss_gib": 0.566, "peak_runner_rss_gib": 0.055, "lowest_free_gib": 3.676, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 50, "battery": 0, "unknown": 0, "latency_quotable": true}}
+stopped after 50 new items: 50/225 rows (resumable)
+EXIT=0 end 2026-11-26T15:23:03Z
+=== ragtruth-cal V3-68m start 2026-11-26T15:23:03Z
+Loading weights:   0%|          | 0/120 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 14/120 [00:00<00:00, 120.20it/s]Loading weights: 100%|██████████| 120/120 [00:00<00:00, 995.95it/s]
+50/225
+{"load_seconds": 6.02, "memory": {"peak_process_rss_gib": 0.713, "peak_runner_rss_gib": 0.055, "lowest_free_gib": 3.343, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 50, "battery": 0, "unknown": 0, "latency_quotable": true}}
+stopped after 50 new items: 50/225 rows (resumable)
+EXIT=0 end 2026-11-26T15:27:56Z
+=== ragtruth-cal V1 start 2026-11-26T15:27:56Z
+50/225
+{"load_seconds": 2.48, "memory": {"peak_process_rss_gib": 1.217, "peak_runner_rss_gib": 0.055, "lowest_free_gib": 3.249, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 50, "battery": 0, "unknown": 0, "latency_quotable": true}}
+stopped after 50 new items: 50/225 rows (resumable)
+EXIT=0 end 2026-11-26T15:32:06Z
+=== ragtruth-cal V2 start 2026-11-26T15:32:06Z
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1068 > 512). Running this sequence through the model will result in indexing errors
+50/225
+{"load_seconds": 14.54, "memory": {"peak_process_rss_gib": 2.014, "peak_runner_rss_gib": 0.055, "lowest_free_gib": 2.781, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 50, "battery": 0, "unknown": 0, "latency_quotable": true}}
+stopped after 50 new items: 50/225 rows (resumable)
+EXIT=0 end 2026-11-26T15:44:44Z
+=== squad-cal V1 start 2026-11-26T15:44:44Z
+{"load_seconds": 3.55, "memory": {"peak_process_rss_gib": 0.525, "peak_runner_rss_gib": 0.055, "lowest_free_gib": 4.089, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 50, "battery": 0, "unknown": 0, "latency_quotable": true}}
+stopped early: 50/2000 rows (resumable)
+EXIT=0 end 2026-11-26T15:45:54Z
+=== squad-cal V2 start 2026-11-26T15:45:54Z
+{"load_seconds": 15.0, "memory": {"peak_process_rss_gib": 0.926, "peak_runner_rss_gib": 0.055, "lowest_free_gib": 3.297, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 50, "battery": 0, "unknown": 0, "latency_quotable": true}}
+stopped early: 50/2000 rows (resumable)
+EXIT=0 end 2026-11-26T15:47:27Z
+=== squad-cal V3-17m start 2026-11-26T15:47:27Z
+Loading weights:   0%|          | 0/48 [00:00<?, ?it/s]Loading weights: 100%|██████████| 48/48 [00:00<00:00, 5174.69it/s]
+{"load_seconds": 5.38, "memory": {"peak_process_rss_gib": 0.473, "peak_runner_rss_gib": 0.055, "lowest_free_gib": 3.917, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 50, "battery": 0, "unknown": 0, "latency_quotable": true}}
+stopped early: 50/2000 rows (resumable)
+EXIT=0 end 2026-11-26T15:48:09Z
+=== squad-cal V3-32m start 2026-11-26T15:48:09Z
+Loading weights:   0%|          | 0/66 [00:00<?, ?it/s]Loading weights: 100%|██████████| 66/66 [00:00<00:00, 4414.28it/s]
+{"load_seconds": 5.68, "memory": {"peak_process_rss_gib": 0.53, "peak_runner_rss_gib": 0.055, "lowest_free_gib": 3.901, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 50, "battery": 0, "unknown": 0, "latency_quotable": true}}
+stopped early: 50/2000 rows (resumable)
+EXIT=0 end 2026-11-26T15:48:54Z
+=== squad-cal V3-68m start 2026-11-26T15:48:54Z
+Loading weights:   0%|          | 0/120 [00:00<?, ?it/s]Loading weights: 100%|██████████| 120/120 [00:00<00:00, 1297.99it/s]
+{"load_seconds": 5.93, "memory": {"peak_process_rss_gib": 0.67, "peak_runner_rss_gib": 0.055, "lowest_free_gib": 3.861, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 50, "battery": 0, "unknown": 0, "latency_quotable": true}}
+stopped early: 50/2000 rows (resumable)
+EXIT=0 end 2026-11-26T15:49:48Z
