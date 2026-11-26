@@ -5,8 +5,9 @@
 # Check first without running anything (pre-flight plus what would be skipped):
 #   powershell -ExecutionPolicy Bypass -File scripts\run_calibration.ps1 -DryRun
 # Safe to rerun after an interruption: finished work is kept and not repeated.
-# Time: about 6 h from scratch; about 4.5 h when retrieval is already finished (it took 81.5 min).
-# Exit codes: 0 finished, 2 pre-flight failed, 3 RAM ABORT (close apps, rerun), 4 timeout.
+# Time: about 8 h with retrieval already finished (generation alone about 4.2 h, ADR-0010).
+# Exit codes: 0 finished, 2 pre-flight failed, 3 RAM ABORT (close apps, rerun), 4 timeout,
+#   5 unhandled error, 6 settings mismatch, 7 failed check (docs/evaluation/exit-codes.md).
 param([switch]$DryRun)
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path -Parent $PSScriptRoot)

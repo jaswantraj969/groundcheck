@@ -1,14 +1,27 @@
 """Stage 2: cited generation with llama3.2:3b through Ollama (no database needed).
 
 Reads the sealed retrieval stage and appends one row per question: the schema-validated claims
-with their cited chunk ids, the atomic claims after splitting, and the call statistics. Replies
-are also cached by (model, digest, prompt version, input hash), so a crash never repeats a call.
+with their cited chunk ids, the atomic claims after splitting, the call statistics, and the full
+generation settings of the row.
 
---mode cpu sets num_gpu = 0 (all layers on CPU); --mode gpu leaves Ollama's default offload.
-Each mode has its own stage file. A summary of cost and validity is printed and written to
-evals/results/dev/generation_<mode>_<split>_<n>.json.
+Settings (GENCFG-2, ADR-0010):
+- options temperature 0, seed 42, num_ctx 4096, num_predict 256 (hard output cap);
+- isolation: every fresh request runs on a freshly loaded model. Ollama's runner reuses cached
+  prompt prefixes from earlier requests and that changed some replies, so a reply would depend
+  on what was asked before it; a fresh load makes each reply depend only on its own request;
+- GPU mode requires the whole model in VRAM, checked after every load;
+- request timeout 60 s. On a timeout or an HTTP error Ollama is restarted (VRAM checked again)
+  and the same row is retried, at most MAX_RETRIES times. If it still fails, the row is written
+  as an explicit generation failure (no claims, generation_failed true, reason recorded): it
+  counts as an abstention in every system and is reported separately, never dropped.
 
-Usage: python -m evals.runners.stage_generate --split calibration --n 20 --mode cpu
+Resuming checks that every existing row has exactly the current settings; any difference stops
+the run with SETTINGS_MISMATCH_EXIT_CODE. Replies are cached by (model, digest, prompt version,
+input hash including the options), so a resumed run never repeats a finished call.
+
+--mode cpu sets num_gpu = 0 (CPU fallback, README only); --mode gpu uses full GPU offload.
+
+Usage: python -m evals.runners.stage_generate --split calibration --n 20 --mode gpu
 """
 
 from __future__ import annotations
@@ -17,15 +30,19 @@ import argparse
 import json
 import statistics
 import sys
+import time
 from pathlib import Path
 from typing import Any
+
+import httpx
 
 from evals.provenance import provenance
 from evals.stages import StageWriter, check_split, read_rows, seal, sealed_rows, stage_path
 from groundcheck.claims import SPLITTER_VERSION, split_claims
 from groundcheck.config import get_settings
-from groundcheck.generation.ollama import OllamaGenerator
+from groundcheck.generation.ollama import GENERATION_CONFIG_VERSION, OllamaGenerator
 from groundcheck.generation.prompt import PROMPT_VERSION
+from groundcheck.runtime import ollama_control
 from groundcheck.runtime.atomic import mark_done, write_text_atomic
 from groundcheck.runtime.cache import OutputCache
 from groundcheck.runtime.gpu import ollama_split, preload, runner_rss_gib, unload, vram_used_mib
@@ -35,13 +52,26 @@ from groundcheck.runtime.power import PowerTracker
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "evals" / "cache" / "generation"
 MODEL = "llama3.2:3b"
-FULL_GPU = 0.999  # GPU mode requires the whole model in VRAM (ADR-0006 amendment, ADR-0009)
-# Ollama 0.40.15's runner grows by about 120 MB per request on this machine and never gives it
-# back (docs/progress/logs/diagnose-runner-memory.txt). Unloading and reloading the model frees
-# it; outputs are identical after a reload (5/5 checked). Reload after RELOAD_EVERY fresh calls,
-# or earlier when the runner holds more than RUNNER_RSS_CAP_GIB.
-RELOAD_EVERY = 10
-RUNNER_RSS_CAP_GIB = 2.0
+FULL_GPU = 0.999
+ISOLATION = "fresh-load-per-request"
+MAX_RETRIES = 2
+SETTINGS_MISMATCH_EXIT_CODE = 6
+
+
+def generation_config(generator: OllamaGenerator, mode: str) -> dict[str, Any]:
+    """Everything that determines a reply; identical for every row of a stage file."""
+    return {
+        "version": GENERATION_CONFIG_VERSION,
+        "model": MODEL,
+        "model_digest": generator.digest,
+        "prompt_version": PROMPT_VERSION,
+        "claim_splitter": SPLITTER_VERSION,
+        "options": generator.options(),
+        "mode": mode,
+        "isolation": ISOLATION,
+        "request_timeout_seconds": generator.timeout,
+        "max_retries": MAX_RETRIES,
+    }
 
 
 def load_checked(base_url: str, options: dict[str, Any], mode: str) -> dict[str, Any]:
@@ -49,19 +79,22 @@ def load_checked(base_url: str, options: dict[str, Any], mode: str) -> dict[str,
     preload(base_url, MODEL, options)
     split = ollama_split(base_url, MODEL)
     if split is None:
-        raise SystemExit("model did not load")
+        raise RuntimeError("model did not load")
     if mode == "gpu" and split["vram_fraction"] < FULL_GPU:
-        raise SystemExit(
-            f"refusing: {split['vram_fraction']:.1%} of the model is in VRAM; GPU mode needs 100%"
+        raise RuntimeError(
+            f"{split['vram_fraction']:.1%} of the model is in VRAM; GPU mode needs 100%"
         )
     return split
 
 
 def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    fresh = [r for r in rows if not r["cached"]]
-    walls = [float(r["stats"]["wall_seconds"]) for r in fresh[1:]]  # first call loads the model
+    ok = [r for r in rows if not r.get("generation_failed")]
+    fresh = [r for r in ok if not r["cached"]]
+    walls = [float(r["stats"]["wall_seconds"]) for r in fresh]
     return {
         "n": len(rows),
+        "generation_failed": sum(bool(r.get("generation_failed")) for r in rows),
+        "truncated_at_num_predict": sum(r.get("done_reason") == "length" for r in rows),
         "schema_valid": sum(r["schema_valid"] for r in rows),
         "empty_answers": sum(not r["claims"] for r in rows),
         "empty_answers_on_unanswerable": sum(not r["claims"] for r in rows if not r["answerable"]),
@@ -75,23 +108,39 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
             len(c["invalid_citations"]) for r in rows for c in r["claims"]
         ),
         "fresh_calls": len(fresh),
-        "wall_seconds_excluding_first_fresh_call": {
+        "generate_wall_seconds": {
             "n": len(walls),
             "median": round(statistics.median(walls), 2) if walls else None,
-            "p90": round(statistics.quantiles(walls, n=10)[-1], 2) if len(walls) >= 10 else None,
             "max": round(max(walls), 2) if walls else None,
         },
-        "first_fresh_call_load_seconds": (
-            round((fresh[0]["stats"].get("load_duration_ns") or 0) / 1e9, 2) if fresh else None
-        ),
-        "prompt_tokens_median": statistics.median(
-            [r["stats"]["prompt_eval_count"] for r in rows if r["stats"].get("prompt_eval_count")]
-            or [0]
-        ),
-        "output_tokens_median": statistics.median(
-            [r["stats"]["eval_count"] for r in rows if r["stats"].get("eval_count")] or [0]
-        ),
+        "output_tokens_max": max((r["stats"].get("eval_count") or 0 for r in ok), default=0),
     }
+
+
+def generate_with_retries(
+    generator: OllamaGenerator,
+    base_url: str,
+    mode: str,
+    question: str,
+    passages: list[tuple[str, str]],
+    log: list[str],
+) -> tuple[Any | None, int, str | None]:
+    """Returns (generation or None, attempts, failure reason)."""
+    reason: str | None = None
+    for attempt in range(1, MAX_RETRIES + 2):
+        try:
+            if generator.cache is None or generator.cached(question, passages) is None:
+                unload(base_url, MODEL)
+                load_checked(base_url, generator.options(), mode)
+            return generator.generate(question, passages), attempt, None
+        except (httpx.HTTPError, RuntimeError) as exc:
+            reason = f"{type(exc).__name__}: {exc}"
+            log.append(f"attempt {attempt} failed: {reason}")
+            print(f"attempt {attempt} failed: {reason}; restarting Ollama", flush=True)
+            if attempt <= MAX_RETRIES:
+                stopped = ollama_control.restart(base_url)
+                print(f"restarted Ollama (stopped: {stopped})", flush=True)
+    return None, MAX_RETRIES + 1, reason
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -109,50 +158,90 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"retrieval stage has {len(retrieved)} rows; {args.n} needed")
     order = [r["qid"] for r in retrieved]
     path = stage_path(args.split, f"generation_{args.mode}")
-    writer = StageWriter(path, order)
+    base_url = get_settings().ollama_url
+    ollama_control.start(base_url)
     generator = OllamaGenerator(
-        get_settings().ollama_url,
+        base_url,
         MODEL,
         cache=OutputCache(CACHE),
         num_gpu=0 if args.mode == "cpu" else None,
     )
-    base_url = get_settings().ollama_url
+    config = generation_config(generator, args.mode)
+    writer = StageWriter(path, order)
+    mismatched = [r["qid"] for r in writer.rows if r.get("generation_config") != config]
+    if mismatched:
+        print(
+            f"SETTINGS MISMATCH: {len(mismatched)} existing rows in {path} were generated with "
+            f"other settings (first: {mismatched[0]}). All rows must use identical settings; "
+            "archive the file (evals.runners.check_stage_settings --archive) and rerun.",
+            file=sys.stderr,
+            flush=True,
+        )
+        return SETTINGS_MISMATCH_EXIT_CODE
+
     split_at_start = load_checked(base_url, generator.options(), args.mode)
     print(f"ollama split at start: {split_at_start}", flush=True)
     vram_peak = vram_used_mib()
-    reloads = 0
-    fresh_since_load = 0
     runner_peak = runner_rss_gib()
+    failures_this_session = 0
     power = PowerTracker()
     by_qid = {r["qid"]: r for r in retrieved}
     with MemoryGuard() as guard:
         for qid in writer.remaining:
-            if fresh_since_load >= RELOAD_EVERY or runner_rss_gib() > RUNNER_RSS_CAP_GIB:
-                unload(base_url, MODEL)
-                load_checked(base_url, generator.options(), args.mode)
-                reloads += 1
-                fresh_since_load = 0
             guard.check()
             row = by_qid[qid]
+            passages = [(c["chunk_id"], c["text"]) for c in row["chunks"]]
             state = power.sample()
-            g = generator.generate(
-                row["question"], [(c["chunk_id"], c["text"]) for c in row["chunks"]]
+            attempt_log: list[str] = []
+            started = time.perf_counter()
+            g, attempts, reason = generate_with_retries(
+                generator, base_url, args.mode, row["question"], passages, attempt_log
             )
-            fresh_since_load += 0 if g.cached else 1
+            split_now = ollama_split(base_url, MODEL)
             runner = runner_rss_gib()
             runner_peak = max(runner_peak, runner)
-            atoms = split_claims([(c.text, c.cited_chunk_ids) for c in g.claims])
             vram = vram_used_mib()
             if vram is not None:
                 vram_peak = max(vram_peak or 0, vram)
-            split_now = ollama_split(base_url, MODEL)
+            common = {
+                "qid": qid,
+                "answerable": row["answerable"],
+                "power": state,
+                "generation_config": config,
+                "attempts": attempts,
+                "attempt_log": attempt_log,
+                "row_seconds": round(time.perf_counter() - started, 3),
+                "ollama_vram_fraction": split_now["vram_fraction"] if split_now else None,
+                "vram_used_mib": vram,
+                "runner_rss_gib": round(runner, 3),
+            }
+            if g is None:
+                failures_this_session += 1
+                writer.append(
+                    common
+                    | {
+                        "generation_failed": True,
+                        "failure_reason": reason,
+                        "cached": False,
+                        "schema_valid": False,
+                        "done_reason": None,
+                        "raw": "",
+                        "claims": [],
+                        "atomic_claims": [],
+                        "stats": {},
+                    }
+                )
+                print(f"{len(writer.rows)}/{len(order)} GENERATION FAILED: {reason}", flush=True)
+                continue
+            atoms = split_claims([(c.text, c.cited_chunk_ids) for c in g.claims])
             writer.append(
-                {
-                    "qid": qid,
-                    "answerable": row["answerable"],
-                    "power": state,
+                common
+                | {
+                    "generation_failed": False,
+                    "failure_reason": None,
                     "cached": g.cached,
                     "schema_valid": g.schema_valid,
+                    "done_reason": g.stats.get("done_reason"),
                     "raw": g.raw,
                     "claims": [c.__dict__ for c in g.claims],
                     "atomic_claims": [
@@ -164,28 +253,22 @@ def main(argv: list[str] | None = None) -> int:
                         for a in atoms
                     ],
                     "stats": g.stats,
-                    "mode": args.mode,
-                    "ollama_vram_fraction": split_now["vram_fraction"] if split_now else None,
-                    "vram_used_mib": vram,
-                    "runner_rss_gib": round(runner, 3),
                 }
             )
             print(
                 f"{len(writer.rows)}/{len(order)} {g.stats.get('wall_seconds', 0):.1f}s "
-                f"claims={len(g.claims)} valid={g.schema_valid} cached={g.cached}",
+                f"claims={len(g.claims)} valid={g.schema_valid} cached={g.cached} "
+                f"done={g.stats.get('done_reason')}",
                 flush=True,
             )
         memory = guard.report().as_dict()
+    unload(base_url, MODEL)
     seal(path, len(order))
     rows = writer.rows
     result = {
         "split": args.split,
         "mode": args.mode,
-        "model": MODEL,
-        "model_digest": generator.digest,
-        "prompt_version": PROMPT_VERSION,
-        "claim_splitter": SPLITTER_VERSION,
-        "options": generator.options(),
+        "generation_config": config,
         "latency_label": "GPU-assisted" if args.mode == "gpu" else "CPU only",
         "ollama_split_at_start": split_at_start,
         "ollama_vram_fraction_per_row": sorted(
@@ -193,11 +276,7 @@ def main(argv: list[str] | None = None) -> int:
         ),
         "vram_peak_mib_this_session": vram_peak,
         "runner_rss_peak_gib_this_session": round(runner_peak, 3),
-        "model_reloads_this_session": reloads,
-        "reload_rule": {
-            "every_fresh_calls": RELOAD_EVERY,
-            "runner_rss_cap_gib": RUNNER_RSS_CAP_GIB,
-        },
+        "generation_failures_this_session": failures_this_session,
         "summary": summarise(rows),
         "power_this_session": power.as_dict(),
         "power_per_row": {

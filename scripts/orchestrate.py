@@ -5,10 +5,10 @@ Plans:
   then the V3 size choice and the threshold/frontier analysis. Never reads a test split.
 
 Time (calibration, measured where possible): retrieval 81.5 min for 1980 questions
-(about 2.5 s each, run of 2026-11-24); generation about 1.2 s per question plus a 3.5 s reload
-every 10 questions (ADR-0009), about 50 min for 2000; RAGTruth verifiers about 3 h (HHEM most
-of it); SQuAD verifiers about 35 min. A full calibration run is about 6 h; resuming after the
-finished retrieval, about 4.5 h.
+(about 2.5 s each, run of 2026-11-24); generation 7.5 s per question with a fresh model load
+for every request (median of 30 rows, docs/progress/logs/run-generation-gencfg2-check.log,
+ADR-0010), about 4.2 h for 2000; RAGTruth verifiers about 3 h (HHEM most of it); SQuAD
+verifiers about 35 min. With retrieval already finished, about 8 h.
 
 Every step is resumable: stage files keep finished rows and are sealed with a sha256 marker, so
 rerunning the same command continues where it stopped. Docker runs only for the retrieval step;
@@ -37,7 +37,13 @@ sys.path[:0] = [str(ROOT), str(ROOT / "backend" / "src")]
 
 import httpx
 
-from groundcheck.runtime.memory import ABORT_EXIT_CODE, LONG_RUN_MIN_FREE_GIB, free_gib
+from groundcheck.runtime.memory import (
+    ABORT_EXIT_CODE,
+    FAILED_CHECK_EXIT_CODE,
+    LONG_RUN_MIN_FREE_GIB,
+    UNHANDLED_EXIT_CODE,
+    free_gib,
+)
 from groundcheck.runtime.power import power_state
 
 PYTHON = sys.executable
@@ -47,6 +53,15 @@ MODEL_DIGEST = "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72
 COMPOSE = ["docker", "compose", "-f", str(ROOT / "infra" / "docker-compose.yml")]
 N_SQUAD = 2000
 TIMEOUT_EXIT_CODE = 4
+SETTINGS_MISMATCH_EXIT_CODE = 6
+EXIT_LABELS = {
+    2: "PRE-FLIGHT FAILED",
+    ABORT_EXIT_CODE: "RAM ABORT",
+    TIMEOUT_EXIT_CODE: "TIMEOUT",
+    UNHANDLED_EXIT_CODE: "UNHANDLED ERROR",
+    SETTINGS_MISMATCH_EXIT_CODE: "SETTINGS MISMATCH",
+    FAILED_CHECK_EXIT_CODE: "FAILED CHECK",
+}
 VM_PROCESS_NAMES = ("vmmem", "vmmemwsl")
 
 
@@ -117,8 +132,13 @@ class Run:
         if code == ABORT_EXIT_CODE:
             self.log(f"RAM ABORT in step {label}: finished rows are kept; rerun to resume")
             raise SystemExit(ABORT_EXIT_CODE)
+        if code in EXIT_LABELS:
+            self.log(f"{EXIT_LABELS[code]} in step {label} (exit {code})")
+            raise SystemExit(code)
         if code != 0:
-            raise SystemExit(f"step {label} failed with exit {code}")
+            # Not one of our codes (e.g. 3221225786 = 0xC000013A: console closed or Ctrl+C).
+            self.log(f"step {label} ended with exit {code} (0x{code & 0xFFFFFFFF:08X})")
+            raise SystemExit(UNHANDLED_EXIT_CODE)
 
 
 def check(condition: bool, message: str, failures: list[str]) -> None:
@@ -289,7 +309,7 @@ def plan_calibration(run: Run) -> None:
     ensure_ollama(run)
     run.run("generate-squad-cal",
             module("evals.runners.stage_generate", "--split", "calibration",
-                   "--n", str(N_SQUAD), "--mode", "gpu"), 150)  # fmt: skip
+                   "--n", str(N_SQUAD), "--mode", "gpu"), 360)  # fmt: skip
     unload_model(run)
 
     ram_gate(run, "verifiers")
@@ -335,7 +355,7 @@ def report_progress(run: Run) -> None:
         run.log(f"DRY RUN {split}/{name}: {rows} rows present (resumes from row {rows + 1})")
 
 
-PLANS: dict[str, tuple[Callable[[Run], None], float]] = {"calibration": (plan_calibration, 10.0)}
+PLANS: dict[str, tuple[Callable[[Run], None], float]] = {"calibration": (plan_calibration, 12.0)}
 
 
 def main() -> int:
@@ -371,8 +391,15 @@ def main() -> int:
         run.log(f"RUN {args.plan} FINISHED OK")
     except SystemExit as exc:
         code = exc.code if isinstance(exc.code, int) else 1
-        label = {ABORT_EXIT_CODE: "RAM ABORT", TIMEOUT_EXIT_CODE: "TIMEOUT"}.get(code, "FAILED")
+        if not isinstance(exc.code, int):
+            code = FAILED_CHECK_EXIT_CODE
+        label = EXIT_LABELS.get(code, "FAILED")
         run.log(f"RUN {args.plan} STOPPED ({label}, exit {code}): {exc.code}")
+    except Exception as exc:
+        code = UNHANDLED_EXIT_CODE
+        run.log(
+            f"RUN {args.plan} STOPPED (UNHANDLED ERROR, exit {code}): {type(exc).__name__}: {exc}"
+        )
     finally:
         run.stop.set()
         if keep_awake is not None:

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import sys
 import threading
+import traceback
 from collections.abc import Callable
 from dataclasses import dataclass
 
@@ -27,6 +28,11 @@ RUNNER_NAMES = ("ollama", "llama-server")
 # Documented exit code of every runner that stops because free RAM fell below a gate (the
 # orchestrator reports it as "RAM ABORT"). Finished rows are kept; a rerun resumes.
 ABORT_EXIT_CODE = 3
+# Exit codes of every runner and of the orchestrator (docs/evaluation/exit-codes.md):
+# 0 finished, 2 pre-flight failed, 3 RAM abort, 4 timeout, 5 unhandled error,
+# 6 settings mismatch in a stage file, 7 a precondition check failed.
+UNHANDLED_EXIT_CODE = 5
+FAILED_CHECK_EXIT_CODE = 7
 
 
 class MemoryAbort(RuntimeError):
@@ -138,9 +144,27 @@ class MemoryGuard(threading.Thread):
 
 
 def run_guarded(main: Callable[[], int]) -> int:
-    """Run a command-line main; a MemoryAbort ends it with ABORT_EXIT_CODE and one clear line."""
+    """Run a command-line main so every way of stopping has a documented code and one clear line:
+    MemoryAbort -> 3, SystemExit with a message -> 7, any other exception -> 5 (with traceback)."""
     try:
         return main()
     except MemoryAbort as exc:
         print(f"RAM ABORT (exit {ABORT_EXIT_CODE}): {exc}", file=sys.stderr, flush=True)
         return ABORT_EXIT_CODE
+    except SystemExit as exc:
+        if exc.code is None or isinstance(exc.code, int):
+            raise
+        print(
+            f"STOPPED (FAILED CHECK, exit {FAILED_CHECK_EXIT_CODE}): {exc.code}",
+            file=sys.stderr,
+            flush=True,
+        )
+        return FAILED_CHECK_EXIT_CODE
+    except Exception as exc:
+        traceback.print_exc()
+        print(
+            f"STOPPED (UNHANDLED ERROR, exit {UNHANDLED_EXIT_CODE}): {type(exc).__name__}: {exc}",
+            file=sys.stderr,
+            flush=True,
+        )
+        return UNHANDLED_EXIT_CODE

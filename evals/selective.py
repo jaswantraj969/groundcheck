@@ -50,6 +50,9 @@ class Record:
     claims: list[str]
     top_rerank: float
     supports: dict[str, list[float]] = field(default_factory=dict)
+    # The generator failed on this question after its retries (no claims): every system
+    # abstains on it, and it is counted separately (ADR-0010).
+    generation_failed: bool = False
 
     def wrong(self, delivered: Sequence[str]) -> bool:
         """Error flag for an ANSWERED question delivering these claims."""
@@ -181,4 +184,5 @@ def summarise_at(
         "noans_abstained": int((noans & ~answered).sum()),
         "noans_abstention_rate": float((noans & ~answered).sum() / n_noans) if n_noans else None,
         "noans_wrong_answer_rate": float((noans & answered).sum() / n_noans) if n_noans else None,
+        "generation_failures": sum(r.generation_failed for r in records),
     }

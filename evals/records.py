@@ -61,6 +61,7 @@ def load_records(
                 claims=[str(a["text"]) for a in atoms],
                 top_rerank=top,
                 supports=supports,
+                generation_failed=bool(generation_rows[i].get("generation_failed", False)),
             )
         )
     return records

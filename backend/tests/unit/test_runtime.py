@@ -109,3 +109,20 @@ def test_run_guarded_turns_memory_abort_into_the_documented_code() -> None:
 
     assert memory.run_guarded(failing) == memory.ABORT_EXIT_CODE == 3
     assert memory.run_guarded(lambda: 0) == 0
+
+
+def test_run_guarded_documents_every_stop() -> None:
+    def crash() -> int:
+        raise KeyError("boom")
+
+    def failed_check() -> int:
+        raise SystemExit("retrieval stage has 3 rows; 20 needed")
+
+    def plain_exit() -> int:
+        raise SystemExit(6)
+
+    assert memory.run_guarded(crash) == memory.UNHANDLED_EXIT_CODE == 5
+    assert memory.run_guarded(failed_check) == memory.FAILED_CHECK_EXIT_CODE == 7
+    with pytest.raises(SystemExit) as info:
+        memory.run_guarded(plain_exit)
+    assert info.value.code == 6

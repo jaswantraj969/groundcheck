@@ -22,6 +22,21 @@ from groundcheck.runtime.memory import check_step
 
 SEED = 42
 NUM_CTX = 4096
+# Hard cap on output tokens. The schema asks for one to three short sentences; the longest of
+# the first 412 calibration replies was 124 tokens (median 25). Without a cap one reply ran for
+# 27053 tokens (docs/progress/logs/diagnose-runaway-generation.txt).
+NUM_PREDICT = 256
+# Version of the generation settings: model options, output cap, isolation (ADR-0010).
+GENERATION_CONFIG_VERSION = "GENCFG-2"
+GENERATION_OPTIONS: dict[str, Any] = {
+    "temperature": 0,
+    "seed": SEED,
+    "num_ctx": NUM_CTX,
+    "num_predict": NUM_PREDICT,
+}
+MODEL_DEFAULT = "llama3.2:3b"
+# Per-request timeout: 256 tokens at about 45 tokens/s take about 6 s, plus prompt processing.
+REQUEST_TIMEOUT_SECONDS = 60.0
 
 
 class ClaimOut(BaseModel):
@@ -88,7 +103,7 @@ class OllamaGenerator:
         model: str,
         cache: OutputCache | None = None,
         num_gpu: int | None = None,
-        timeout: float = 600.0,
+        timeout: float = REQUEST_TIMEOUT_SECONDS,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.model = model
@@ -98,23 +113,37 @@ class OllamaGenerator:
         self.digest = model_digest(self.base_url, model)
 
     def options(self) -> dict[str, Any]:
-        options: dict[str, Any] = {"temperature": 0, "seed": SEED, "num_ctx": NUM_CTX}
+        options: dict[str, Any] = dict(GENERATION_OPTIONS)
         if self.num_gpu is not None:
             options["num_gpu"] = self.num_gpu
         return options
 
-    def generate(self, question: str, passages: Sequence[tuple[str, str]]) -> Generation:
-        """`passages` is [(chunk_id, text)] in rank order."""
-        chunk_ids = [cid for cid, _ in passages]
-        messages = build_messages(question, [text for _, text in passages])
-        payload = {
+    def _payload(self, question: str, passages: Sequence[tuple[str, str]]) -> dict[str, Any]:
+        return {
             "model": self.model,
-            "messages": messages,
+            "messages": build_messages(question, [text for _, text in passages]),
             "format": SCHEMA,
             "stream": False,
             "options": self.options(),
         }
-        key = cache_key(self.model, self.digest, PROMPT_VERSION, input_hash(payload))
+
+    def _key(self, payload: dict[str, Any]) -> str:
+        # The settings version is part of the key, so replies made under another isolation or
+        # options policy are never reused.
+        version = f"{PROMPT_VERSION}+{GENERATION_CONFIG_VERSION}"
+        return cache_key(self.model, self.digest, version, input_hash(payload))
+
+    def cached(self, question: str, passages: Sequence[tuple[str, str]]) -> dict[str, Any] | None:
+        """The cached reply for this request, without calling the model."""
+        if self.cache is None:
+            return None
+        return self.cache.get(self._key(self._payload(question, passages)))
+
+    def generate(self, question: str, passages: Sequence[tuple[str, str]]) -> Generation:
+        """`passages` is [(chunk_id, text)] in rank order."""
+        chunk_ids = [cid for cid, _ in passages]
+        payload = self._payload(question, passages)
+        key = self._key(payload)
         entry = self.cache.get(key) if self.cache else None
         cached = entry is not None
         if entry is None:
@@ -128,11 +157,13 @@ class OllamaGenerator:
                 "wall_seconds": time.perf_counter() - start,
                 "prompt_eval_count": body.get("prompt_eval_count"),
                 "eval_count": body.get("eval_count"),
+                "done_reason": body.get("done_reason"),
                 "total_duration_ns": body.get("total_duration"),
                 "load_duration_ns": body.get("load_duration"),
                 "model": self.model,
                 "digest": self.digest,
                 "prompt_version": PROMPT_VERSION,
+                "generation_config_version": GENERATION_CONFIG_VERSION,
                 "options": self.options(),
                 "recorded_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             }

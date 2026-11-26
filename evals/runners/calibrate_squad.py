@@ -145,6 +145,8 @@ def main(argv: list[str] | None = None) -> int:
         "n": len(records),
         "answerable": sum(r.answerable for r in records),
         "unanswerable": sum(not r.answerable for r in records),
+        # Questions where generation failed after retries: abstentions in every system (ADR-0010).
+        "generation_failures": sum(r.generation_failed for r in records),
         "alphas": list(ALPHAS),
         "delta": DELTA,
         "verifiers": verifiers,
