@@ -1,0 +1,1404 @@
+{
+ "n": 2000,
+ "g0_breakdown": {
+  "answerable": {
+   "questions": 1030,
+   "answered": 1016,
+   "wrong": 183
+  },
+  "unanswerable": {
+   "questions": 970,
+   "answered": 849,
+   "wrong": 849
+  }
+ },
+ "unanswerable_support": {
+  "V1": {
+   "unanswerable_answered_n": 849,
+   "share_best_claim_support_ge_0.5": 0.1896,
+   "median_best_support_unanswerable": 0.008,
+   "median_best_support_answerable_correct": 0.008,
+   "share_ge_0.5_answerable_correct": 0.2257
+  },
+  "V2": {
+   "unanswerable_answered_n": 849,
+   "share_best_claim_support_ge_0.5": 0.8587,
+   "median_best_support_unanswerable": 0.902,
+   "median_best_support_answerable_correct": 0.9201,
+   "share_ge_0.5_answerable_correct": 0.946
+  },
+  "V3-17m": {
+   "unanswerable_answered_n": 849,
+   "share_best_claim_support_ge_0.5": 0.8528,
+   "median_best_support_unanswerable": 0.9182,
+   "median_best_support_answerable_correct": 0.9141,
+   "share_ge_0.5_answerable_correct": 0.8595
+  }
+ },
+ "answerable_wrong_sample": [
+  {
+   "qid": "57267947f1498d1400e8e0ed",
+   "golds": [
+    "birefringence, pleochroism, twinning, and interference properties",
+    "birefringence, pleochroism, twinning, and interference",
+    "birefringence, pleochroism, twinning, and interference"
+   ],
+   "delivered": "Their interference properties",
+   "question": "What properties are analyzed with a conoscopic lens by petrologists? "
+  },
+  {
+   "qid": "5725c91e38643c19005accee",
+   "golds": [
+    "tentacles",
+    "tentacles",
+    "tentacles"
+   ],
+   "delivered": "Many more comb-rows than modern forms",
+   "question": "What were the fossils that were found to represent ctenphores missing that current ctenphora have?"
+  },
+  {
+   "qid": "57286ead2ca10214002da346",
+   "golds": [
+    "1253",
+    "1253",
+    "1253"
+   ],
+   "delivered": "The former ruling Duan dynasty were appointed as governors-general, recognized as imperial officials by the Yuan, Ming, and Qing-era governments, principally in the province of Yunnan.",
+   "question": "When was Dali conquered by the Yuan?"
+  },
+  {
+   "qid": "572ffb02b2c2fd14005686ba",
+   "golds": [
+    "Danube",
+    "Danube",
+    "Danube"
+   ],
+   "delivered": "the Rhone",
+   "question": "The Rhine and what other river drained the northern flanks of the alps?"
+  },
+  {
+   "qid": "56e17e6ee3433e1400422f81",
+   "golds": [
+    "computational problems",
+    "computational problems",
+    "computational problems"
+   ],
+   "delivered": "determine the practical limits on what computers can and cannot do.",
+   "question": "What does computational complexity theory most specifically seek to answer? "
+  },
+  {
+   "qid": "57376a1bc3c5551400e51ec4",
+   "golds": [
+    "magnitude and direction",
+    "magnitude and direction",
+    "magnitude and direction",
+    "magnitude and direction",
+    "magnitude and direction"
+   ],
+   "delivered": "forces are additive vector quantities",
+   "question": "What do forces have with regard to additive quantities?"
+  },
+  {
+   "qid": "57340d124776f419006617c2",
+   "golds": [
+    "Choctaw and the Creek",
+    "tribes that did not want to do business with the British",
+    "Choctaw and the Creek",
+    "Choctaw and the Creek"
+   ],
+   "delivered": "The entire governmental records from St. Augustine, including Christianized Yamasee",
+   "question": "What natives were displaced by British takeover in Florida?"
+  },
+  {
+   "qid": "5728d4c03acd2414000dffa2",
+   "golds": [
+    "unfair laws",
+    "unfair laws",
+    "unfair laws.",
+    "unfair laws",
+    "what they deem to be unfair"
+   ],
+   "delivered": "the legal system that permits those decisions to be taken laws that are judged wrong by an individual conscience",
+   "question": "What does civil disobedience protest against?"
+  },
+  {
+   "qid": "5733d3cb4776f419006612ea",
+   "golds": [
+    "1740s",
+    "1740s",
+    "1740s",
+    "1740s",
+    "1740s"
+   ],
+   "delivered": "The War of the Austrian Succession formally ended in 1748 with the signing of the Treaty of Aix-la-Chapelle. It is also known as King George's War.",
+   "question": "When was King George's war?"
+  },
+  {
+   "qid": "572883153acd2414000dfa73",
+   "golds": [
+    "Ilkhanate",
+    "Ilkhanate",
+    "reaching the highest-post in the government"
+   ],
+   "delivered": "Persians were more successful compared to North Chinese in the government compared to Southerners",
+   "question": "Where were Persians more successful compared to Chinese in the Yuan?"
+  },
+  {
+   "qid": "57294209af94a219006aa204",
+   "golds": [
+    "Jones et al. 1998, Pollack, Huang & Shen 1998, Crowley & Lowery 2000 and Briffa 2000",
+    "Jones et al. and Briffa reconstructions",
+    "temperatures increased on the basis of documentary evidence of Medieval vineyards in England"
+   ],
+   "delivered": "Jones et al. 1998, Pollack, Huang &amp Shen 1998, Crowley &amp Lowery 2000 and Briffa 2000",
+   "question": "What reconstructions supported the 1999 paper's information?"
+  },
+  {
+   "qid": "57286bf84b864d19001649d3",
+   "golds": [
+    "Philip Roth",
+    "Philip Roth",
+    "Philip Roth"
+   ],
+   "delivered": "Saul Bellow",
+   "question": "What is the name of the Pulitzer Prize novelist who was also a university alumni? "
+  },
+  {
+   "qid": "571cebc05efbb31900334e4a",
+   "golds": [
+    "oxidant",
+    "the oxidant",
+    "oxidant",
+    "the oxidant",
+    "oxidant"
+   ],
+   "delivered": "the source of most of the chemical energy released in combustion.",
+   "question": "Rather than the fuel, what is oxygen to a fire?"
+  },
+  {
+   "qid": "572fbfa504bcaa1900d76c73",
+   "golds": [
+    "April",
+    "April",
+    "April"
+   ],
+   "delivered": "January",
+   "question": "Which month is the first in the year Parliament takes a two week vacation?"
+  },
+  {
+   "qid": "5730909d8ab72b1400f9c58e",
+   "golds": [
+    "French",
+    "French",
+    "French",
+    "French",
+    "French"
+   ],
+   "delivered": "France Other European powers Other empires",
+   "question": "Who besides the british colonized Africa?"
+  },
+  {
+   "qid": "5705e4fe75f01819005e7704",
+   "golds": [
+    "Colorado River",
+    "the Colorado River",
+    "Colorado River"
+   ],
+   "delivered": "Solim\u00f5es Basin",
+   "question": "What is the name of the water body that is found to the east?"
+  },
+  {
+   "qid": "57283d173acd2414000df791",
+   "golds": [
+    "the Pacific",
+    "the Pacific",
+    "Pacific"
+   ],
+   "delivered": "across the Amazonas Basin",
+   "question": "Where did water to the west of the Amazon drainage basin flow towards?"
+  },
+  {
+   "qid": "572881704b864d1900164a51",
+   "golds": [
+    "inherited from the Jin dynasty",
+    "inherited from the Jin dynasty",
+    "inherited from the Jin dynasty"
+   ],
+   "delivered": "The Yuan inherited the Four Great Schools of Chinese medicine from the Jin dynasty.",
+   "question": "How did the Yuan come to have the 4 schools of medicine?"
+  },
+  {
+   "qid": "5737a4511c456719005744e0",
+   "golds": [
+    "unbalanced torque",
+    "unbalanced torque",
+    "unbalanced torque",
+    "an unbalanced torque"
+   ],
+   "delivered": "An external net torque.",
+   "question": "What would change the rotational inertia of a body under Newton's First Law of Motion?"
+  },
+  {
+   "qid": "5706094b52bb8914006897e2",
+   "golds": [
+    "heavily impacted",
+    "heavily impacted"
+   ],
+   "delivered": "The housing crash had a significant impact on the region, leading to substantial property damage and economic consequences.",
+   "question": "What was the effect of the housing crash on the region?"
+  }
+ ],
+ "frontier": {
+  "G1": {
+   "at_coverage": [
+    {
+     "coverage_level": 0.05,
+     "reachable": true,
+     "threshold": 8.577300071716309,
+     "answered": 100,
+     "wrong": 29,
+     "coverage": 0.05,
+     "selective_error": 0.29,
+     "error_ci95": [
+      0.20357418925073187,
+      0.3892659589074483
+     ]
+    },
+    {
+     "coverage_level": 0.1,
+     "reachable": true,
+     "threshold": 7.844525337219238,
+     "answered": 200,
+     "wrong": 72,
+     "coverage": 0.1,
+     "selective_error": 0.36,
+     "error_ci95": [
+      0.29350472089116675,
+      0.4307139460187173
+     ]
+    },
+    {
+     "coverage_level": 0.2,
+     "reachable": true,
+     "threshold": 6.92818546295166,
+     "answered": 400,
+     "wrong": 162,
+     "coverage": 0.2,
+     "selective_error": 0.405,
+     "error_ci95": [
+      0.3565030220028743,
+      0.4549133223898767
+     ]
+    },
+    {
+     "coverage_level": 0.3,
+     "reachable": true,
+     "threshold": 6.088795185089111,
+     "answered": 600,
+     "wrong": 260,
+     "coverage": 0.3,
+     "selective_error": 0.43333333333333335,
+     "error_ci95": [
+      0.3932623947062047,
+      0.4740635841158101
+     ]
+    },
+    {
+     "coverage_level": 0.5,
+     "reachable": true,
+     "threshold": 4.5534491539001465,
+     "answered": 1000,
+     "wrong": 475,
+     "coverage": 0.5,
+     "selective_error": 0.475,
+     "error_ci95": [
+      0.4436616256357621,
+      0.5064859510361435
+     ]
+    },
+    {
+     "coverage_level": 0.7,
+     "reachable": true,
+     "threshold": 2.219778537750244,
+     "answered": 1400,
+     "wrong": 711,
+     "coverage": 0.7,
+     "selective_error": 0.5078571428571429,
+     "error_ci95": [
+      0.48131895783901457,
+      0.5343622912593686
+     ]
+    }
+   ],
+   "lowest_error_coverage_ge_5pct": {
+    "threshold": 8.570706367492676,
+    "answered": 104,
+    "wrong": 29,
+    "coverage": 0.052,
+    "selective_error": 0.27884615384615385,
+    "error_ci95": [
+     0.19535521374284098,
+     0.37533999341532653
+    ]
+   }
+  },
+  "G2-V1": {
+   "at_coverage": [
+    {
+     "coverage_level": 0.05,
+     "reachable": true,
+     "threshold": 0.9826725721359253,
+     "answered": 101,
+     "wrong": 47,
+     "coverage": 0.0505,
+     "selective_error": 0.46534653465346537,
+     "error_ci95": [
+      0.36545486306096614,
+      0.5673236750447485
+     ]
+    },
+    {
+     "coverage_level": 0.1,
+     "reachable": true,
+     "threshold": 0.9461910128593445,
+     "answered": 200,
+     "wrong": 94,
+     "coverage": 0.1,
+     "selective_error": 0.47,
+     "error_ci95": [
+      0.39923294119711444,
+      0.541669499588525
+     ]
+    },
+    {
+     "coverage_level": 0.2,
+     "reachable": true,
+     "threshold": 0.43599119782447815,
+     "answered": 400,
+     "wrong": 209,
+     "coverage": 0.2,
+     "selective_error": 0.5225,
+     "error_ci95": [
+      0.47228958244552083,
+      0.5723751536812673
+     ]
+    },
+    {
+     "coverage_level": 0.3,
+     "reachable": true,
+     "threshold": 0.07354238629341125,
+     "answered": 600,
+     "wrong": 322,
+     "coverage": 0.3,
+     "selective_error": 0.5366666666666666,
+     "error_ci95": [
+      0.4958363376114134,
+      0.5771344339423476
+     ]
+    },
+    {
+     "coverage_level": 0.5,
+     "reachable": true,
+     "threshold": 0.006037980783730745,
+     "answered": 1000,
+     "wrong": 564,
+     "coverage": 0.5,
+     "selective_error": 0.564,
+     "error_ci95": [
+      0.5326145242345783,
+      0.5950076248194501
+     ]
+    },
+    {
+     "coverage_level": 0.7,
+     "reachable": true,
+     "threshold": 0.001470773364417255,
+     "answered": 1400,
+     "wrong": 776,
+     "coverage": 0.7,
+     "selective_error": 0.5542857142857143,
+     "error_ci95": [
+      0.5278012286137488,
+      0.5805419237368752
+     ]
+    }
+   ],
+   "lowest_error_coverage_ge_5pct": {
+    "threshold": 0.9818878769874573,
+    "answered": 102,
+    "wrong": 47,
+    "coverage": 0.051,
+    "selective_error": 0.46078431372549017,
+    "error_ci95": [
+     0.36158923329601306,
+     0.5623160325471184
+    ]
+   }
+  },
+  "G2-V2": {
+   "at_coverage": [
+    {
+     "coverage_level": 0.05,
+     "reachable": true,
+     "threshold": 0.985044002532959,
+     "answered": 100,
+     "wrong": 53,
+     "coverage": 0.05,
+     "selective_error": 0.53,
+     "error_ci95": [
+      0.42758148489004516,
+      0.6305948358056055
+     ]
+    },
+    {
+     "coverage_level": 0.1,
+     "reachable": true,
+     "threshold": 0.979876697063446,
+     "answered": 200,
+     "wrong": 113,
+     "coverage": 0.1,
+     "selective_error": 0.565,
+     "error_ci95": [
+      0.49326120781247285,
+      0.6347829308303482
+     ]
+    },
+    {
+     "coverage_level": 0.2,
+     "reachable": true,
+     "threshold": 0.9679397344589233,
+     "answered": 400,
+     "wrong": 223,
+     "coverage": 0.2,
+     "selective_error": 0.5575,
+     "error_ci95": [
+      0.5073024693135777,
+      0.6068405915861217
+     ]
+    },
+    {
+     "coverage_level": 0.3,
+     "reachable": true,
+     "threshold": 0.9545597434043884,
+     "answered": 600,
+     "wrong": 334,
+     "coverage": 0.3,
+     "selective_error": 0.5566666666666666,
+     "error_ci95": [
+      0.5158868493511697,
+      0.5968861056905459
+     ]
+    },
+    {
+     "coverage_level": 0.5,
+     "reachable": true,
+     "threshold": 0.9027959108352661,
+     "answered": 1000,
+     "wrong": 539,
+     "coverage": 0.5,
+     "selective_error": 0.539,
+     "error_ci95": [
+      0.5075282369182008,
+      0.5702415349408811
+     ]
+    },
+    {
+     "coverage_level": 0.7,
+     "reachable": true,
+     "threshold": 0.7856636643409729,
+     "answered": 1400,
+     "wrong": 734,
+     "coverage": 0.7,
+     "selective_error": 0.5242857142857142,
+     "error_ci95": [
+      0.4977406195640659,
+      0.5507286939416277
+     ]
+    }
+   ],
+   "lowest_error_coverage_ge_5pct": {
+    "threshold": 0.98478102684021,
+    "answered": 103,
+    "wrong": 53,
+    "coverage": 0.0515,
+    "selective_error": 0.5145631067961165,
+    "error_ci95": [
+     0.4140191326930024,
+     0.6142480306954048
+    ]
+   }
+  },
+  "G2-V3-17m": {
+   "at_coverage": [
+    {
+     "coverage_level": 0.05,
+     "reachable": true,
+     "threshold": 0.9971293997950852,
+     "answered": 100,
+     "wrong": 64,
+     "coverage": 0.05,
+     "selective_error": 0.64,
+     "error_ci95": [
+      0.5378781066725769,
+      0.7335915772667654
+     ]
+    },
+    {
+     "coverage_level": 0.1,
+     "reachable": true,
+     "threshold": 0.9940042640082538,
+     "answered": 200,
+     "wrong": 126,
+     "coverage": 0.1,
+     "selective_error": 0.63,
+     "error_ci95": [
+      0.5590535152152594,
+      0.6970301757287629
+     ]
+    },
+    {
+     "coverage_level": 0.2,
+     "reachable": true,
+     "threshold": 0.9833567552268505,
+     "answered": 400,
+     "wrong": 237,
+     "coverage": 0.2,
+     "selective_error": 0.5925,
+     "error_ci95": [
+      0.5425588638770359,
+      0.6410621070895296
+     ]
+    },
+    {
+     "coverage_level": 0.3,
+     "reachable": true,
+     "threshold": 0.9687486477196217,
+     "answered": 600,
+     "wrong": 344,
+     "coverage": 0.3,
+     "selective_error": 0.5733333333333334,
+     "error_ci95": [
+      0.5326452079922595,
+      0.6132961787903527
+     ]
+    },
+    {
+     "coverage_level": 0.5,
+     "reachable": true,
+     "threshold": 0.9017291963100433,
+     "answered": 1000,
+     "wrong": 565,
+     "coverage": 0.5,
+     "selective_error": 0.565,
+     "error_ci95": [
+      0.533619613678694,
+      0.5959966293684238
+     ]
+    },
+    {
+     "coverage_level": 0.7,
+     "reachable": true,
+     "threshold": 0.7303482294082642,
+     "answered": 1401,
+     "wrong": 781,
+     "coverage": 0.7005,
+     "selective_error": 0.5574589578872234,
+     "error_ci95": [
+      0.5309960606980699,
+      0.5836804058383044
+     ]
+    }
+   ],
+   "lowest_error_coverage_ge_5pct": {
+    "threshold": 0.10432541370391846,
+    "answered": 1827,
+    "wrong": 1006,
+    "coverage": 0.9135,
+    "selective_error": 0.5506294471811713,
+    "error_ci95": [
+     0.5274805760565043,
+     0.5736154964568202
+    ]
+   }
+  },
+  "G3:mean(V2,V3)": {
+   "at_coverage": [
+    {
+     "coverage_level": 0.05,
+     "reachable": true,
+     "threshold": 0.987108109286055,
+     "answered": 100,
+     "wrong": 62,
+     "coverage": 0.05,
+     "selective_error": 0.62,
+     "error_ci95": [
+      0.5174606942491935,
+      0.7152325238585204
+     ]
+    },
+    {
+     "coverage_level": 0.1,
+     "reachable": true,
+     "threshold": 0.9813892689999193,
+     "answered": 200,
+     "wrong": 114,
+     "coverage": 0.1,
+     "selective_error": 0.57,
+     "error_ci95": [
+      0.4982791528284219,
+      0.6396144081730113
+     ]
+    },
+    {
+     "coverage_level": 0.2,
+     "reachable": true,
+     "threshold": 0.9672087165527046,
+     "answered": 400,
+     "wrong": 232,
+     "coverage": 0.2,
+     "selective_error": 0.58,
+     "error_ci95": [
+      0.5299389349415641,
+      0.62886856154978
+     ]
+    },
+    {
+     "coverage_level": 0.3,
+     "reachable": true,
+     "threshold": 0.942707747220993,
+     "answered": 600,
+     "wrong": 337,
+     "coverage": 0.3,
+     "selective_error": 0.5616666666666666,
+     "error_ci95": [
+      0.5209095955370662,
+      0.6018138950614088
+     ]
+    },
+    {
+     "coverage_level": 0.5,
+     "reachable": true,
+     "threshold": 0.8707146197557449,
+     "answered": 1000,
+     "wrong": 529,
+     "coverage": 0.5,
+     "selective_error": 0.529,
+     "error_ci95": [
+      0.49751561570777664,
+      0.5603131938263564
+     ]
+    },
+    {
+     "coverage_level": 0.7,
+     "reachable": true,
+     "threshold": 0.7147134393453598,
+     "answered": 1400,
+     "wrong": 745,
+     "coverage": 0.7,
+     "selective_error": 0.5321428571428571,
+     "error_ci95": [
+      0.5056044634504977,
+      0.5585460964367273
+     ]
+    }
+   ],
+   "lowest_error_coverage_ge_5pct": {
+    "threshold": 0.8626119419932365,
+    "answered": 1044,
+    "wrong": 547,
+    "coverage": 0.522,
+    "selective_error": 0.5239463601532567,
+    "error_ci95": [
+     0.49314126031314576,
+     0.5546161120456257
+    ]
+   }
+  },
+  "G3:mean(V1,V2,V3)": {
+   "at_coverage": [
+    {
+     "coverage_level": 0.05,
+     "reachable": true,
+     "threshold": 0.9674943163990974,
+     "answered": 100,
+     "wrong": 55,
+     "coverage": 0.05,
+     "selective_error": 0.55,
+     "error_ci95": [
+      0.447280188773936,
+      0.6496797707603279
+     ]
+    },
+    {
+     "coverage_level": 0.1,
+     "reachable": true,
+     "threshold": 0.926930128907164,
+     "answered": 200,
+     "wrong": 98,
+     "coverage": 0.1,
+     "selective_error": 0.49,
+     "error_ci95": [
+      0.41882251520548525,
+      0.5614782774378337
+     ]
+    },
+    {
+     "coverage_level": 0.2,
+     "reachable": true,
+     "threshold": 0.7280537995199362,
+     "answered": 400,
+     "wrong": 215,
+     "coverage": 0.2,
+     "selective_error": 0.5375,
+     "error_ci95": [
+      0.487265626940889,
+      0.587175567910879
+     ]
+    },
+    {
+     "coverage_level": 0.3,
+     "reachable": true,
+     "threshold": 0.6548055906314403,
+     "answered": 600,
+     "wrong": 322,
+     "coverage": 0.3,
+     "selective_error": 0.5366666666666666,
+     "error_ci95": [
+      0.4958363376114134,
+      0.5771344339423476
+     ]
+    },
+    {
+     "coverage_level": 0.5,
+     "reachable": true,
+     "threshold": 0.6032364865144094,
+     "answered": 1000,
+     "wrong": 537,
+     "coverage": 0.5,
+     "selective_error": 0.537,
+     "error_ci95": [
+      0.5055247163594038,
+      0.5682568634473537
+     ]
+    },
+    {
+     "coverage_level": 0.7,
+     "reachable": true,
+     "threshold": 0.5006463270401582,
+     "answered": 1400,
+     "wrong": 741,
+     "coverage": 0.7,
+     "selective_error": 0.5292857142857142,
+     "error_ci95": [
+      0.5027441332853524,
+      0.5557041553719342
+     ]
+    }
+   ],
+   "lowest_error_coverage_ge_5pct": {
+    "threshold": 0.9337500035762787,
+    "answered": 187,
+    "wrong": 90,
+    "coverage": 0.0935,
+    "selective_error": 0.48128342245989303,
+    "error_ci95": [
+     0.4078001104590269,
+     0.5553694562787295
+    ]
+   }
+  },
+  "G3:min(V2,V3)": {
+   "at_coverage": [
+    {
+     "coverage_level": 0.05,
+     "reachable": true,
+     "threshold": 0.9818863868713379,
+     "answered": 100,
+     "wrong": 56,
+     "coverage": 0.05,
+     "selective_error": 0.56,
+     "error_ci95": [
+      0.45718749706331757,
+      0.6591639762765418
+     ]
+    },
+    {
+     "coverage_level": 0.1,
+     "reachable": true,
+     "threshold": 0.9728189948946238,
+     "answered": 200,
+     "wrong": 116,
+     "coverage": 0.1,
+     "selective_error": 0.58,
+     "error_ci95": [
+      0.5083361748773803,
+      0.649256142208944
+     ]
+    },
+    {
+     "coverage_level": 0.2,
+     "reachable": true,
+     "threshold": 0.9525337815284729,
+     "answered": 400,
+     "wrong": 233,
+     "coverage": 0.2,
+     "selective_error": 0.5825,
+     "error_ci95": [
+      0.5324603800565018,
+      0.6313098177979962
+     ]
+    },
+    {
+     "coverage_level": 0.3,
+     "reachable": true,
+     "threshold": 0.9208052754402161,
+     "answered": 600,
+     "wrong": 345,
+     "coverage": 0.3,
+     "selective_error": 0.575,
+     "error_ci95": [
+      0.5343235468429899,
+      0.6149346797123145
+     ]
+    },
+    {
+     "coverage_level": 0.5,
+     "reachable": true,
+     "threshold": 0.8155362457036972,
+     "answered": 1000,
+     "wrong": 528,
+     "coverage": 0.5,
+     "selective_error": 0.528,
+     "error_ci95": [
+      0.496515037744738,
+      0.5593196752980173
+     ]
+    },
+    {
+     "coverage_level": 0.7,
+     "reachable": true,
+     "threshold": 0.5784439444541931,
+     "answered": 1400,
+     "wrong": 745,
+     "coverage": 0.7,
+     "selective_error": 0.5321428571428571,
+     "error_ci95": [
+      0.5056044634504977,
+      0.5585460964367273
+     ]
+    }
+   ],
+   "lowest_error_coverage_ge_5pct": {
+    "threshold": 0.7878838777542114,
+    "answered": 1083,
+    "wrong": 565,
+    "coverage": 0.5415,
+    "selective_error": 0.5216989843028624,
+    "error_ci95": [
+     0.4914621156824529,
+     0.5518176619660373
+    ]
+   }
+  },
+  "G3:V2*sigmoid(rerank)": {
+   "at_coverage": [
+    {
+     "coverage_level": 0.05,
+     "reachable": true,
+     "threshold": 0.9791983995871469,
+     "answered": 100,
+     "wrong": 50,
+     "coverage": 0.05,
+     "selective_error": 0.5,
+     "error_ci95": [
+      0.39832112950330095,
+      0.601678870496699
+     ]
+    },
+    {
+     "coverage_level": 0.1,
+     "reachable": true,
+     "threshold": 0.9694249800958044,
+     "answered": 200,
+     "wrong": 98,
+     "coverage": 0.1,
+     "selective_error": 0.49,
+     "error_ci95": [
+      0.41882251520548525,
+      0.5614782774378337
+     ]
+    },
+    {
+     "coverage_level": 0.2,
+     "reachable": true,
+     "threshold": 0.9512023549934708,
+     "answered": 400,
+     "wrong": 194,
+     "coverage": 0.2,
+     "selective_error": 0.485,
+     "error_ci95": [
+      0.4350415571706162,
+      0.5351819480889384
+     ]
+    },
+    {
+     "coverage_level": 0.3,
+     "reachable": true,
+     "threshold": 0.9214854198228449,
+     "answered": 600,
+     "wrong": 296,
+     "coverage": 0.3,
+     "selective_error": 0.49333333333333335,
+     "error_ci95": [
+      0.45261351306890074,
+      0.5341190694135385
+     ]
+    },
+    {
+     "coverage_level": 0.5,
+     "reachable": true,
+     "threshold": 0.8261461224148103,
+     "answered": 1000,
+     "wrong": 485,
+     "coverage": 0.5,
+     "selective_error": 0.485,
+     "error_ci95": [
+      0.4536073588353028,
+      0.5164811857084031
+     ]
+    },
+    {
+     "coverage_level": 0.7,
+     "reachable": true,
+     "threshold": 0.5663709097384722,
+     "answered": 1400,
+     "wrong": 705,
+     "coverage": 0.7,
+     "selective_error": 0.5035714285714286,
+     "error_ci95": [
+      0.47703969229253856,
+      0.5300881482324521
+     ]
+    }
+   ],
+   "lowest_error_coverage_ge_5pct": {
+    "threshold": 0.975674181761071,
+    "answered": 144,
+    "wrong": 67,
+    "coverage": 0.072,
+    "selective_error": 0.4652777777777778,
+    "error_ci95": [
+     0.38181478579374767,
+     0.5501985863643042
+    ]
+   }
+  },
+  "G3:V3*sigmoid(rerank)": {
+   "at_coverage": [
+    {
+     "coverage_level": 0.05,
+     "reachable": true,
+     "threshold": 0.9920128611147544,
+     "answered": 100,
+     "wrong": 57,
+     "coverage": 0.05,
+     "selective_error": 0.57,
+     "error_ci95": [
+      0.4671337383248462,
+      0.6686089833686168
+     ]
+    },
+    {
+     "coverage_level": 0.1,
+     "reachable": true,
+     "threshold": 0.9848545384357351,
+     "answered": 200,
+     "wrong": 107,
+     "coverage": 0.1,
+     "selective_error": 0.535,
+     "error_ci95": [
+      0.46329985778832117,
+      0.6056472647385431
+     ]
+    },
+    {
+     "coverage_level": 0.2,
+     "reachable": true,
+     "threshold": 0.9645816755594275,
+     "answered": 400,
+     "wrong": 201,
+     "coverage": 0.2,
+     "selective_error": 0.5025,
+     "error_ci95": [
+      0.45238987122811447,
+      0.5525728784116524
+     ]
+    },
+    {
+     "coverage_level": 0.3,
+     "reachable": true,
+     "threshold": 0.9296628792016758,
+     "answered": 600,
+     "wrong": 303,
+     "coverage": 0.3,
+     "selective_error": 0.505,
+     "error_ci95": [
+      0.46422095395042406,
+      0.545729609238104
+     ]
+    },
+    {
+     "coverage_level": 0.5,
+     "reachable": true,
+     "threshold": 0.8079683298853133,
+     "answered": 1000,
+     "wrong": 529,
+     "coverage": 0.5,
+     "selective_error": 0.529,
+     "error_ci95": [
+      0.49751561570777664,
+      0.5603131938263564
+     ]
+    },
+    {
+     "coverage_level": 0.7,
+     "reachable": true,
+     "threshold": 0.48694447768508053,
+     "answered": 1400,
+     "wrong": 744,
+     "coverage": 0.7,
+     "selective_error": 0.5314285714285715,
+     "error_ci95": [
+      0.5048893004243278,
+      0.557835691676511
+     ]
+    }
+   ],
+   "lowest_error_coverage_ge_5pct": {
+    "threshold": 0.9677923747097197,
+    "answered": 371,
+    "wrong": 180,
+    "coverage": 0.1855,
+    "selective_error": 0.48517520215633425,
+    "error_ci95": [
+     0.43326688030033345,
+     0.5373219072754223
+    ]
+   }
+  },
+  "G0": {
+   "n": 2000,
+   "answered": 1865,
+   "wrong": 1032,
+   "coverage": 0.9325,
+   "selective_error": 0.5533512064343163,
+   "noans_total": 970,
+   "noans_abstained": 121,
+   "noans_abstention_rate": 0.12474226804123711,
+   "noans_wrong_answer_rate": 0.8752577319587629,
+   "generation_failures": 0,
+   "error_ci95": [
+    0.5304512858733443,
+    0.576083070433093
+   ]
+  }
+ },
+ "ragtruth_traces": [
+  {
+   "response_id": "14469",
+   "task": "QA",
+   "claim": "Based on the provided passages, here are some political, economic, and social effects of immigration on the United States:\n\nPolitical Effects:\n\n* Immigration has shaped the United States as a nation since its founding (Passage 1)\n* The Civil War challenged the country with issues such as crop lien work contracts, segregation, and unresolved problems with seceded states (Passage 2)\n* The War brought political changes, including the abolition of slavery and the establishment of the first federal income tax (Passage 3)\n\nEconomic Effects:\n\n* Immigration has contributed to the country's economic growth and diversification (Passage 1)\n* The South's transition to a market economy after the Civil War led to industrialization and the rise of large economic enterprises (Passage 3)\n\nSocial Effects:\n\n* Immigrants have helped shape the country's cultural identity and demographics (Passage 1)\n* The post-Civil War period saw the settlement of freed slaves with their former owners, leading to issues of segregation and discrimination (Passage 2)\n\nUnable to answer based on given passages.",
+   "hallucinated_label": true,
+   "labelled_spans": [
+    "* The War brought political changes, including the abolition of slavery and the establishment of the first federal income tax (Passage 3)"
+   ],
+   "context_start": "passage 1:Children proudly wave the American flag during a children naturalization ceremony in July 2011 at a stadium in Manchester, NH. (Photo courtesy of USCIS). Immigration has shaped the United States as a nation since the first newcomers arrived over 400 years ago.\n\npassage 2:Prompt: What were ",
+   "support_V1": 0.02869093045592308,
+   "support_V2": 0.12398744374513626,
+   "support_V3-17m": 0.0018596649169921875
+  },
+  {
+   "response_id": "16467",
+   "task": "QA",
+   "claim": "Here's a summary of the key points:\n\n* Passage 1 suggests that aerobic exercise, such as running or cycling, is generally good for overall health and fitness.\n* Passage 2 specifically highlights cycling as an alternative to walking for those with joint problems or other mobility issues.\n* Passage 3 notes that indoor cycling provides a low-impact workout compared to other indoor exercises like treadmills and rowing machines, which may be more stressful on the body.",
+   "hallucinated_label": true,
+   "labelled_spans": [
+    "which may be more stressful on the body."
+   ],
+   "context_start": "passage 1:Unless you are a competitive strongman, aerobic exercise, like running or cycling, is good for you. You should look at a wide variety of physical endeavors as challenges to be accepted and find your fitness Zen.\n\npassage 2:Cycling. Cycling is another type of aerobic exercise with wide appe",
+   "support_V1": 0.004031851887702942,
+   "support_V2": 0.5558083653450012,
+   "support_V3-17m": 0.15142840147018433
+  },
+  {
+   "response_id": "6250",
+   "task": "Data2txt",
+   "claim": "Customers rave about the freshness of the fish and the friendly service, making it a great spot for groups and dates alike.",
+   "hallucinated_label": true,
+   "labelled_spans": [
+    "dates"
+   ],
+   "context_start": "{\"address\": \"3815 State St, Ste G131\", \"attributes\": {\"Ambience\": {\"casual\": true, \"classy\": true, \"divey\": false, \"hipster\": false, \"intimate\": false, \"romantic\": false, \"touristy\": false, \"trendy\": true, \"upscale\": false}, \"BusinessParking\": {\"garage\": false, \"lot\": true, \"street\": false, \"valet\":",
+   "support_V1": 0.04288024455308914,
+   "support_V2": 0.4971539080142975,
+   "support_V3-17m": 0.9959250153042376
+  },
+  {
+   "response_id": "10546",
+   "task": "Data2txt",
+   "claim": "The club has a cozy and intimate atmosphere, with a capacity of 75 people, making it an ideal setting for both small and large groups.",
+   "hallucinated_label": true,
+   "labelled_spans": [
+    "a capacity of 75 people"
+   ],
+   "context_start": "{\"address\": \"\", \"attributes\": {\"Ambience\": {\"casual\": true, \"classy\": false, \"divey\": false, \"hipster\": false, \"intimate\": true, \"romantic\": false, \"touristy\": false, \"trendy\": false, \"upscale\": false}, \"BusinessParking\": {\"garage\": false, \"lot\": true, \"street\": false, \"valet\": false, \"validated\": f",
+   "support_V1": 0.0021821055561304092,
+   "support_V2": 0.06128232553601265,
+   "support_V3-17m": 0.02028578519821167
+  },
+  {
+   "response_id": "14717",
+   "task": "QA",
+   "claim": "Other foods that may contain gluten include sauces, gravies, and processed meats.",
+   "hallucinated_label": true,
+   "labelled_spans": [
+    "Other foods that may contain gluten include sauces, gravies, and processed meats. It is always best to check the ingredient label to determine if a food contains gluten."
+   ],
+   "context_start": "passage 1:Foods may also be labeled as gluten-free.. If a product carries a gluten-free label, the Food and Drug Administration requires that the product contain less than 20 parts per million of gluten. Be aware that products labeled wheat-free may still contain gluten. You still need to check the ",
+   "support_V1": 0.0023351269774138927,
+   "support_V2": 0.0872965082526207,
+   "support_V3-17m": 0.03283345699310303
+  },
+  {
+   "response_id": "1584",
+   "task": "Summary",
+   "claim": "A section of a fiberglass boat, believed to be debris from the 2011 Japanese tsunami, was found off the Oregon coast.",
+   "hallucinated_label": false,
+   "labelled_spans": [],
+   "context_start": "Those poor fish must have been wondering what the heck was happening to them. The Oregon Parks and Recreation Department has reported that a section of a fiberglass boat 20 or 30 feet long was spotted off the state's coast this week and has been towed into harbor. The debris is suspected to be from ",
+   "support_V1": 0.8271090984344482,
+   "support_V2": 0.9508535861968994,
+   "support_V3-17m": 0.945666067302227
+  },
+  {
+   "response_id": "1989",
+   "task": "Summary",
+   "claim": "A mother angry at her son's participation in the Baltimore riots can be seen in a viral video hitting him multiple times in the head and scolding him as he tries to walk away.",
+   "hallucinated_label": false,
+   "labelled_spans": [],
+   "context_start": "A mom furious at her son for apparently taking part in the Baltimore riots has become a sensation online. In video captured by CNN affiliate WMAR, the woman is seen pulling her masked son away from a crowd, smacking him in the head repeatedly, and screaming at him. As he tries to walk away, she foll",
+   "support_V1": 0.011835132725536823,
+   "support_V2": 0.9770360589027405,
+   "support_V3-17m": 0.8284465074539185
+  },
+  {
+   "response_id": "2141",
+   "task": "Summary",
+   "claim": "Olivia Munn has been cast as Psylocke in the upcoming X-Men film, X-Men: Apocalypse, directed by Bryan Singer.",
+   "hallucinated_label": false,
+   "labelled_spans": [],
+   "context_start": "(The Hollywood Reporter)Add another fan-favorite character to the cast of next year's \"X-Men: Apocalypse,\" with director Bryan Singer announcing via Instagram that Olivia Munn will play the telepathic Psylocke in the follow-up to \"X-Men: Days of Future Past.\" Singer revealed that the \"Newsroom\" actr",
+   "support_V1": 0.03683406114578247,
+   "support_V2": 0.9340757131576538,
+   "support_V3-17m": 0.9650650508701801
+  },
+  {
+   "response_id": "12043",
+   "task": "QA",
+   "claim": "Unable to answer based on given passages.",
+   "hallucinated_label": false,
+   "labelled_spans": [],
+   "context_start": "passage 1:1 Dump a chimney of lit coals into the grill. 2  With a grill hoe or garden hoe, spread the coals into a double layer at the far side and a single layer in the center. 3  Leave the section closest to you coal-free. 4  Replace the grill grate. 5  If using a gas grill, set it up for three-zo",
+   "support_V1": 0.0018223781371489167,
+   "support_V2": 0.9683234095573425,
+   "support_V3-17m": 0.9958027238026261
+  },
+  {
+   "response_id": "11520",
+   "task": "Data2txt",
+   "claim": "'The Spot' is a local restaurant situated at 389 Linden Ave, Carpinteria, CA, offering a mix of Mexican and traditional American cuisine, with a special focus on burgers.",
+   "hallucinated_label": false,
+   "labelled_spans": [],
+   "context_start": "{\"address\": \"389 Linden Ave\", \"attributes\": {\"Ambience\": {\"casual\": true, \"classy\": false, \"divey\": null, \"hipster\": false, \"intimate\": false, \"romantic\": false, \"touristy\": null, \"trendy\": false, \"upscale\": false}, \"BusinessParking\": {\"garage\": false, \"lot\": true, \"street\": true, \"valet\": false, \"v",
+   "support_V1": 0.5522882342338562,
+   "support_V2": 0.7095507383346558,
+   "support_V3-17m": 0.9789803605526686
+  }
+ ],
+ "squad_traces": [
+  {
+   "qid": "5a67a898f038b7001ab0c3f7",
+   "answerable": false,
+   "wrong": true,
+   "claims": [
+    "The Tuition Fee Supplement is geared to students enrolled in priority courses in post-secondary and non-degree programmes, including vocational and technical courses.",
+    "The Private Education Student Financial Assistance is made available to underprivileged, but deserving high school graduates, who wish to pursue college/technical education in private colleges and universities."
+   ],
+   "supports_V1": [
+    0.14449934661388397,
+    0.9838097095489502
+   ],
+   "supports_V2": [
+    0.9452461004257202,
+    0.9679397344589233
+   ],
+   "supports_V3-17m": [
+    0.9765732008963823,
+    0.9942658040672541
+   ]
+  },
+  {
+   "qid": "56e2042ecd28a01900c67c1f",
+   "answerable": true,
+   "wrong": true,
+   "claims": [
+    "There is no information about Raymond Sullivan in the passages."
+   ],
+   "supports_V1": [
+    7.75764710851945e-05
+   ],
+   "supports_V2": [
+    0.05227026715874672
+   ],
+   "supports_V3-17m": [
+    0.24091249704360962
+   ]
+  },
+  {
+   "qid": "5ad3afa9604f3c001a3fec88",
+   "answerable": false,
+   "wrong": true,
+   "claims": [
+    "Ticonderoga"
+   ],
+   "supports_V1": [
+    0.0015957833966240287
+   ],
+   "supports_V2": [
+    0.5055351257324219
+   ],
+   "supports_V3-17m": [
+    0.7795144319534302
+   ]
+  },
+  {
+   "qid": "5ad0312677cf76001a686dcb",
+   "answerable": false,
+   "wrong": true,
+   "claims": [
+    "Orientalism, as theorized by Edward Said, refers to how the West developed an imaginative geography of the East."
+   ],
+   "supports_V1": [
+    0.2589293420314789
+   ],
+   "supports_V2": [
+    0.9625272750854492
+   ],
+   "supports_V3-17m": [
+    0.8953054323792458
+   ]
+  },
+  {
+   "qid": "572ffce5a23a5019007fcc18",
+   "answerable": true,
+   "wrong": true,
+   "claims": [
+    "Through the present North Sea."
+   ],
+   "supports_V1": [
+    0.1633920520544052
+   ],
+   "supports_V2": [
+    0.947557270526886
+   ],
+   "supports_V3-17m": [
+    0.9736768770962954
+   ]
+  },
+  {
+   "qid": "5733e5a14776f4190066145f",
+   "answerable": true,
+   "wrong": false,
+   "claims": [
+    "at the mouth of the Monongahela River"
+   ],
+   "supports_V1": [
+    0.0008490566979162395
+   ],
+   "supports_V2": [
+    0.6382899880409241
+   ],
+   "supports_V3-17m": [
+    0.9553911872208118
+   ]
+  },
+  {
+   "qid": "5ad044f077cf76001a686f5a",
+   "answerable": false,
+   "wrong": true,
+   "claims": [
+    "petroleum"
+   ],
+   "supports_V1": [
+    0.0011295039439573884
+   ],
+   "supports_V2": [
+    0.9453446865081787
+   ],
+   "supports_V3-17m": [
+    0.8104305565357208
+   ]
+  },
+  {
+   "qid": "5a5808ef770dc0001aeeff66",
+   "answerable": false,
+   "wrong": true,
+   "claims": [
+    "Geologists use primary information related to petrology, stratigraphy, and structural geology to decipher Earth history and understand the processes that occur on and inside the Earth."
+   ],
+   "supports_V1": [
+    0.9858716130256653
+   ],
+   "supports_V2": [
+    0.933327317237854
+   ],
+   "supports_V3-17m": [
+    0.9288774505257607
+   ]
+  },
+  {
+   "qid": "5a0c9832f5590b0018dab492",
+   "answerable": false,
+   "wrong": true,
+   "claims": [
+    "Synthetic aperture radar (SAR) was used to classify the forest by plant type."
+   ],
+   "supports_V1": [
+    0.08692135661840439
+   ],
+   "supports_V2": [
+    0.3075945973396301
+   ],
+   "supports_V3-17m": [
+    0.3013686537742615
+   ]
+  },
+  {
+   "qid": "5728e3c33acd2414000e0134",
+   "answerable": true,
+   "wrong": false,
+   "claims": [
+    "jail solidarity"
+   ],
+   "supports_V1": [
+    0.000880590989254415
+   ],
+   "supports_V2": [
+    0.9143365621566772
+   ],
+   "supports_V3-17m": [
+    0.9725464452058077
+   ]
+  }
+ ]
+}

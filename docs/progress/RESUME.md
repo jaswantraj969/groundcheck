@@ -4,10 +4,10 @@ Any new session reads this file, then [PROGRESS.md](PROGRESS.md) and [TASKS.md](
 
 | Item | Value |
 |---|---|
-| Current phase | P5/P6: generation done (2000); run stopped at the first verifier step (timeout; wrong RAGTruth set); fixed (ADR-0011); waiting for the owner |
+| Current phase | P6: calibration run finished; result diagnosed (no threshold passes at alpha 0.05 or 0.10); STOPPED for the owner's decision before P7 |
 | Last verified commit | see `git log -1`; 97 unit + 3 frontend tests pass |
-| Running now | nothing. Retrieval and generation sealed (2000); RAGTruth subsample and SQuAD verifier stages partly done (50+ rows each) |
-| Next | Owner runs `powershell -ExecutionPolicy Bypass -File scripts\run_calibration.ps1`; then analyse evals/results/calibration_squad.json and verifiers_ragtruth_cal.json; then P7 |
+| Running now | nothing. All calibration stages sealed; test split not read |
+| Next | Wait for the owner and supervisor (docs/progress/reports/phase-6-calibration-diagnosis.md). Do not change targets, verifiers or rules until then |
 
 ## Standing rules (short form; the full brief is the owner's prompt)
 

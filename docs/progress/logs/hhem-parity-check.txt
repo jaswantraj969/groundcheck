@@ -1,0 +1,67 @@
+pairs=60 (squad 30, ragtruth 30); tokens over 512: 30; max tokens 2013
+official tokenizer source: google/flan-t5-base; official foundation: google/flan-t5-base
+inputs are not truncated in either implementation (official predict: tokenizer(..., padding=True), no truncation; T5 uses relative position buckets, so long inputs run at full length and the 512-token warning is informational)
+  1 tokens=  173 ours=0.931179 official=0.931179 diff=0.00e+00
+  2 tokens=  225 ours=0.984781 official=0.984781 diff=0.00e+00
+  3 tokens=  239 ours=0.702107 official=0.702107 diff=0.00e+00
+  4 tokens=  147 ours=0.837471 official=0.837471 diff=0.00e+00
+  5 tokens=  196 ours=0.891833 official=0.891833 diff=0.00e+00
+  6 tokens=  159 ours=0.803900 official=0.803900 diff=0.00e+00
+  7 tokens=  250 ours=0.947872 official=0.947872 diff=0.00e+00
+  8 tokens=  199 ours=0.742389 official=0.742389 diff=0.00e+00
+  9 tokens=  390 ours=0.961744 official=0.961744 diff=0.00e+00
+ 10 tokens=  245 ours=0.985316 official=0.985316 diff=0.00e+00
+ 11 tokens=  242 ours=0.267081 official=0.267081 diff=0.00e+00
+ 12 tokens=  241 ours=0.209934 official=0.209934 diff=0.00e+00
+ 13 tokens=  241 ours=0.179925 official=0.179925 diff=0.00e+00
+ 14 tokens=  182 ours=0.886378 official=0.886378 diff=0.00e+00
+ 15 tokens=  137 ours=0.904334 official=0.904334 diff=0.00e+00
+ 16 tokens=  253 ours=0.801982 official=0.801982 diff=0.00e+00
+ 17 tokens=  288 ours=0.928405 official=0.928405 diff=0.00e+00
+ 18 tokens=  128 ours=0.901262 official=0.901262 diff=0.00e+00
+ 19 tokens=  191 ours=0.896149 official=0.896149 diff=0.00e+00
+ 20 tokens=   90 ours=0.714459 official=0.714459 diff=0.00e+00
+ 21 tokens=  195 ours=0.984127 official=0.984127 diff=0.00e+00
+ 22 tokens=  319 ours=0.931927 official=0.931927 diff=0.00e+00
+ 23 tokens=  185 ours=0.984730 official=0.984730 diff=0.00e+00
+ 24 tokens=  159 ours=0.873893 official=0.873893 diff=0.00e+00
+ 25 tokens=  194 ours=0.954383 official=0.954383 diff=0.00e+00
+ 26 tokens=  194 ours=0.928380 official=0.928380 diff=0.00e+00
+ 27 tokens=  175 ours=0.971506 official=0.971506 diff=0.00e+00
+ 28 tokens=  183 ours=0.985042 official=0.985042 diff=0.00e+00
+ 29 tokens=  194 ours=0.913136 official=0.913136 diff=0.00e+00
+ 30 tokens=  209 ours=0.833379 official=0.833379 diff=0.00e+00
+ 31 tokens= 2013 ours=0.713683 official=0.713683 diff=0.00e+00
+ 32 tokens= 1994 ours=0.962421 official=0.962421 diff=0.00e+00
+ 33 tokens= 1445 ours=0.908632 official=0.908632 diff=0.00e+00
+ 34 tokens= 1646 ours=0.904388 official=0.904388 diff=0.00e+00
+ 35 tokens= 1635 ours=0.946356 official=0.946356 diff=0.00e+00
+ 36 tokens= 1555 ours=0.926184 official=0.926184 diff=0.00e+00
+ 37 tokens= 1507 ours=0.937520 official=0.937520 diff=0.00e+00
+ 38 tokens= 1623 ours=0.148127 official=0.148127 diff=0.00e+00
+ 39 tokens= 1395 ours=0.846913 official=0.846913 diff=0.00e+00
+ 40 tokens= 1384 ours=0.975145 official=0.975145 diff=0.00e+00
+ 41 tokens= 1490 ours=0.912990 official=0.912990 diff=0.00e+00
+ 42 tokens= 1712 ours=0.141430 official=0.141430 diff=0.00e+00
+ 43 tokens= 1200 ours=0.900650 official=0.900650 diff=0.00e+00
+ 44 tokens= 1353 ours=0.962168 official=0.962168 diff=0.00e+00
+ 45 tokens= 1332 ours=0.491295 official=0.491295 diff=0.00e+00
+ 46 tokens= 1079 ours=0.046733 official=0.046733 diff=0.00e+00
+ 47 tokens= 1620 ours=0.891114 official=0.891114 diff=0.00e+00
+ 48 tokens= 1137 ours=0.966489 official=0.966489 diff=0.00e+00
+ 49 tokens= 1135 ours=0.610185 official=0.610185 diff=0.00e+00
+ 50 tokens= 1221 ours=0.963145 official=0.963145 diff=0.00e+00
+ 51 tokens= 1266 ours=0.867353 official=0.867353 diff=0.00e+00
+ 52 tokens= 1174 ours=0.942912 official=0.942912 diff=0.00e+00
+ 53 tokens= 1373 ours=0.801448 official=0.801448 diff=0.00e+00
+ 54 tokens= 1210 ours=0.626186 official=0.626186 diff=0.00e+00
+ 55 tokens= 1135 ours=0.950702 official=0.950702 diff=0.00e+00
+ 56 tokens= 1453 ours=0.361094 official=0.361094 diff=0.00e+00
+ 57 tokens= 1023 ours=0.942938 official=0.942938 diff=0.00e+00
+ 58 tokens= 1122 ours=0.791390 official=0.791390 diff=0.00e+00
+ 59 tokens=  994 ours=0.695676 official=0.695676 diff=0.00e+00
+ 60 tokens= 1307 ours=0.849594 official=0.849594 diff=0.00e+00
+MAX_ABS_DIFF one pair per call: 0.000e+00
+MAX_ABS_DIFF batches of 4: 0.000e+00
+MAX_ABS_DIFF ours single vs official batch: 3.576e-07
+SAME_SIDE_OF_0.5: 60/60

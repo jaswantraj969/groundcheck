@@ -1,0 +1,197 @@
+2026-11-26T18:29:51+00:00 RUN calibration log=C:\Users\jknm6\Desktop\GroundCheck\docs\progress\logs\run-calibration-20261126T182951Z.log total timeout 12.0 h
+2026-11-26T18:29:51+00:00 keep-awake on
+2026-11-26T18:29:51+00:00 PREFLIGHT commit=04061c0486f9098c27aad6e6442965f6e8424103 free_gib=6.325 power=ac
+2026-11-26T18:29:51+00:00 PREFLIGHT OK
+2026-11-26T18:29:51+00:00 retrieve-squad-cal: already sealed with all rows; skipped (Docker not started)
+2026-11-26T18:29:51+00:00 RAM GATE before generate-squad-cal: free 6.301 GiB (minimum 2.0)
+2026-11-26T18:29:53+00:00 starting Ollama: C:\Users\jknm6\AppData\Local\Programs\Ollama\ollama app.exe
+2026-11-26T18:30:02+00:00 Ollama up; llama3.2:3b digest matches
+2026-11-26T18:30:02+00:00 STEP START generate-squad-cal: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_generate --split calibration --n 2000 --mode gpu (timeout 360 min)
+ollama split at start: {'model': 'llama3.2:3b', 'digest': 'a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72', 'size_bytes': 2561000078, 'size_vram_bytes': 2561000078, 'vram_fraction': 1.0, 'context_length': 4096}
+{
+ "n": 2000,
+ "generation_failed": 0,
+ "truncated_at_num_predict": 3,
+ "schema_valid": 1997,
+ "empty_answers": 135,
+ "empty_answers_on_unanswerable": 121,
+ "unanswerable": 970,
+ "claims_total": 2151,
+ "atomic_claims_total": 2167,
+ "claims_without_valid_citation": 2,
+ "invalid_citation_refs": 0,
+ "fresh_calls": 2000,
+ "generate_wall_seconds": {
+  "n": 2000,
+  "median": 1.2,
+  "max": 5.97
+ },
+ "output_tokens_max": 256,
+ "memory": {
+  "peak_process_rss_gib": 0.082,
+  "peak_runner_rss_gib": 0.702,
+  "lowest_free_gib": 5.551,
+  "total_gib": 15.638,
+  "abort_below_gib": 0.4
+ }
+}
+2026-11-26T18:30:12+00:00 STEP END generate-squad-cal: exit 0 in 0.2 min
+2026-11-26T18:30:12+00:00 unloaded llama3.2:3b (frees RAM and VRAM for the verifiers)
+2026-11-26T18:30:12+00:00 RAM GATE before verifiers: free 6.128 GiB (minimum 2.0)
+2026-11-26T18:30:12+00:00 STEP START ragtruth-cal-V3-17m: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.ragtruth_verify --split ragtruth-cal --verifier V3-17m (timeout 13 min)
+
+Loading weights:   0%|          | 0/48 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 48/48 [00:00<00:00, 4685.06it/s]
+200/225
+{"load_seconds": 5.61, "memory": {"peak_process_rss_gib": 0.492, "peak_runner_rss_gib": 0.051, "lowest_free_gib": 5.89, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 34, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\ragtruth-cal\verify_V3-17m.jsonl sha256=27e33eb4e479a66e1077d4f13111f45019edc5a09e933d155444d783119a05b3
+2026-11-26T18:30:43+00:00 STEP END ragtruth-cal-V3-17m: exit 0 in 0.5 min
+2026-11-26T18:30:43+00:00 STEP START ragtruth-cal-V3-32m: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.ragtruth_verify --split ragtruth-cal --verifier V3-32m (timeout 19 min)
+
+Loading weights:   0%|          | 0/66 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 66/66 [00:00<00:00, 1809.82it/s]
+2026-11-26T18:30:51+00:00 HEARTBEAT step=ragtruth-cal-V3-32m free_gib=5.783 power=ac
+100/225
+2026-11-26T18:31:51+00:00 HEARTBEAT step=ragtruth-cal-V3-32m free_gib=5.773 power=ac
+150/225
+2026-11-26T18:32:51+00:00 HEARTBEAT step=ragtruth-cal-V3-32m free_gib=5.867 power=ac
+200/225
+2026-11-26T18:33:51+00:00 HEARTBEAT step=ragtruth-cal-V3-32m free_gib=5.875 power=ac
+{"load_seconds": 5.11, "memory": {"peak_process_rss_gib": 0.596, "peak_runner_rss_gib": 0.051, "lowest_free_gib": 5.736, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 175, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\ragtruth-cal\verify_V3-32m.jsonl sha256=9e08c84a50b9752746a54de92929bcc0bc9ccace5e2d079adf8a7616251b6e65
+2026-11-26T18:34:08+00:00 STEP END ragtruth-cal-V3-32m: exit 0 in 3.4 min
+2026-11-26T18:34:08+00:00 STEP START ragtruth-cal-V3-68m: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.ragtruth_verify --split ragtruth-cal --verifier V3-68m (timeout 42 min)
+
+Loading weights:   0%|          | 0/120 [00:00<?, ?it/s]
+Loading weights:  13%|█▎        | 16/120 [00:00<00:00, 145.43it/s]
+Loading weights: 100%|██████████| 120/120 [00:00<00:00, 999.58it/s]
+2026-11-26T18:34:51+00:00 HEARTBEAT step=ragtruth-cal-V3-68m free_gib=5.896 power=ac
+2026-11-26T18:35:51+00:00 HEARTBEAT step=ragtruth-cal-V3-68m free_gib=5.855 power=ac
+100/225
+2026-11-26T18:36:51+00:00 HEARTBEAT step=ragtruth-cal-V3-68m free_gib=5.854 power=ac
+2026-11-26T18:37:51+00:00 HEARTBEAT step=ragtruth-cal-V3-68m free_gib=5.883 power=ac
+2026-11-26T18:38:51+00:00 HEARTBEAT step=ragtruth-cal-V3-68m free_gib=5.960 power=ac
+150/225
+2026-11-26T18:39:51+00:00 HEARTBEAT step=ragtruth-cal-V3-68m free_gib=5.966 power=ac
+2026-11-26T18:40:51+00:00 HEARTBEAT step=ragtruth-cal-V3-68m free_gib=5.886 power=ac
+2026-11-26T18:41:51+00:00 HEARTBEAT step=ragtruth-cal-V3-68m free_gib=5.859 power=ac
+2026-11-26T18:42:51+00:00 HEARTBEAT step=ragtruth-cal-V3-68m free_gib=5.950 power=ac
+2026-11-26T18:43:51+00:00 HEARTBEAT step=ragtruth-cal-V3-68m free_gib=5.942 power=ac
+200/225
+2026-11-26T18:44:51+00:00 HEARTBEAT step=ragtruth-cal-V3-68m free_gib=5.945 power=ac
+2026-11-26T18:45:51+00:00 HEARTBEAT step=ragtruth-cal-V3-68m free_gib=5.847 power=ac
+2026-11-26T18:46:51+00:00 HEARTBEAT step=ragtruth-cal-V3-68m free_gib=5.893 power=ac
+{"load_seconds": 5.73, "memory": {"peak_process_rss_gib": 0.747, "peak_runner_rss_gib": 0.05, "lowest_free_gib": 5.769, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 175, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\ragtruth-cal\verify_V3-68m.jsonl sha256=6621eb9bf9c3700fd42c9a9f9fc5226c026ccedca3a158821a018be1aefeefac
+2026-11-26T18:47:03+00:00 STEP END ragtruth-cal-V3-68m: exit 0 in 12.9 min
+2026-11-26T18:47:03+00:00 STEP START ragtruth-cal-V1: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.ragtruth_verify --split ragtruth-cal --verifier V1 (timeout 34 min)
+2026-11-26T18:47:51+00:00 HEARTBEAT step=ragtruth-cal-V1 free_gib=5.887 power=ac
+2026-11-26T18:48:51+00:00 HEARTBEAT step=ragtruth-cal-V1 free_gib=5.886 power=ac
+100/225
+2026-11-26T18:49:51+00:00 HEARTBEAT step=ragtruth-cal-V1 free_gib=5.910 power=ac
+2026-11-26T18:50:51+00:00 HEARTBEAT step=ragtruth-cal-V1 free_gib=5.785 power=ac
+2026-11-26T18:51:51+00:00 HEARTBEAT step=ragtruth-cal-V1 free_gib=5.771 power=ac
+150/225
+2026-11-26T18:52:51+00:00 HEARTBEAT step=ragtruth-cal-V1 free_gib=5.870 power=ac
+2026-11-26T18:53:51+00:00 HEARTBEAT step=ragtruth-cal-V1 free_gib=5.870 power=ac
+2026-11-26T18:54:51+00:00 HEARTBEAT step=ragtruth-cal-V1 free_gib=5.871 power=ac
+2026-11-26T18:55:51+00:00 HEARTBEAT step=ragtruth-cal-V1 free_gib=5.809 power=ac
+2026-11-26T18:56:51+00:00 HEARTBEAT step=ragtruth-cal-V1 free_gib=5.827 power=ac
+200/225
+2026-11-26T18:57:51+00:00 HEARTBEAT step=ragtruth-cal-V1 free_gib=5.870 power=ac
+2026-11-26T18:58:51+00:00 HEARTBEAT step=ragtruth-cal-V1 free_gib=5.870 power=ac
+{"load_seconds": 2.62, "memory": {"peak_process_rss_gib": 0.815, "peak_runner_rss_gib": 0.048, "lowest_free_gib": 5.703, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 175, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\ragtruth-cal\verify_V1.jsonl sha256=5ffafdf5164ad637753281368136b61c6bc83550f2d84f82efb76bc34134eb52
+2026-11-26T18:59:42+00:00 STEP END ragtruth-cal-V1: exit 0 in 12.7 min
+2026-11-26T18:59:42+00:00 STEP START ragtruth-cal-V2: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.ragtruth_verify --split ragtruth-cal --verifier V2 (timeout 105 min)
+2026-11-26T18:59:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=6.358 power=ac
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1471 > 512). Running this sequence through the model will result in indexing errors
+2026-11-26T19:00:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.672 power=ac
+2026-11-26T19:01:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.326 power=ac
+2026-11-26T19:02:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.451 power=ac
+2026-11-26T19:03:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.709 power=ac
+100/225
+2026-11-26T19:04:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.586 power=ac
+2026-11-26T19:05:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.423 power=ac
+2026-11-26T19:06:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.637 power=ac
+2026-11-26T19:07:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=6.064 power=ac
+2026-11-26T19:08:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.739 power=ac
+150/225
+2026-11-26T19:09:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.903 power=ac
+2026-11-26T19:10:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.324 power=ac
+2026-11-26T19:11:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.946 power=ac
+2026-11-26T19:12:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.470 power=ac
+2026-11-26T19:13:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=6.050 power=ac
+2026-11-26T19:14:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=6.098 power=ac
+2026-11-26T19:15:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.027 power=ac
+2026-11-26T19:16:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.566 power=ac
+2026-11-26T19:17:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.915 power=ac
+2026-11-26T19:18:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.850 power=ac
+200/225
+2026-11-26T19:19:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=6.029 power=ac
+2026-11-26T19:20:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=6.031 power=ac
+2026-11-26T19:21:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.106 power=ac
+2026-11-26T19:22:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=6.038 power=ac
+2026-11-26T19:23:51+00:00 HEARTBEAT step=ragtruth-cal-V2 free_gib=5.983 power=ac
+{"load_seconds": 12.33, "memory": {"peak_process_rss_gib": 2.644, "peak_runner_rss_gib": 0.048, "lowest_free_gib": 4.033, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 175, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\ragtruth-cal\verify_V2.jsonl sha256=33fc3132783235f09c48e2d461498dc99c008d807d52d92c81f2c6c7f1db27ba
+2026-11-26T19:24:51+00:00 STEP END ragtruth-cal-V2: exit 0 in 25.1 min
+2026-11-26T19:24:51+00:00 STEP START ragtruth-cal-metrics: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.verifier_metrics --out verifiers_ragtruth_cal (timeout 10 min)
+2026-11-26T19:24:51+00:00 HEARTBEAT step=ragtruth-cal-metrics free_gib=6.925 power=ac
+V1: claims=1502 auc=0.592064808670648 f1=0.1706989247311828 brier=0.7307 s/claim=0.5348
+V2: claims=1502 auc=0.8178776819287769 f1=0.34927234927234924 brier=0.1507 s/claim=1.0126
+V3-17m: claims=1502 auc=0.8184914841849148 f1=0.42 brier=0.0882 s/claim=0.127
+V3-32m: claims=1502 auc=0.8264377350143773 f1=0.3860369609856263 brier=0.1458 s/claim=0.1451
+V3-68m: claims=1502 auc=0.8366954213669542 f1=0.46385542168674704 brier=0.0877 s/claim=0.5594
+2026-11-26T19:24:54+00:00 STEP END ragtruth-cal-metrics: exit 0 in 0.0 min
+2026-11-26T19:24:54+00:00 STEP START choose-v3: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.choose_v3 --metrics C:\Users\jknm6\Desktop\GroundCheck\evals\results\verifiers_ragtruth_cal.json (timeout 5 min)
+V3-17m
+2026-11-26T19:24:54+00:00 STEP END choose-v3: exit 0 in 0.0 min
+2026-11-26T19:24:54+00:00 V3 size chosen: V3-17m
+2026-11-26T19:24:54+00:00 STEP START verify-squad-cal-V1: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_verify --split calibration --n 2000 --verifier V1 (timeout 11 min)
+2026-11-26T19:25:51+00:00 HEARTBEAT step=verify-squad-cal-V1 free_gib=6.287 power=ac
+2026-11-26T19:26:51+00:00 HEARTBEAT step=verify-squad-cal-V1 free_gib=6.280 power=ac
+{"load_seconds": 2.42, "memory": {"peak_process_rss_gib": 0.625, "peak_runner_rss_gib": 0.041, "lowest_free_gib": 6.259, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 1950, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\calibration\verify_V1.jsonl sha256=4a79d9a5049bfbb07d663ff79017f66ef9e83ae1c3dc8ea5c81faa3635abe54c claims=2167 seconds_total=110.11
+2026-11-26T19:26:56+00:00 STEP END verify-squad-cal-V1: exit 0 in 2.0 min
+2026-11-26T19:26:56+00:00 STEP START verify-squad-cal-V2: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_verify --split calibration --n 2000 --verifier V2 (timeout 41 min)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (650 > 512). Running this sequence through the model will result in indexing errors
+2026-11-26T19:27:51+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=6.065 power=ac
+2026-11-26T19:28:51+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=6.079 power=ac
+2026-11-26T19:29:51+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=6.043 power=ac
+2026-11-26T19:30:51+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=5.972 power=ac
+2026-11-26T19:31:51+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=5.958 power=ac
+2026-11-26T19:32:51+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=6.020 power=ac
+2026-11-26T19:33:51+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=6.021 power=ac
+2026-11-26T19:34:51+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=6.025 power=ac
+2026-11-26T19:35:51+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=5.981 power=ac
+2026-11-26T19:36:51+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=6.034 power=ac
+2026-11-26T19:37:51+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=6.057 power=ac
+{"load_seconds": 7.05, "memory": {"peak_process_rss_gib": 1.001, "peak_runner_rss_gib": 0.042, "lowest_free_gib": 5.85, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 1950, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\calibration\verify_V2.jsonl sha256=72dd9aac0d02b9634cb2ec9ef766c89a36457b5431ca93aae5793d645cb3990a claims=2167 seconds_total=702.31
+2026-11-26T19:38:39+00:00 STEP END verify-squad-cal-V2: exit 0 in 11.7 min
+2026-11-26T19:38:39+00:00 STEP START verify-squad-cal-V3-17m: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_verify --split calibration --n 2000 --verifier V3-17m (timeout 10 min)
+
+Loading weights:   0%|          | 0/48 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 48/48 [00:00<00:00, 2065.38it/s]
+2026-11-26T19:38:51+00:00 HEARTBEAT step=verify-squad-cal-V3-17m free_gib=6.413 power=ac
+2026-11-26T19:39:51+00:00 HEARTBEAT step=verify-squad-cal-V3-17m free_gib=6.416 power=ac
+{"load_seconds": 10.68, "memory": {"peak_process_rss_gib": 0.494, "peak_runner_rss_gib": 0.041, "lowest_free_gib": 6.392, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 1950, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\calibration\verify_V3-17m.jsonl sha256=8efee277caacc64151fb959db6e0f1f68a9eb0c49cb3a98c7fd9cdcf4d1efada claims=2167 seconds_total=99.88
+2026-11-26T19:40:40+00:00 STEP END verify-squad-cal-V3-17m: exit 0 in 2.0 min
+2026-11-26T19:40:40+00:00 STEP START calibrate-squad: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.calibrate_squad --n 2000 --v3 V3-17m (timeout 30 min)
+2026-11-26T19:40:51+00:00 HEARTBEAT step=calibrate-squad free_gib=6.663 power=ac
+G0: coverage=0.932 error=0.5533512064343163
+G1 a=0.05: t=inf coverage=0.000 error=None noans_abstain=1.0
+G1 a=0.1: t=inf coverage=0.000 error=None noans_abstain=1.0
+G2-V1 a=0.05: t=inf coverage=0.000 error=None noans_abstain=1.0
+G2-V1 a=0.1: t=inf coverage=0.000 error=None noans_abstain=1.0
+G2-V2 a=0.05: t=inf coverage=0.000 error=None noans_abstain=1.0
+G2-V2 a=0.1: t=inf coverage=0.000 error=None noans_abstain=1.0
+G2-V3-17m a=0.05: t=inf coverage=0.000 error=None noans_abstain=1.0
+G2-V3-17m a=0.1: t=inf coverage=0.000 error=None noans_abstain=1.0
+G3:mean(V2,V3) a=0.05: t=inf coverage=0.000 error=None noans_abstain=1.0
+G3:mean(V2,V3) a=0.1: t=inf coverage=0.000 error=None noans_abstain=1.0
+G3 choice: G3:mean(V2,V3)
+2026-11-26T19:40:54+00:00 STEP END calibrate-squad: exit 0 in 0.2 min
+2026-11-26T19:40:54+00:00 RUN calibration FINISHED OK

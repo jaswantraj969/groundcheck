@@ -30,8 +30,8 @@
  "ollama_vram_fraction_per_row": [
   1.0
  ],
- "vram_peak_mib_this_session": 2539,
- "runner_rss_peak_gib_this_session": 0.732,
+ "vram_peak_mib_this_session": 2535,
+ "runner_rss_peak_gib_this_session": 0.702,
  "generation_failures_this_session": 0,
  "summary": {
   "n": 2000,
@@ -54,11 +54,11 @@
   "output_tokens_max": 256
  },
  "power_this_session": {
-  "label": "ac",
-  "ac": 1970,
+  "label": "unknown",
+  "ac": 0,
   "battery": 0,
   "unknown": 0,
-  "latency_quotable": true
+  "latency_quotable": false
  },
  "power_per_row": {
   "ac": 2000,
@@ -66,16 +66,16 @@
   "unknown": 0
  },
  "memory_this_session": {
-  "peak_process_rss_gib": 0.089,
-  "peak_runner_rss_gib": 0.737,
-  "lowest_free_gib": 5.348,
+  "peak_process_rss_gib": 0.082,
+  "peak_runner_rss_gib": 0.702,
+  "lowest_free_gib": 5.551,
   "total_gib": 15.638,
   "abort_below_gib": 0.4
  },
  "provenance": {
-  "commit": "97b2fe881d2b0cebdf8606b3722e7e706b1eb257",
+  "commit": "04061c0486f9098c27aad6e6442965f6e8424103",
   "tree_dirty": false,
-  "created_utc": "2026-11-26T14:39:11+00:00",
+  "created_utc": "2026-11-26T18:30:12+00:00",
   "python": "3.12.13",
   "platform": "Windows-11-10.0.26300-SP0",
   "n": 2000

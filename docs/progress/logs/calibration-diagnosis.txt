@@ -1,0 +1,122 @@
+SQuAD calibration n=2000
+G0 breakdown (answered = draft has a claim):
+  answerable: questions 1030, answered 1016, wrong 183 (0.1801 of answered)
+  unanswerable: questions 970, answered 849, wrong 849 (1.0000 of answered)
+Unanswerable questions answered by G0: best-claim support per verifier
+  V1: share >= 0.5: 0.1896 (median 0.008); answerable-correct: share >= 0.5 0.2257 (median 0.008)
+  V2: share >= 0.5: 0.8587 (median 0.902); answerable-correct: share >= 0.5 0.946 (median 0.9201)
+  V3-17m: share >= 0.5: 0.8528 (median 0.9182); answerable-correct: share >= 0.5 0.8595 (median 0.9141)
+Sample of 20 of the 183 answerable questions G0 got wrong:
+   1. Q: What properties are analyzed with a conoscopic lens by petrologists? 
+      gold: ['birefringence, pleochroism, twinning, and interference', 'birefringence, pleochroism, twinning, and interference properties']
+      delivered: Their interference properties
+   2. Q: What were the fossils that were found to represent ctenphores missing that current ctenphora have?
+      gold: ['tentacles']
+      delivered: Many more comb-rows than modern forms
+   3. Q: When was Dali conquered by the Yuan?
+      gold: ['1253']
+      delivered: The former ruling Duan dynasty were appointed as governors-general, recognized as imperial officials by the Yuan, Ming, and Qing-era governments, principally in the province of Yunnan.
+   4. Q: The Rhine and what other river drained the northern flanks of the alps?
+      gold: ['Danube']
+      delivered: the Rhone
+   5. Q: What does computational complexity theory most specifically seek to answer? 
+      gold: ['computational problems']
+      delivered: determine the practical limits on what computers can and cannot do.
+   6. Q: What do forces have with regard to additive quantities?
+      gold: ['magnitude and direction']
+      delivered: forces are additive vector quantities
+   7. Q: What natives were displaced by British takeover in Florida?
+      gold: ['Choctaw and the Creek', 'tribes that did not want to do business with the British']
+      delivered: The entire governmental records from St. Augustine, including Christianized Yamasee
+   8. Q: What does civil disobedience protest against?
+      gold: ['unfair laws', 'unfair laws.', 'what they deem to be unfair']
+      delivered: the legal system that permits those decisions to be taken laws that are judged wrong by an individual conscience
+   9. Q: When was King George's war?
+      gold: ['1740s']
+      delivered: The War of the Austrian Succession formally ended in 1748 with the signing of the Treaty of Aix-la-Chapelle. It is also known as King George's War.
+  10. Q: Where were Persians more successful compared to Chinese in the Yuan?
+      gold: ['Ilkhanate', 'reaching the highest-post in the government']
+      delivered: Persians were more successful compared to North Chinese in the government compared to Southerners
+  11. Q: What reconstructions supported the 1999 paper's information?
+      gold: ['Jones et al. 1998, Pollack, Huang & Shen 1998, Crowley & Lowery 2000 and Briffa 2000', 'Jones et al. and Briffa reconstructions', 'temperatures increased on the basis of documentary evidence of Medieval vineyards in England']
+      delivered: Jones et al. 1998, Pollack, Huang &amp Shen 1998, Crowley &amp Lowery 2000 and Briffa 2000
+  12. Q: What is the name of the Pulitzer Prize novelist who was also a university alumni? 
+      gold: ['Philip Roth']
+      delivered: Saul Bellow
+  13. Q: Rather than the fuel, what is oxygen to a fire?
+      gold: ['oxidant', 'the oxidant']
+      delivered: the source of most of the chemical energy released in combustion.
+  14. Q: Which month is the first in the year Parliament takes a two week vacation?
+      gold: ['April']
+      delivered: January
+  15. Q: Who besides the british colonized Africa?
+      gold: ['French']
+      delivered: France Other European powers Other empires
+  16. Q: What is the name of the water body that is found to the east?
+      gold: ['Colorado River', 'the Colorado River']
+      delivered: Solimões Basin
+  17. Q: Where did water to the west of the Amazon drainage basin flow towards?
+      gold: ['Pacific', 'the Pacific']
+      delivered: across the Amazonas Basin
+  18. Q: How did the Yuan come to have the 4 schools of medicine?
+      gold: ['inherited from the Jin dynasty']
+      delivered: The Yuan inherited the Four Great Schools of Chinese medicine from the Jin dynasty.
+  19. Q: What would change the rotational inertia of a body under Newton's First Law of Motion?
+      gold: ['an unbalanced torque', 'unbalanced torque']
+      delivered: An external net torque.
+  20. Q: What was the effect of the housing crash on the region?
+      gold: ['heavily impacted']
+      delivered: The housing crash had a significant impact on the region, leading to substantial property damage and economic consequences.
+Selective error at fixed coverage (exact 95% interval):
+  G1: 5%: 0.290 [0.204, 0.389]; 10%: 0.360 [0.294, 0.431]; 20%: 0.405 [0.357, 0.455]; 30%: 0.433 [0.393, 0.474]; 50%: 0.475 [0.444, 0.506]; 70%: 0.508 [0.481, 0.534]
+      lowest error at coverage >= 5%: 0.2788 [0.1954, 0.3753] at coverage 0.0520 (answered 104, wrong 29)
+  G2-V1: 5%: 0.465 [0.365, 0.567]; 10%: 0.470 [0.399, 0.542]; 20%: 0.522 [0.472, 0.572]; 30%: 0.537 [0.496, 0.577]; 50%: 0.564 [0.533, 0.595]; 70%: 0.554 [0.528, 0.581]
+      lowest error at coverage >= 5%: 0.4608 [0.3616, 0.5623] at coverage 0.0510 (answered 102, wrong 47)
+  G2-V2: 5%: 0.530 [0.428, 0.631]; 10%: 0.565 [0.493, 0.635]; 20%: 0.557 [0.507, 0.607]; 30%: 0.557 [0.516, 0.597]; 50%: 0.539 [0.508, 0.570]; 70%: 0.524 [0.498, 0.551]
+      lowest error at coverage >= 5%: 0.5146 [0.4140, 0.6142] at coverage 0.0515 (answered 103, wrong 53)
+  G2-V3-17m: 5%: 0.640 [0.538, 0.734]; 10%: 0.630 [0.559, 0.697]; 20%: 0.593 [0.543, 0.641]; 30%: 0.573 [0.533, 0.613]; 50%: 0.565 [0.534, 0.596]; 70%: 0.557 [0.531, 0.584]
+      lowest error at coverage >= 5%: 0.5506 [0.5275, 0.5736] at coverage 0.9135 (answered 1827, wrong 1006)
+  G3:mean(V2,V3): 5%: 0.620 [0.517, 0.715]; 10%: 0.570 [0.498, 0.640]; 20%: 0.580 [0.530, 0.629]; 30%: 0.562 [0.521, 0.602]; 50%: 0.529 [0.498, 0.560]; 70%: 0.532 [0.506, 0.559]
+      lowest error at coverage >= 5%: 0.5239 [0.4931, 0.5546] at coverage 0.5220 (answered 1044, wrong 547)
+  G3:mean(V1,V2,V3): 5%: 0.550 [0.447, 0.650]; 10%: 0.490 [0.419, 0.561]; 20%: 0.537 [0.487, 0.587]; 30%: 0.537 [0.496, 0.577]; 50%: 0.537 [0.506, 0.568]; 70%: 0.529 [0.503, 0.556]
+      lowest error at coverage >= 5%: 0.4813 [0.4078, 0.5554] at coverage 0.0935 (answered 187, wrong 90)
+  G3:min(V2,V3): 5%: 0.560 [0.457, 0.659]; 10%: 0.580 [0.508, 0.649]; 20%: 0.583 [0.532, 0.631]; 30%: 0.575 [0.534, 0.615]; 50%: 0.528 [0.497, 0.559]; 70%: 0.532 [0.506, 0.559]
+      lowest error at coverage >= 5%: 0.5217 [0.4915, 0.5518] at coverage 0.5415 (answered 1083, wrong 565)
+  G3:V2*sigmoid(rerank): 5%: 0.500 [0.398, 0.602]; 10%: 0.490 [0.419, 0.561]; 20%: 0.485 [0.435, 0.535]; 30%: 0.493 [0.453, 0.534]; 50%: 0.485 [0.454, 0.516]; 70%: 0.504 [0.477, 0.530]
+      lowest error at coverage >= 5%: 0.4653 [0.3818, 0.5502] at coverage 0.0720 (answered 144, wrong 67)
+  G3:V3*sigmoid(rerank): 5%: 0.570 [0.467, 0.669]; 10%: 0.535 [0.463, 0.606]; 20%: 0.502 [0.452, 0.553]; 30%: 0.505 [0.464, 0.546]; 50%: 0.529 [0.498, 0.560]; 70%: 0.531 [0.505, 0.558]
+      lowest error at coverage >= 5%: 0.4852 [0.4333, 0.5373] at coverage 0.1855 (answered 371, wrong 180)
+  G0: coverage 0.9325, error 0.5534 [0.5305, 0.5761]
+RAGTruth calibration traces (support = P(supported); high should mean clean):
+  [HALLUCINATED] QA V1=0.029 V2=0.124 V3=0.002 | claim: Based on the provided passages, here are some political, economic, and social effects of immigration on the United States:
+
+Political Effects:
+
+* Immi
+      labelled span(s): ['* The War brought political changes, including the abolition of slavery and the establishment of the first federal income tax (Passage 3)']
+  [HALLUCINATED] QA V1=0.004 V2=0.556 V3=0.151 | claim: Here's a summary of the key points:
+
+* Passage 1 suggests that aerobic exercise, such as running or cycling, is generally good for overall health and 
+      labelled span(s): ['which may be more stressful on the body.']
+  [HALLUCINATED] Data2txt V1=0.043 V2=0.497 V3=0.996 | claim: Customers rave about the freshness of the fish and the friendly service, making it a great spot for groups and dates alike.
+      labelled span(s): ['dates']
+  [HALLUCINATED] Data2txt V1=0.002 V2=0.061 V3=0.020 | claim: The club has a cozy and intimate atmosphere, with a capacity of 75 people, making it an ideal setting for both small and large groups.
+      labelled span(s): ['a capacity of 75 people']
+  [HALLUCINATED] QA V1=0.002 V2=0.087 V3=0.033 | claim: Other foods that may contain gluten include sauces, gravies, and processed meats.
+      labelled span(s): ['Other foods that may contain gluten include sauces, gravies, and processed meats. It is always best to check the ingredient label to determine if a food contains gluten.']
+  [clean] Summary V1=0.827 V2=0.951 V3=0.946 | claim: A section of a fiberglass boat, believed to be debris from the 2011 Japanese tsunami, was found off the Oregon coast.
+  [clean] Summary V1=0.012 V2=0.977 V3=0.828 | claim: A mother angry at her son's participation in the Baltimore riots can be seen in a viral video hitting him multiple times in the head and scolding him 
+  [clean] Summary V1=0.037 V2=0.934 V3=0.965 | claim: Olivia Munn has been cast as Psylocke in the upcoming X-Men film, X-Men: Apocalypse, directed by Bryan Singer.
+  [clean] QA V1=0.002 V2=0.968 V3=0.996 | claim: Unable to answer based on given passages.
+  [clean] Data2txt V1=0.552 V2=0.710 V3=0.979 | claim: 'The Spot' is a local restaurant situated at 389 Linden Ave, Carpinteria, CA, offering a mix of Mexican and traditional American cuisine, with a speci
+SQuAD calibration traces (G0 answers; best-claim supports):
+  [unanswerable] Q: What program provides financial assistance for tuition and fees for a college or technical education? | A: The Tuition Fee Supplement is geared to students enrolled in priority courses in post-secondary and non-degree programme | V1=0.984 V2=0.968 V3-17m=0.994
+  [wrong] Q: In what year did Raymond Sullivan publish a study of rudimentary sets? | A: There is no information about Raymond Sullivan in the passages. | V1=0.000 V2=0.052 V3-17m=0.241
+  [unanswerable] Q: What was the fort that was being destroyed to be named? | A: Ticonderoga | V1=0.002 V2=0.506 V3-17m=0.780
+  [unanswerable] Q: What was a similar view about the Asian continent not called? | A: Orientalism, as theorized by Edward Said, refers to how the West developed an imaginative geography of the East. | V1=0.259 V2=0.963 V3-17m=0.895
+  [wrong] Q: In early Pleistocene, what direction did the Rhine flow? | A: Through the present North Sea. | V1=0.163 V2=0.948 V3-17m=0.974
+  [correct] Q: According to agreement between Iroquois and British, where was a strong house to be built? | A: at the mouth of the Monongahela River | V1=0.001 V2=0.638 V3-17m=0.955
+  [unanswerable] Q: What is southern California's economy completely dependent upon? | A: petroleum | V1=0.001 V2=0.945 V3-17m=0.810
+  [unanswerable] Q: What do scientists use to determine the process of river movement? | A: Geologists use primary information related to petrology, stratigraphy, and structural geology to decipher Earth history  | V1=0.986 V2=0.933 V3-17m=0.929
+  [unanswerable] Q: What type of radar was used to classify the forest by plant type? | A: Synthetic aperture radar (SAR) was used to classify the forest by plant type. | V1=0.087 V2=0.308 V3-17m=0.301
+  [correct] Q: What is the civil disobedience called where people refuse to be released? | A: jail solidarity | V1=0.001 V2=0.914 V3-17m=0.973

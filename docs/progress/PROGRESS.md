@@ -76,3 +76,14 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
   pre-registered 225 (ADR-0011). Fixed; 851 rows kept, 141 reused. All verifiers measured on 50
   items; timeouts from throughput with 100% margin; memory-guard check 0.503 s -> 0.031 ms.
   Remaining run about 2 h. Report: docs/progress/reports/phase-5-6-run3-timeout.md.
+
+## 2026-11-27 — calibration finished; result diagnosed; stopped
+
+- Calibration run finished OK. V3 size chosen: 17m. Every system gets threshold = inf at alpha
+  0.05 and 0.10; G0 coverage 0.9325, error 0.5534.
+- Checks: HHEM parity exact on 60 pairs (30 over 512 tokens); all 10 inputs in the pre-registered
+  order; score direction correct for all verifiers; threshold search finds known answers.
+- Cause: 849 of G0's 1032 errors are answers to unanswerable questions, which V2 and V3 rate as
+  supported (about 85%) about as often as correct answers. Lowest error at coverage >= 5% is
+  G1's 0.2788. Report: docs/progress/reports/phase-6-calibration-diagnosis.md. Stopped for the
+  owner's decision.

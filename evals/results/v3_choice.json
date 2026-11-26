@@ -1,0 +1,10 @@
+{
+ "aucs": {
+  "V3-17m": 0.8184914841849148,
+  "V3-32m": 0.8264377350143773,
+  "V3-68m": 0.8366954213669542
+ },
+ "margin": 0.02,
+ "chosen": "V3-17m",
+ "metrics_file": "C:\\Users\\jknm6\\Desktop\\GroundCheck\\evals\\results\\verifiers_ragtruth_cal.json"
+}

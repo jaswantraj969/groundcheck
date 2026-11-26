@@ -1,0 +1,8 @@
+claims from G0 answers: 2167; median words 6.0; share with <= 3 words 0.3719
+  V1: median support, claims <= 3 words 0.0021; > 3 words 0.0284
+  V2: median support, claims <= 3 words 0.8201; > 3 words 0.9502
+  V3-17m: median support, claims <= 3 words 0.8498; > 3 words 0.9499
+answers phrased as 'not in the passages' but delivered as claims: 38 (answerable 6, unanswerable 32)
+answers containing HTML escapes (&amp; etc.): 1; answerable answers marked wrong that match after unescaping: 1
+answerable answered: 1016; marked wrong: 183
+diagnostic only, not a rule change: wrong answerable answers whose text contains >= 80% of some gold answer's words: 17 of 183
