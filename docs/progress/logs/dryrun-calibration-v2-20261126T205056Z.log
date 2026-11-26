@@ -1,0 +1,19 @@
+2026-11-26T20:50:56+00:00 RUN calibration-v2 log=C:\Users\jknm6\Desktop\GroundCheck\docs\progress\logs\run-calibration-v2-20261126T205056Z.log total timeout 6.0 h
+2026-11-26T20:50:56+00:00 keep-awake on
+2026-11-26T20:50:57+00:00 PREFLIGHT commit=d0897a52242edced30918355f2c95b0cbf639b8b free_gib=5.898 power=ac
+2026-11-26T20:50:57+00:00 PREFLIGHT OK
+2026-11-26T20:50:57+00:00 DRY RUN retrieval sealed with 2000 rows: True (skipped, Docker not started)
+2026-11-26T20:50:57+00:00 DRY RUN calibration/retrieval: 2000/2000 rows; item set matches the pre-registered order: True
+2026-11-26T20:50:57+00:00 DRY RUN calibration/generation_gpu: 2000/2000 rows; item set matches the pre-registered order: True
+2026-11-26T20:50:57+00:00 DRY RUN calibration/verify_V1: 0/2000 rows; item set matches the pre-registered order: True
+2026-11-26T20:50:57+00:00 DRY RUN calibration/verify_V2: 0/2000 rows; item set matches the pre-registered order: True
+2026-11-26T20:50:57+00:00 DRY RUN calibration/verify_V3-17m: 0/2000 rows; item set matches the pre-registered order: True
+2026-11-26T20:50:57+00:00 DRY RUN calibration/verify_V3-32m: 0/2000 rows; item set matches the pre-registered order: True
+2026-11-26T20:50:57+00:00 DRY RUN calibration/verify_V3-68m: 0/2000 rows; item set matches the pre-registered order: True
+2026-11-26T20:50:57+00:00 DRY RUN calibration/verify_V4a: 50/2000 rows; item set matches the pre-registered order: True
+2026-11-26T20:50:57+00:00 DRY RUN calibration/verify_V4b: 50/2000 rows; item set matches the pre-registered order: True
+2026-11-26T20:50:57+00:00 DRY RUN ragtruth-cal/verify_V1: 225/225 rows; item set matches the pre-registered order: True; 0 more reusable from verify_V1_all
+2026-11-26T20:50:57+00:00 DRY RUN ragtruth-cal/verify_V2: 225/225 rows; item set matches the pre-registered order: True; 0 more reusable from verify_V2_all
+2026-11-26T20:50:57+00:00 DRY RUN ragtruth-cal/verify_V3-17m: 225/225 rows; item set matches the pre-registered order: True; 0 more reusable from verify_V3-17m_all
+2026-11-26T20:50:57+00:00 DRY RUN ragtruth-cal/verify_V3-32m: 225/225 rows; item set matches the pre-registered order: True; 0 more reusable from verify_V3-32m_all
+2026-11-26T20:50:57+00:00 DRY RUN ragtruth-cal/verify_V3-68m: 225/225 rows; item set matches the pre-registered order: True; 0 more reusable from verify_V3-68m_all

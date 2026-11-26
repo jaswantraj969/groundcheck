@@ -4,10 +4,10 @@ Any new session reads this file, then [PROGRESS.md](PROGRESS.md) and [TASKS.md](
 
 | Item | Value |
 |---|---|
-| Current phase | P6: calibration run finished; result diagnosed (no threshold passes at alpha 0.05 or 0.10); STOPPED for the owner's decision before P7 |
+| Current phase | P6 v2 (ADR-0012): generation rebuilt under GENCFG-3; waiting for the owner to run scripts/run_calibration_v2.ps1 |
 | Last verified commit | see `git log -1`; 97 unit + 3 frontend tests pass |
-| Running now | nothing. All calibration stages sealed; test split not read |
-| Next | Wait for the owner and supervisor (docs/progress/reports/phase-6-calibration-diagnosis.md). Do not change targets, verifiers or rules until then |
+| Running now | nothing. Retrieval and generation (GENCFG-3) sealed; V4a/V4b 50 rows each; V1-V3 SQuAD stages to be rescored |
+| Next | Owner runs `powershell -ExecutionPolicy Bypass -File scriptsun_calibration_v2.ps1` (about 75 min); then report the v2 frontier, thresholds, G3 choice; then STOP for review before P7 |
 
 ## Standing rules (short form; the full brief is the owner's prompt)
 

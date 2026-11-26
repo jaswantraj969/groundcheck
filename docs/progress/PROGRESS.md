@@ -87,3 +87,13 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
   supported (about 85%) about as often as correct answers. Lowest error at coverage >= 5% is
   G1's 0.2788. Report: docs/progress/reports/phase-6-calibration-diagnosis.md. Stopped for the
   owner's decision.
+
+## 2026-11-27 — ADR-0012 implemented; v2 calibration run ready
+
+- ADR-0012 committed (adbacf0) before any new computation: negative finding kept; V4a
+  (question-aware NLI) and V4b (SQuAD 2.0 QA no-answer score, in-domain upper bound); new G3
+  candidates and rule; absence rule; GEN-2 prompt; token-F1 sensitivity; alpha 0.20.
+- GEN-2 changed 86 of 2000 requests; those were regenerated, 1914 carried over with
+  byte-identical requests; settings check: one setting (GENCFG-3) for all 2000 rows.
+- V4a 0.1434 s, V4b 1.3029 s per question (50 each, AC). Dry run OK; owner to start
+  scripts/run_calibration_v2.ps1.
