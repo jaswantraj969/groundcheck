@@ -126,3 +126,25 @@ def test_run_guarded_documents_every_stop() -> None:
     with pytest.raises(SystemExit) as info:
         memory.run_guarded(plain_exit)
     assert info.value.code == 6
+
+
+def test_guard_check_is_cheap_and_still_aborts(monkeypatch: pytest.MonkeyPatch) -> None:
+    import time as _time
+
+    guard = memory.MemoryGuard(abort_below_gib=0.0)
+    scans = {"n": 0}
+    original = guard.sample_runner
+
+    def counted() -> None:
+        scans["n"] += 1
+        original()
+
+    monkeypatch.setattr(guard, "sample_runner", counted)
+    start = _time.perf_counter()
+    for _ in range(20):
+        guard.check()
+    assert scans["n"] == 0  # no process scan per item
+    assert (_time.perf_counter() - start) / 20 < 0.05
+    guard.abort_below = 10_000 * memory.GIB
+    with pytest.raises(memory.MemoryAbort):
+        guard.check()

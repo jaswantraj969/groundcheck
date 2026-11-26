@@ -33,6 +33,11 @@ class LettuceVerifier:
         self.detector: Any = HallucinationDetector(
             method="transformer", model_path=str(directory), max_length=4096, device="cpu"
         )
+        # transformers ignores clean_up_tokenization_spaces=True for these BPE tokenizers and
+        # warns; set the value it uses. It only affects decode(), which LettuceDetect uses for
+        # the display text of each token, not for the probabilities that make the support score
+        # (checked: docs/progress/logs/tokenizer-cleanup-check.txt).
+        self.detector.detector.tokenizer.clean_up_tokenization_spaces = False
 
     def support(self, pairs: Sequence[tuple[str, str]]) -> list[float]:
         scores: list[float] = []

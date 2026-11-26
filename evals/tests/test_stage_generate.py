@@ -122,3 +122,13 @@ def test_generation_failure_abstains_in_every_system_and_is_counted() -> None:
         assert math.isinf(system.scores[0])
         out = summarise_at(system, records, 0.5 if system.name != "G0" else -math.inf)
         assert out["answered"] == 1 and out["generation_failures"] == 1
+
+
+def test_full_set_rows_are_reused_only_for_the_same_verifier_and_version() -> None:
+    from evals.runners.ragtruth_verify import reusable_row
+
+    rows = {"r1": {"qid": "r1", "verifier": "V3-a", "verifier_version": "1", "claims": []}}
+    assert reusable_row(rows, "r1", "V3-a", "1") is rows["r1"]
+    assert reusable_row(rows, "r1", "V3-a", "2") is None
+    assert reusable_row(rows, "r1", "V3-b", "1") is None
+    assert reusable_row(rows, "r2", "V3-a", "1") is None

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import sys
 import threading
+import time
 import traceback
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -82,10 +83,14 @@ class MemoryGuard(threading.Thread):
     """Background sampler. Use as a context manager around a run."""
 
     def __init__(
-        self, interval: float = 0.5, abort_below_gib: float = STEP_ABORT_BELOW_GIB
+        self,
+        interval: float = 0.5,
+        abort_below_gib: float = STEP_ABORT_BELOW_GIB,
+        runner_interval: float = 5.0,
     ) -> None:
         super().__init__(daemon=True)
         self.interval = interval
+        self.runner_interval = runner_interval
         self.abort_below = abort_below_gib * GIB
         self._stop_event = threading.Event()
         self._lock = threading.Lock()
@@ -95,18 +100,12 @@ class MemoryGuard(threading.Thread):
         self.abort_reason: str | None = None
         self.sample()
 
-    def sample(self) -> None:
+    def sample_free(self) -> None:
+        """Cheap (well under a millisecond): free RAM and this process. Decides the abort."""
         rss = int(psutil.Process().memory_info().rss)
         available = int(psutil.virtual_memory().available)
-        runner = 0
-        for process in psutil.process_iter(["name", "memory_info"]):
-            name = (process.info.get("name") or "").lower()
-            info = process.info.get("memory_info")
-            if info is not None and any(n in name for n in RUNNER_NAMES):
-                runner = max(runner, int(info.rss))
         with self._lock:
             self.peak_process = max(self.peak_process, rss)
-            self.peak_runner = max(self.peak_runner, runner)
             self.lowest_available = min(self.lowest_available, available)
             if available < self.abort_below and self.abort_reason is None:
                 self.abort_reason = (
@@ -114,13 +113,37 @@ class MemoryGuard(threading.Thread):
                     f"{self.abort_below / GIB:.3f} GiB"
                 )
 
+    def sample_runner(self) -> None:
+        """Expensive (about 0.5 s with 270 processes): scans every process for the model
+        runner. Reporting only; run on the background thread at most every runner_interval."""
+        runner = 0
+        for process in psutil.process_iter(["name", "memory_info"]):
+            name = (process.info.get("name") or "").lower()
+            info = process.info.get("memory_info")
+            if info is not None and any(n in name for n in RUNNER_NAMES):
+                runner = max(runner, int(info.rss))
+        with self._lock:
+            self.peak_runner = max(self.peak_runner, runner)
+
+    def sample(self) -> None:
+        self.sample_free()
+        self.sample_runner()
+
     def run(self) -> None:
+        last_runner = time.monotonic()
         while not self._stop_event.wait(self.interval):
-            self.sample()
+            self.sample_free()
+            if time.monotonic() - last_runner >= self.runner_interval:
+                self.sample_runner()
+                last_runner = time.monotonic()
 
     def check(self) -> None:
-        """Raise MemoryAbort if the abort threshold was crossed since the run started."""
-        self.sample()
+        """Raise MemoryAbort if the abort threshold was crossed since the run started.
+
+        Reads free RAM only, so it can run once per item: the earlier version scanned every
+        process here and cost about 0.5 s per item (docs/progress/logs/verifier-throughput.txt).
+        """
+        self.sample_free()
         if self.abort_reason is not None:
             raise MemoryAbort(self.abort_reason)
 

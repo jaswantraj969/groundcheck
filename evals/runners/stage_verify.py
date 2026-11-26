@@ -27,6 +27,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--n", type=int, required=True)
     parser.add_argument("--verifier", required=True)
     parser.add_argument("--generation", default="generation_gpu")
+    parser.add_argument(
+        "--max-items", type=int, default=0, help="stop after this many new items (stays resumable)"
+    )
     args = parser.parse_args(argv)
     check_split(args.split)
     check_step()
@@ -47,7 +50,9 @@ def main(argv: list[str] | None = None) -> int:
         load_seconds = time.perf_counter() - t0
         power = PowerTracker()
         with MemoryGuard() as guard:
-            for qid in writer.remaining:
+            for done, qid in enumerate(writer.remaining):
+                if args.max_items and done >= args.max_items:
+                    break
                 guard.check()
                 atoms = by_qid[qid]["atomic_claims"]
                 state = power.sample()
@@ -68,6 +73,9 @@ def main(argv: list[str] | None = None) -> int:
             memory = guard.report().as_dict()
         print(json.dumps({"load_seconds": round(load_seconds, 2), "memory": memory,
                           "power": power.as_dict()}))  # fmt: skip
+    if len(writer.rows) < args.n:
+        print(f"stopped early: {len(writer.rows)}/{args.n} rows (resumable)")
+        return 0
     digest = seal(path, args.n)
     rows = read_rows(path)
     claims = sum(len(r["supports"]) for r in rows)

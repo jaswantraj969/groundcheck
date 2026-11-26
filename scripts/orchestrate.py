@@ -5,10 +5,10 @@ Plans:
   then the V3 size choice and the threshold/frontier analysis. Never reads a test split.
 
 Time (calibration, measured where possible): retrieval 81.5 min for 1980 questions
-(about 2.5 s each, run of 2026-11-24); generation 7.5 s per question with a fresh model load
-for every request (median of 30 rows, docs/progress/logs/run-generation-gencfg2-check.log,
-ADR-0010), about 4.2 h for 2000; RAGTruth verifiers about 3 h (HHEM most of it); SQuAD
-verifiers about 35 min. With retrieval already finished, about 8 h.
+(about 2.5 s each, run of 2026-11-24); generation 268.5 min for 2000 questions with a fresh
+model load per request (run of 2026-11-26, ADR-0010); verifiers from 50-item measurements
+(MEAN_SECONDS below): RAGTruth about 71 min for the remaining items, SQuAD about 34 min.
+With retrieval and generation finished, about 2 h.
 
 Every step is resumable: stage files keep finished rows and are sealed with a sha256 marker, so
 rerunning the same command continues where it stopped. Docker runs only for the retrieval step;
@@ -313,8 +313,8 @@ def plan_calibration(run: Run) -> None:
     unload_model(run)
 
     ram_gate(run, "verifiers")
-    for verifier, minutes in (("V3-17m", 30), ("V3-32m", 45), ("V3-68m", 90), ("V1", 90),
-                              ("V2", 240)):  # fmt: skip
+    for verifier in ("V3-17m", "V3-32m", "V3-68m", "V1", "V2"):
+        minutes = step_minutes(RAGTRUTH_ITEMS, MEAN_SECONDS["ragtruth"][verifier])
         run.run(f"ragtruth-cal-{verifier}",
                 module("evals.runners.ragtruth_verify", "--split", "ragtruth-cal",
                        "--verifier", verifier), minutes)  # fmt: skip
@@ -329,7 +329,8 @@ def plan_calibration(run: Run) -> None:
     chosen = json.loads((ROOT / "evals/results/v3_choice.json").read_text())["chosen"]
     run.log(f"V3 size chosen: {chosen}")
 
-    for verifier, minutes in (("V1", 60), ("V2", 120), (chosen, 90)):
+    for verifier in ("V1", "V2", chosen):
+        minutes = step_minutes(N_SQUAD, MEAN_SECONDS["squad"][verifier])
         run.run(f"verify-squad-cal-{verifier}",
                 module("evals.runners.stage_verify", "--split", "calibration",
                        "--n", str(N_SQUAD), "--verifier", verifier), minutes)  # fmt: skip
@@ -340,6 +341,23 @@ def plan_calibration(run: Run) -> None:
     )
 
 
+# Mean verifier seconds per item, measured on 50 items each on AC (2026-11-26,
+# docs/progress/logs/verifier-throughput.txt). One item = one RAGTruth response (all its claims)
+# or one SQuAD question (all its claims).
+MEAN_SECONDS: dict[str, dict[str, float]] = {
+    "ragtruth": {"V1": 3.832, "V2": 13.3437, "V3-17m": 1.1142, "V3-32m": 1.8671, "V3-68m": 4.9792},
+    "squad": {"V1": 0.084, "V2": 0.5352, "V3-17m": 0.0558, "V3-32m": 0.1593, "V3-68m": 0.4145},
+}
+RAGTRUTH_ITEMS = 225  # one response per source (ADR-0007)
+MARGIN = 2.0  # at least 50% required; 100% used
+LOAD_MINUTES = 5.0  # model load, data loading, sealing
+
+
+def step_minutes(items: int, mean_seconds: float) -> float:
+    """Timeout for a verifier step over all its items (not only the remaining ones)."""
+    return max(10.0, round(items * mean_seconds / 60 * MARGIN + LOAD_MINUTES))
+
+
 def report_progress(run: Run) -> None:
     """What a calibration run would find on disk: sealed stages are skipped or resumed."""
     from evals.stages import read_rows, stage_path
@@ -347,12 +365,34 @@ def report_progress(run: Run) -> None:
     retrieval_done = stage_sealed("calibration", "retrieval", N_SQUAD)
     run.log(f"DRY RUN retrieval sealed with {N_SQUAD} rows: {retrieval_done} "
             f"({'skipped, Docker not started' if retrieval_done else 'will run'})")  # fmt: skip
-    stages = [("calibration", s) for s in ("generation_gpu", "verify_V1", "verify_V2")] + [
-        ("ragtruth-cal", f"verify_{v}") for v in ("V1", "V2", "V3-17m", "V3-32m", "V3-68m")
+    squad = json.loads((ROOT / "evals/splits/squad_v2/calibration.json").read_text())
+    squad_order = squad["question_order"][:N_SQUAD]
+    ragtruth_file = ROOT / "evals/splits/ragtruth/cal_one_per_source.json"
+    ragtruth_order = json.loads(ragtruth_file.read_text())["response_ids"]
+    verifiers = ("V1", "V2", "V3-17m", "V3-32m", "V3-68m")
+    stages = [
+        ("calibration", "retrieval", squad_order),
+        ("calibration", "generation_gpu", squad_order),
     ]
-    for split, name in stages:
-        rows = len(read_rows(stage_path(split, name)))
-        run.log(f"DRY RUN {split}/{name}: {rows} rows present (resumes from row {rows + 1})")
+    stages += [("calibration", f"verify_{v}", squad_order) for v in verifiers]
+    stages += [("ragtruth-cal", f"verify_{v}", ragtruth_order) for v in verifiers]
+    bad = 0
+    for split, name, expected in stages:
+        rows = read_rows(stage_path(split, name))
+        ids = [str(r["qid"]) for r in rows]
+        ok = ids == expected[: len(ids)]
+        bad += not ok
+        extra = ""
+        if split == "ragtruth-cal":
+            full = {str(r["qid"]) for r in read_rows(stage_path(split, f"{name}_all"))}
+            extra = f"; {len(full & set(expected[len(ids) :]))} more reusable from {name}_all"
+        run.log(
+            f"DRY RUN {split}/{name}: {len(ids)}/{len(expected)} rows; item set matches the "
+            f"pre-registered order: {ok}{extra}"
+        )
+    if bad:
+        run.log(f"DRY RUN FAILED CHECK: {bad} stage file(s) hold items outside the expected order")
+        raise SystemExit(FAILED_CHECK_EXIT_CODE)
 
 
 PLANS: dict[str, tuple[Callable[[Run], None], float]] = {"calibration": (plan_calibration, 12.0)}
