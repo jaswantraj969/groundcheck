@@ -1,0 +1,59 @@
+ollama split at start: {'model': 'llama3.2:3b', 'digest': 'a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72', 'size_bytes': 2561000078, 'size_vram_bytes': 2561000078, 'vram_fraction': 1.0, 'context_length': 4096}
+1/30 1.3s claims=1 valid=True cached=False done=stop
+2/30 1.7s claims=1 valid=True cached=False done=stop
+3/30 1.0s claims=0 valid=True cached=False done=stop
+4/30 1.3s claims=1 valid=True cached=False done=stop
+5/30 1.2s claims=1 valid=True cached=False done=stop
+6/30 1.1s claims=1 valid=True cached=False done=stop
+7/30 1.1s claims=1 valid=True cached=False done=stop
+8/30 2.4s claims=2 valid=True cached=False done=stop
+9/30 2.6s claims=1 valid=True cached=False done=stop
+10/30 1.5s claims=1 valid=True cached=False done=stop
+11/30 2.6s claims=3 valid=True cached=False done=stop
+12/30 1.1s claims=0 valid=True cached=False done=stop
+13/30 1.2s claims=1 valid=True cached=False done=stop
+14/30 1.3s claims=1 valid=True cached=False done=stop
+15/30 1.4s claims=1 valid=True cached=False done=stop
+16/30 1.1s claims=1 valid=True cached=False done=stop
+17/30 1.1s claims=1 valid=True cached=False done=stop
+18/30 1.4s claims=1 valid=True cached=False done=stop
+19/30 1.0s claims=1 valid=True cached=False done=stop
+20/30 1.3s claims=1 valid=True cached=False done=stop
+21/30 1.3s claims=1 valid=True cached=False done=stop
+22/30 1.3s claims=1 valid=True cached=False done=stop
+23/30 1.4s claims=1 valid=True cached=False done=stop
+24/30 1.4s claims=2 valid=True cached=False done=stop
+25/30 1.5s claims=1 valid=True cached=False done=stop
+26/30 1.2s claims=1 valid=True cached=False done=stop
+27/30 1.3s claims=1 valid=True cached=False done=stop
+28/30 1.4s claims=1 valid=True cached=False done=stop
+29/30 1.3s claims=1 valid=True cached=False done=stop
+30/30 1.3s claims=1 valid=True cached=False done=stop
+{
+ "n": 30,
+ "generation_failed": 0,
+ "truncated_at_num_predict": 0,
+ "schema_valid": 30,
+ "empty_answers": 2,
+ "empty_answers_on_unanswerable": 2,
+ "unanswerable": 13,
+ "claims_total": 32,
+ "atomic_claims_total": 32,
+ "claims_without_valid_citation": 0,
+ "invalid_citation_refs": 0,
+ "fresh_calls": 30,
+ "generate_wall_seconds": {
+  "n": 30,
+  "median": 1.31,
+  "max": 2.61
+ },
+ "output_tokens_max": 85,
+ "memory": {
+  "peak_process_rss_gib": 0.059,
+  "peak_runner_rss_gib": 0.726,
+  "lowest_free_gib": 3.226,
+  "total_gib": 15.638,
+  "abort_below_gib": 0.4
+ }
+}
+EXIT=0

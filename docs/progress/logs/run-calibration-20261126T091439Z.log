@@ -1,0 +1,212 @@
+2026-11-26T09:14:39+00:00 RUN calibration log=C:\Users\jknm6\Desktop\GroundCheck\docs\progress\logs\run-calibration-20261126T091439Z.log total timeout 10.0 h
+2026-11-26T09:14:39+00:00 keep-awake on
+2026-11-26T09:14:39+00:00 PREFLIGHT commit=a76bf9e84bc7c3bb2ae14d7b67abd64c87697dd0 free_gib=5.793 power=ac
+2026-11-26T09:14:39+00:00 PREFLIGHT OK
+2026-11-26T09:14:39+00:00 retrieve-squad-cal: already sealed with all rows; skipped (Docker not started)
+2026-11-26T09:14:39+00:00 RAM GATE before generate-squad-cal: free 5.773 GiB (minimum 2.0)
+2026-11-26T09:14:42+00:00 starting Ollama: C:\Users\jknm6\AppData\Local\Programs\Ollama\ollama app.exe
+2026-11-26T09:14:52+00:00 Ollama up; llama3.2:3b digest matches
+2026-11-26T09:14:52+00:00 STEP START generate-squad-cal: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_generate --split calibration --n 2000 --mode gpu (timeout 150 min)
+ollama split at start: {'model': 'llama3.2:3b', 'digest': 'a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72', 'size_bytes': 2561000078, 'size_vram_bytes': 2561000078, 'vram_fraction': 1.0, 'context_length': 4096}
+309/2000 1.2s claims=1 valid=True cached=False
+310/2000 0.9s claims=1 valid=True cached=False
+311/2000 1.1s claims=1 valid=True cached=False
+312/2000 1.4s claims=1 valid=True cached=False
+313/2000 1.0s claims=1 valid=True cached=False
+314/2000 1.4s claims=1 valid=True cached=False
+315/2000 1.1s claims=1 valid=True cached=False
+316/2000 1.0s claims=1 valid=True cached=False
+317/2000 1.2s claims=1 valid=True cached=False
+318/2000 1.1s claims=1 valid=True cached=False
+319/2000 1.2s claims=1 valid=True cached=False
+2026-11-26T09:15:39+00:00 HEARTBEAT step=generate-squad-cal free_gib=5.968 power=ac
+320/2000 1.4s claims=1 valid=True cached=False
+321/2000 0.9s claims=1 valid=True cached=False
+322/2000 2.4s claims=2 valid=True cached=False
+323/2000 0.9s claims=1 valid=True cached=False
+324/2000 1.0s claims=1 valid=True cached=False
+325/2000 1.1s claims=1 valid=True cached=False
+326/2000 1.2s claims=1 valid=True cached=False
+327/2000 0.9s claims=1 valid=True cached=False
+328/2000 0.8s claims=1 valid=True cached=False
+329/2000 0.7s claims=0 valid=True cached=False
+330/2000 1.0s claims=1 valid=True cached=False
+331/2000 2.0s claims=2 valid=True cached=False
+332/2000 1.1s claims=1 valid=True cached=False
+333/2000 1.4s claims=1 valid=True cached=False
+334/2000 1.1s claims=1 valid=True cached=False
+335/2000 1.0s claims=1 valid=True cached=False
+336/2000 1.1s claims=1 valid=True cached=False
+337/2000 1.2s claims=1 valid=True cached=False
+338/2000 1.9s claims=2 valid=True cached=False
+2026-11-26T09:16:39+00:00 HEARTBEAT step=generate-squad-cal free_gib=6.561 power=ac
+339/2000 1.2s claims=1 valid=True cached=False
+340/2000 1.2s claims=1 valid=True cached=False
+341/2000 1.0s claims=1 valid=True cached=False
+342/2000 1.8s claims=2 valid=True cached=False
+343/2000 1.2s claims=1 valid=True cached=False
+344/2000 0.8s claims=1 valid=True cached=False
+345/2000 0.9s claims=0 valid=True cached=False
+346/2000 0.7s claims=1 valid=True cached=False
+347/2000 2.1s claims=2 valid=True cached=False
+348/2000 1.1s claims=1 valid=True cached=False
+349/2000 1.3s claims=1 valid=True cached=False
+350/2000 0.6s claims=0 valid=True cached=False
+351/2000 0.9s claims=1 valid=True cached=False
+352/2000 1.4s claims=1 valid=True cached=False
+353/2000 1.1s claims=1 valid=True cached=False
+354/2000 1.5s claims=1 valid=True cached=False
+355/2000 1.2s claims=1 valid=True cached=False
+356/2000 1.3s claims=1 valid=True cached=False
+357/2000 1.0s claims=1 valid=True cached=False
+2026-11-26T09:17:39+00:00 HEARTBEAT step=generate-squad-cal free_gib=5.153 power=ac
+358/2000 1.1s claims=1 valid=True cached=False
+359/2000 0.7s claims=0 valid=True cached=False
+360/2000 1.1s claims=1 valid=True cached=False
+361/2000 1.1s claims=1 valid=True cached=False
+362/2000 0.6s claims=0 valid=True cached=False
+363/2000 1.0s claims=1 valid=True cached=False
+364/2000 0.9s claims=1 valid=True cached=False
+365/2000 1.4s claims=1 valid=True cached=False
+366/2000 0.9s claims=1 valid=True cached=False
+367/2000 0.9s claims=1 valid=True cached=False
+368/2000 0.9s claims=1 valid=True cached=False
+369/2000 2.4s claims=2 valid=True cached=False
+370/2000 1.1s claims=1 valid=True cached=False
+371/2000 1.0s claims=1 valid=True cached=False
+372/2000 0.8s claims=1 valid=True cached=False
+373/2000 1.3s claims=1 valid=True cached=False
+374/2000 1.3s claims=1 valid=True cached=False
+375/2000 1.2s claims=1 valid=True cached=False
+376/2000 0.6s claims=0 valid=True cached=False
+377/2000 1.0s claims=1 valid=True cached=False
+2026-11-26T09:18:39+00:00 HEARTBEAT step=generate-squad-cal free_gib=5.217 power=ac
+378/2000 0.8s claims=1 valid=True cached=False
+379/2000 1.3s claims=1 valid=True cached=False
+380/2000 0.9s claims=1 valid=True cached=False
+381/2000 0.8s claims=1 valid=True cached=False
+382/2000 1.0s claims=1 valid=True cached=False
+383/2000 1.0s claims=1 valid=True cached=False
+384/2000 1.0s claims=1 valid=True cached=False
+385/2000 1.0s claims=1 valid=True cached=False
+386/2000 1.0s claims=1 valid=True cached=False
+387/2000 0.8s claims=1 valid=True cached=False
+388/2000 1.0s claims=1 valid=True cached=False
+389/2000 1.1s claims=1 valid=True cached=False
+390/2000 1.1s claims=1 valid=True cached=False
+391/2000 1.4s claims=1 valid=True cached=False
+392/2000 1.4s claims=1 valid=True cached=False
+393/2000 1.7s claims=1 valid=True cached=False
+394/2000 1.1s claims=1 valid=True cached=False
+395/2000 0.7s claims=0 valid=True cached=False
+396/2000 1.0s claims=1 valid=True cached=False
+2026-11-26T09:19:39+00:00 HEARTBEAT step=generate-squad-cal free_gib=4.989 power=ac
+397/2000 1.2s claims=1 valid=True cached=False
+398/2000 0.9s claims=1 valid=True cached=False
+399/2000 0.9s claims=1 valid=True cached=False
+400/2000 1.2s claims=1 valid=True cached=False
+401/2000 0.8s claims=1 valid=True cached=False
+402/2000 1.5s claims=1 valid=True cached=False
+403/2000 1.3s claims=1 valid=True cached=False
+404/2000 1.3s claims=1 valid=True cached=False
+405/2000 1.1s claims=1 valid=True cached=False
+406/2000 1.1s claims=1 valid=True cached=False
+407/2000 1.1s claims=1 valid=True cached=False
+408/2000 1.1s claims=1 valid=True cached=False
+409/2000 1.3s claims=1 valid=True cached=False
+410/2000 1.1s claims=1 valid=True cached=False
+2026-11-26T09:20:39+00:00 HEARTBEAT step=generate-squad-cal free_gib=6.072 power=ac
+411/2000 1.4s claims=1 valid=True cached=False
+412/2000 1.3s claims=1 valid=True cached=False
+2026-11-26T09:21:39+00:00 HEARTBEAT step=generate-squad-cal free_gib=5.540 power=ac
+2026-11-26T09:22:39+00:00 HEARTBEAT step=generate-squad-cal free_gib=5.557 power=ac
+2026-11-26T09:23:39+00:00 HEARTBEAT step=generate-squad-cal free_gib=5.504 power=ac
+2026-11-26T09:24:39+00:00 HEARTBEAT step=generate-squad-cal free_gib=5.539 power=ac
+2026-11-26T09:25:39+00:00 HEARTBEAT step=generate-squad-cal free_gib=5.458 power=ac
+2026-11-26T09:26:39+00:00 HEARTBEAT step=generate-squad-cal free_gib=5.454 power=ac
+2026-11-26T09:27:39+00:00 HEARTBEAT step=generate-squad-cal free_gib=5.333 power=ac
+2026-11-26T09:28:39+00:00 HEARTBEAT step=generate-squad-cal free_gib=5.316 power=ac
+2026-11-26T09:29:39+00:00 HEARTBEAT step=generate-squad-cal free_gib=4.665 power=ac
+2026-11-26T09:30:39+00:00 HEARTBEAT step=generate-squad-cal free_gib=5.386 power=ac
+Traceback (most recent call last):
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpcore\_sync\http11.py", line 136, in handle_request
+    raise exc
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpcore\_sync\http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpcore\_sync\http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpcore\_sync\http11.py", line 217, in _receive_event
+    data = self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpcore\_backends\sync.py", line 126, in read
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadTimeout: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\jknm6\Desktop\GroundCheck\evals\runners\stage_generate.py", line 217, in <module>
+    sys.exit(run_guarded(main))
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\src\groundcheck\runtime\memory.py", line 143, in run_guarded
+    return main()
+           ^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\evals\runners\stage_generate.py", line 138, in main
+    g = generator.generate(
+        ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\src\groundcheck\generation\ollama.py", line 123, in generate
+    response = httpx.post(f"{self.base_url}/api/chat", json=payload, timeout=self.timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpx\_api.py", line 304, in post
+    return request(
+           ^^^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpx\_api.py", line 109, in request
+    return client.request(
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpx\_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jknm6\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout: timed out
+2026-11-26T09:30:49+00:00 STEP END generate-squad-cal: exit 1 in 16.0 min
+2026-11-26T09:30:49+00:00 RUN calibration STOPPED (FAILED, exit 1): step generate-squad-cal failed with exit 1

@@ -1,0 +1,7 @@
+C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\calibration\generation_gpu.jsonl: 412 rows
+current settings: {"isolation": "fresh-load-per-request", "mode": "gpu", "options": {"num_ctx": 4096, "num_predict": 256, "seed": 42, "temperature": 0}, "prompt_version": "GEN-1", "version": "GENCFG-2"}
+- rows 1-78 (78): DIFFERS from current
+    {"isolation": "prompt-cache reuse; no reload rule", "mode": "gpu", "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72", "options": {"num_ctx": 4096, "seed": 42, "temperature": 0}, "prompt_version": "GEN-1", "version": "GENCFG-1 (no settings record)"}
+- rows 79-412 (334): DIFFERS from current
+    {"isolation": "prompt-cache reuse; reload every 10 calls (ADR-0009)", "mode": "gpu", "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72", "options": {"num_ctx": 4096, "seed": 42, "temperature": 0}, "prompt_version": "GEN-1", "version": "GENCFG-1 (no settings record)"}
+ROWS_DIFFERING_FROM_CURRENT=412/412

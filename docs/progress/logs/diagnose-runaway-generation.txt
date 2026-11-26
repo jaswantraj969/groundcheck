@@ -1,0 +1,56 @@
+Diagnosis of calibration run 2026-11-26 (run-calibration-20261126T091439Z.log)
+
+1. What the run log shows
+   - Generation rows 309-412 normal (about 1 s per row). Row 412 at about 09:20:45Z.
+   - No output from then until 09:30:49Z; then httpx.ReadTimeout in generation/ollama.py line 123
+     (the /api/chat call, client timeout 600 s), unhandled, "exit 1 in 16.0 min".
+   - Heartbeats during the gap: free RAM 4.665-5.557 GiB, power ac. RAM was not the cause.
+
+2. Row 413
+   qid 5ad3ffb3604f3c001a3ffc94, unanswerable, "What is the Yuan dynasty's unofficial name?"
+
+3. Ollama server log (%LOCALAPPDATA%\Ollama\server.log, local time = UTC+5)
+   - 14:20:23-14:20:29 a reload (unload, "llama-server started in 3.28 seconds"), before row 409.
+     Rows 409-412 answered normally (POST /api/chat 1.14-1.35 s). Row 413 was the 5th call after
+     that reload, so the hang did not coincide with a reload.
+   - Row 413: llama-server reused 170 cached prompt tokens from earlier requests
+     ("cached n_tokens = 170"), then generated without end: "n_gen = 27053" with repeated
+     "slot context shift ... n_discard = 2045", about 45 tokens/s, until the client gave up:
+     "[GIN] 2026/11/26 - 14:30:48 | 500 | 10m0s | POST /api/chat".
+   - No output-length limit was set (num_predict absent).
+
+4. Row 413 run alone with the run's settings (temperature 0, seed 42, num_ctx 4096)
+   - On a freshly loaded model: finished in 10.5 s, 386 tokens, done_reason stop; the reply is
+     a degenerate list of name variants. Twice on two fresh loads: identical (386 tokens).
+   - After rows 409-412 on the same load (as in the run), with a 600-token test cap: hit the cap
+     (done_reason length), repeating "the Yuan". Not identical to the fresh-load reply.
+   => The reply depends on the server's prompt cache, i.e. on which requests came before.
+
+5. Can prompt reuse be switched off?
+   - Passing "cache_prompt": false is rejected: level=WARN "invalid option provided"
+     option=cache_prompt; reuse continued ("cached n_tokens = 169").
+   - Ollama starts llama-server without --cache-ram 0 and offers no setting for it.
+
+6. Fix (ADR-0010) and checks
+   - Every fresh request runs on a freshly loaded model; output capped at num_predict 256;
+     request timeout 60 s with Ollama restart and up to 2 retries; failures recorded.
+   - Longest of the 412 earlier replies: 124 tokens (median 25, p99 90).
+   - Determinism: 30/30 replies identical across two separate fresh loads; 1/30 differs from the
+     reply saved under prompt-cache reuse (docs/progress/logs/generation-determinism-check.txt).
+   - New stage on rows 1-30: 30/30 replies equal to the independent fresh-load replies, 0
+     failures, 0 truncations, runner peak 0.726 GiB, median 7.476 s per row
+     (docs/progress/logs/run-generation-gencfg2-check.log).
+
+7. Rows 101-308 (generated between my last report and this run)
+   From the logs, all at commit a76bf9e (the commit of the last report), started by the owner:
+   - run-calibration-20261124T221837Z.log (22:18:37Z): rows 101-256. The log ends after row 256
+     without a STOPPED line; the last heartbeat (22:32:37Z) shows power=battery.
+   - run-calibration-20261124T225618Z.log (22:56:18Z): rows 257-264, exit 3221225786.
+   - run-calibration-20261124T225713Z.log (22:57:13Z): rows 265-308, exit 3221225786.
+   3221225786 = 0xC000013A, STATUS_CONTROL_C_EXIT (Ctrl+C or the console window closed).
+   Settings: prompt GEN-1, options temperature 0 / seed 42 / num_ctx 4096, model digest
+   a80c4f17..., GPU, reload every 10 calls. 132 of the 412 rows (rows 125-256) were timed on
+   battery. Settings check (generation-settings-check-before.txt): rows 1-78 had no reload rule,
+   rows 79-412 had the every-10 reload; none had the output cap. 412/412 differ from GENCFG-2,
+   so all were archived (evals/cache/stages/calibration/archive/20261126T094904Z/, local) and
+   are regenerated. The 20-row calibration verifier stages built on them were archived too.

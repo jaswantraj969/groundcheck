@@ -1,0 +1,20 @@
+2026-11-24T22:56:18+00:00 RUN calibration log=C:\Users\jknm6\Desktop\GroundCheck\docs\progress\logs\run-calibration-20261124T225618Z.log total timeout 10.0 h
+2026-11-24T22:56:18+00:00 keep-awake on
+2026-11-24T22:56:19+00:00 PREFLIGHT commit=a76bf9e84bc7c3bb2ae14d7b67abd64c87697dd0 free_gib=7.651 power=ac
+2026-11-24T22:56:19+00:00 PREFLIGHT OK
+2026-11-24T22:56:19+00:00 retrieve-squad-cal: already sealed with all rows; skipped (Docker not started)
+2026-11-24T22:56:19+00:00 RAM GATE before generate-squad-cal: free 7.630 GiB (minimum 2.0)
+2026-11-24T22:56:21+00:00 starting Ollama: C:\Users\jknm6\AppData\Local\Programs\Ollama\ollama app.exe
+2026-11-24T22:56:30+00:00 Ollama up; llama3.2:3b digest matches
+2026-11-24T22:56:30+00:00 STEP START generate-squad-cal: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_generate --split calibration --n 2000 --mode gpu (timeout 150 min)
+ollama split at start: {'model': 'llama3.2:3b', 'digest': 'a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72', 'size_bytes': 2561000078, 'size_vram_bytes': 2561000078, 'vram_fraction': 1.0, 'context_length': 4096}
+257/2000 1.6s claims=1 valid=True cached=False
+258/2000 1.1s claims=1 valid=True cached=False
+259/2000 1.1s claims=1 valid=True cached=False
+260/2000 1.1s claims=1 valid=True cached=False
+261/2000 1.0s claims=1 valid=True cached=False
+262/2000 1.2s claims=1 valid=True cached=False
+263/2000 0.9s claims=1 valid=True cached=False
+264/2000 1.0s claims=1 valid=True cached=False
+2026-11-24T22:57:03+00:00 STEP END generate-squad-cal: exit 3221225786 in 0.6 min
+2026-11-24T22:57:03+00:00 RUN calibration STOPPED (FAILED, exit 1): step generate-squad-cal failed with exit 3221225786

@@ -1,6 +1,8 @@
 # ADR-0009: Reload the generator periodically; require full GPU offload
 
-Status: Accepted
+Status: Superseded by ADR-0010 (2026-11-26). The reload rule is replaced by one fresh load per
+request; the claim "outputs are identical after a reload" rested on 5 rows and did not test
+prompt-cache reuse, which does change some replies (ADR-0010).
 Date: 2026-11-25. Amends ADR-0006.
 
 ## Context

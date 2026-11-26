@@ -19,7 +19,10 @@ Retrieval version 1: bge-small-en-v1.5 (pgvector cosine) and Postgres full-text 
 English lexemes; not BM25), RRF k = 60 over the top 50 of each, rerank of the top 20 with
 ms-marco-MiniLM-L6-v2, top 5 passed to the generator. Chunker version 1, at most 200 words.
 Generator: llama3.2:3b (digest a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72),
-prompt GEN-1, temperature 0, seed 42, num_ctx 4096, GPU offload (ADR-0006). Claim splitter CS-1.
+prompt GEN-1, generation settings GENCFG-2: temperature 0, seed 42, num_ctx 4096, num_predict 256,
+one fresh model load per request, 100% in VRAM, 60 s request timeout with up to 2 retries after an
+Ollama restart (ADR-0006, ADR-0010). A request that still fails is a generation failure: an
+abstention for every system, counted and reported. Claim splitter CS-1.
 Verifiers (pinned revisions in docs/models.md): V1 nli-deberta-v3-xsmall (windowed, version 2),
 V2 HHEM-2.1-Open (version 1, no remote code), V3 TinyLettuce, size chosen on ragtruth-cal by the
 ADR-0007 rule. V4 dropped (ADR-0007).

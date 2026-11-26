@@ -59,3 +59,12 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
   rows (runner peak 1.843 GiB, lowest free 3.166 GiB). RAM aborts now exit 3; log writer fixed;
   RAM gate after Docker stops; retrieval skipped when sealed.
   Report: docs/progress/reports/phase-5-6-run1-stopped.md.
+
+## 2026-11-26 — calibration run stopped at row 413; cause found and fixed
+
+- Row 413 generated 27053 tokens until the 600 s timeout (no output cap). Its reply depended on
+  earlier requests through Ollama's prompt-cache reuse, which cannot be switched off.
+- ADR-0010: num_predict 256; one fresh model load per request (30/30 replies identical across
+  loads); 60 s timeout, Ollama restart and 2 retries, counted failures; settings recorded per row;
+  documented exit codes. The 412 earlier rows (two reload policies, no cap) were archived and are
+  regenerated. Report: docs/progress/reports/phase-5-6-run2-stopped.md.

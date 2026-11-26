@@ -36,6 +36,10 @@ Recorded as they are found (R13). Each entry says where it came from.
   trained on single sentences, and its support scores are poorly calibrated on long contexts
   (feasibility run: Brier 0.784 on 170 RAGTruth claims,
   evals/results/dev/verifiers_ragtruth_cal_first20.json).
-- Ollama 0.40.15's runner grows by about 120 MB per request on this machine. Generation
-  reloads the model every 10 requests to stay within RAM (ADR-0009); outputs were identical
-  after a reload in the 5 cases checked, but not every reload was checked.
+- Ollama 0.40.15 reuses cached prompt prefixes between requests and offers no way to switch
+  that off; the reuse changes some replies. Generation therefore loads the model afresh for every
+  request (ADR-0010), which makes replies reproducible (30/30 checked) but costs about 7.5 s per
+  question. A deployed app would normally not do this, so app replies can differ slightly from
+  the evaluated ones.
+- Generation output is capped at 256 tokens. Replies cut by the cap, and requests that fail after
+  two retries, count as abstentions and are reported separately.

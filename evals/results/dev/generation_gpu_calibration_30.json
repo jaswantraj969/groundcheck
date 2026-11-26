@@ -1,0 +1,83 @@
+{
+ "split": "calibration",
+ "mode": "gpu",
+ "generation_config": {
+  "version": "GENCFG-2",
+  "model": "llama3.2:3b",
+  "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "prompt_version": "GEN-1",
+  "claim_splitter": "CS-1",
+  "options": {
+   "temperature": 0,
+   "seed": 42,
+   "num_ctx": 4096,
+   "num_predict": 256
+  },
+  "mode": "gpu",
+  "isolation": "fresh-load-per-request",
+  "request_timeout_seconds": 60.0,
+  "max_retries": 2
+ },
+ "latency_label": "GPU-assisted",
+ "ollama_split_at_start": {
+  "model": "llama3.2:3b",
+  "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "size_bytes": 2561000078,
+  "size_vram_bytes": 2561000078,
+  "vram_fraction": 1.0,
+  "context_length": 4096
+ },
+ "ollama_vram_fraction_per_row": [
+  1.0
+ ],
+ "vram_peak_mib_this_session": 2610,
+ "runner_rss_peak_gib_this_session": 0.725,
+ "generation_failures_this_session": 0,
+ "summary": {
+  "n": 30,
+  "generation_failed": 0,
+  "truncated_at_num_predict": 0,
+  "schema_valid": 30,
+  "empty_answers": 2,
+  "empty_answers_on_unanswerable": 2,
+  "unanswerable": 13,
+  "claims_total": 32,
+  "atomic_claims_total": 32,
+  "claims_without_valid_citation": 0,
+  "invalid_citation_refs": 0,
+  "fresh_calls": 30,
+  "generate_wall_seconds": {
+   "n": 30,
+   "median": 1.31,
+   "max": 2.61
+  },
+  "output_tokens_max": 85
+ },
+ "power_this_session": {
+  "label": "ac",
+  "ac": 30,
+  "battery": 0,
+  "unknown": 0,
+  "latency_quotable": true
+ },
+ "power_per_row": {
+  "ac": 30,
+  "battery": 0,
+  "unknown": 0
+ },
+ "memory_this_session": {
+  "peak_process_rss_gib": 0.059,
+  "peak_runner_rss_gib": 0.726,
+  "lowest_free_gib": 3.226,
+  "total_gib": 15.638,
+  "abort_below_gib": 0.4
+ },
+ "provenance": {
+  "commit": "a76bf9e84bc7c3bb2ae14d7b67abd64c87697dd0",
+  "tree_dirty": true,
+  "created_utc": "2026-11-26T09:56:09+00:00",
+  "python": "3.12.13",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "n": 30
+ }
+}

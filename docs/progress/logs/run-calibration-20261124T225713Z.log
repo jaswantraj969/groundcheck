@@ -1,0 +1,57 @@
+2026-11-24T22:57:13+00:00 RUN calibration log=C:\Users\jknm6\Desktop\GroundCheck\docs\progress\logs\run-calibration-20261124T225713Z.log total timeout 10.0 h
+2026-11-24T22:57:13+00:00 keep-awake on
+2026-11-24T22:57:13+00:00 PREFLIGHT commit=a76bf9e84bc7c3bb2ae14d7b67abd64c87697dd0 free_gib=5.722 power=ac
+2026-11-24T22:57:13+00:00 PREFLIGHT OK
+2026-11-24T22:57:13+00:00 retrieve-squad-cal: already sealed with all rows; skipped (Docker not started)
+2026-11-24T22:57:13+00:00 RAM GATE before generate-squad-cal: free 5.703 GiB (minimum 2.0)
+2026-11-24T22:57:13+00:00 Ollama up; llama3.2:3b digest matches
+2026-11-24T22:57:13+00:00 STEP START generate-squad-cal: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_generate --split calibration --n 2000 --mode gpu (timeout 150 min)
+ollama split at start: {'model': 'llama3.2:3b', 'digest': 'a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72', 'size_bytes': 2561000078, 'size_vram_bytes': 2561000078, 'vram_fraction': 1.0, 'context_length': 4096}
+265/2000 1.4s claims=2 valid=True cached=True
+266/2000 1.4s claims=1 valid=True cached=False
+267/2000 0.6s claims=0 valid=True cached=False
+268/2000 0.9s claims=1 valid=True cached=False
+269/2000 0.9s claims=1 valid=True cached=False
+270/2000 1.0s claims=1 valid=True cached=False
+271/2000 1.1s claims=1 valid=True cached=False
+272/2000 0.7s claims=0 valid=True cached=False
+273/2000 0.9s claims=1 valid=True cached=False
+274/2000 1.2s claims=1 valid=True cached=False
+275/2000 1.0s claims=1 valid=True cached=False
+276/2000 0.7s claims=0 valid=True cached=False
+277/2000 1.7s claims=2 valid=True cached=False
+278/2000 1.0s claims=1 valid=True cached=False
+279/2000 1.3s claims=1 valid=True cached=False
+280/2000 0.7s claims=0 valid=True cached=False
+281/2000 0.6s claims=1 valid=True cached=False
+282/2000 0.9s claims=1 valid=True cached=False
+283/2000 0.9s claims=1 valid=True cached=False
+2026-11-24T22:58:13+00:00 HEARTBEAT step=generate-squad-cal free_gib=6.238 power=ac
+284/2000 1.5s claims=1 valid=True cached=False
+285/2000 1.8s claims=1 valid=True cached=False
+286/2000 1.6s claims=3 valid=True cached=False
+287/2000 1.8s claims=4 valid=True cached=False
+288/2000 1.0s claims=1 valid=True cached=False
+289/2000 1.2s claims=1 valid=True cached=False
+290/2000 1.0s claims=1 valid=True cached=False
+291/2000 1.2s claims=1 valid=True cached=False
+292/2000 0.8s claims=0 valid=True cached=False
+293/2000 1.5s claims=1 valid=True cached=False
+294/2000 0.9s claims=1 valid=True cached=False
+295/2000 1.7s claims=1 valid=True cached=False
+296/2000 1.0s claims=1 valid=True cached=False
+297/2000 0.9s claims=1 valid=True cached=False
+298/2000 1.1s claims=1 valid=True cached=False
+299/2000 1.4s claims=1 valid=True cached=False
+300/2000 1.3s claims=1 valid=True cached=False
+301/2000 1.2s claims=1 valid=True cached=False
+302/2000 0.9s claims=1 valid=True cached=False
+2026-11-24T22:59:13+00:00 HEARTBEAT step=generate-squad-cal free_gib=6.162 power=ac
+303/2000 0.9s claims=1 valid=True cached=False
+304/2000 1.6s claims=1 valid=True cached=False
+305/2000 1.1s claims=1 valid=True cached=False
+306/2000 1.1s claims=1 valid=True cached=False
+307/2000 1.1s claims=1 valid=True cached=False
+308/2000 0.8s claims=1 valid=True cached=False
+2026-11-24T22:59:30+00:00 STEP END generate-squad-cal: exit 3221225786 in 2.3 min
+2026-11-24T22:59:30+00:00 RUN calibration STOPPED (FAILED, exit 1): step generate-squad-cal failed with exit 3221225786
