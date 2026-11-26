@@ -67,3 +67,35 @@ def test_v3_choice_rule() -> None:
     assert choose({"V3-17m": 0.80, "V3-32m": 0.81, "V3-68m": 0.83}) == "V3-32m"
     assert choose({"V3-17m": 0.82, "V3-32m": 0.80, "V3-68m": 0.83}) == "V3-17m"
     assert choose({"V3-17m": 0.70, "V3-68m": 0.90}) == "V3-68m"
+
+
+def _synthetic(correct_supports: list[float], noans_supports: list[float]) -> list[Record]:
+    records = [Record(f"c{i}", "T", True, ["Paris"], ["It is Paris."], 1.0, {"V1": [s]})
+               for i, s in enumerate(correct_supports)]  # fmt: skip
+    records += [Record(f"u{i}", "T", False, [], ["It is Paris."], 1.0, {"V1": [s]})
+                for i, s in enumerate(noans_supports)]  # fmt: skip
+    return records
+
+
+def test_threshold_search_end_to_end_known_answer() -> None:
+    from groundcheck.policy.selection import select_threshold
+
+    rng = np.random.default_rng(3)
+    # Separable: 600 correct answers with support in [0.9, 1.0], 400 answers to unanswerable
+    # questions (always wrong) with support in [0, 0.5]. The 60% level answers exactly the 600
+    # correct ones (bound 1 - 0.0025 ** (1 / 600) < 0.05); 65% adds 50 wrong (7.7%) and fails.
+    records = _synthetic(list(rng.uniform(0.9, 1.0, 600)), list(rng.uniform(0.0, 0.5, 400)))
+    system = g2(records, "V1")
+    sel = select_threshold(system.scores, system.errors_at, alpha=0.05)
+    assert sel.coverage == 0.6 and sel.n_errors == 0
+    assert summarise_at(system, records, sel.threshold)["wrong"] == 0
+
+    # Inverted: the verifier is most confident on the wrong answers; nothing may be answered.
+    inverted = _synthetic(list(rng.uniform(0.0, 0.5, 600)), list(rng.uniform(0.9, 1.0, 400)))
+    system = g2(inverted, "V1")
+    assert math.isinf(select_threshold(system.scores, system.errors_at, alpha=0.10).threshold)
+
+    # Uninformative: support unrelated to errors at a 50% base error; nothing may be answered.
+    noise = _synthetic(list(rng.uniform(0, 1, 500)), list(rng.uniform(0, 1, 500)))
+    system = g2(noise, "V1")
+    assert math.isinf(select_threshold(system.scores, system.errors_at, alpha=0.10).threshold)
