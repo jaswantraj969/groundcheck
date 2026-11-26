@@ -46,3 +46,6 @@ Recorded as they are found (R13). Each entry says where it came from.
 - RAGTruth verifier metrics use the pre-registered one-response-per-source subsample (225). A
   partial full-set file (851 of 1350 responses, V3-17m only) exists from a run that used the
   wrong file; it is not reported (ADR-0011).
+- V4b (deepset/roberta-base-squad2) was trained on SQuAD 2.0. It is an in-domain upper bound and
+  will not transfer to real documents. Its card reports evaluation on the SQuAD 2.0 dev set but
+  does not name its training split, so that dev was excluded is not explicitly confirmed.

@@ -61,3 +61,12 @@ restriction; the MS MARCO data terms themselves were not checked (docs/limitatio
 | ragas | Apache-2.0 | 0.4.4 (2026-11-14) | https://github.com/explodinggradients/ragas | Not a dependency. Cited as related work (its faithfulness metric decomposes claims and checks each) |
 
 Python and npm dependency licences are listed by the audit in P10.
+
+## Answerability verifiers (ADR-0012)
+
+| ID | Model | Licence | Revision | Weights sha256 | Notes |
+|---|---|---|---|---|---|
+| V4a | `cross-encoder/nli-deberta-v3-small` | apache-2.0 | fa2804872c3b4bd748f38c0185cc85775361e735 | onnx/model.onnx 59fd8dd78926e15907ab419303179e4196bdedd710e888773e2f0143fe430897 | Question-aware NLI hypothesis; CPU |
+| V4b | `deepset/roberta-base-squad2` | cc-by-4.0 | adc3b06f79f797d1c575d5479d6f5efe54a9e3b4 | model.safetensors ac5db66fdcfecb400345d09787b71009d60805ef9883451071669cf951b5e2c7 | **In-domain upper bound.** Card: "Training data: SQuAD 2.0", evaluation reported on the SQuAD 2.0 validation split; the training split is not named (excluding dev NOT explicitly confirmed). Attribution: deepset, CC BY 4.0 |
+
+Read from https://huggingface.co/api/models/<id> and the model cards on 2026-11-27.
