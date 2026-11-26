@@ -1,0 +1,2 @@
+calibration/verify_V4a: timed 50, mean 0.1434 s, median 0.1248 s, power {'ac': 50}, projected for 2000: 4.8 min
+calibration/verify_V4b: timed 50, mean 1.3029 s, median 1.1929 s, power {'ac': 50}, projected for 2000: 43.4 min

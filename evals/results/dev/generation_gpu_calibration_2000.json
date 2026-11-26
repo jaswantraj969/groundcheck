@@ -2,10 +2,10 @@
  "split": "calibration",
  "mode": "gpu",
  "generation_config": {
-  "version": "GENCFG-2",
+  "version": "GENCFG-3",
   "model": "llama3.2:3b",
   "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
-  "prompt_version": "GEN-1",
+  "prompt_version": "GEN-2",
   "claim_splitter": "CS-1",
   "options": {
    "temperature": 0,
@@ -30,19 +30,21 @@
  "ollama_vram_fraction_per_row": [
   1.0
  ],
- "vram_peak_mib_this_session": 2535,
- "runner_rss_peak_gib_this_session": 0.702,
+ "vram_peak_mib_this_session": 2604,
+ "runner_rss_peak_gib_this_session": 0.729,
  "generation_failures_this_session": 0,
+ "rows_carried_over_this_session": 1914,
+ "rows_carried_over_total": 1914,
  "summary": {
   "n": 2000,
   "generation_failed": 0,
   "truncated_at_num_predict": 3,
   "schema_valid": 1997,
-  "empty_answers": 135,
-  "empty_answers_on_unanswerable": 121,
+  "empty_answers": 134,
+  "empty_answers_on_unanswerable": 120,
   "unanswerable": 970,
-  "claims_total": 2151,
-  "atomic_claims_total": 2167,
+  "claims_total": 2155,
+  "atomic_claims_total": 2169,
   "claims_without_valid_citation": 2,
   "invalid_citation_refs": 0,
   "fresh_calls": 2000,
@@ -54,11 +56,11 @@
   "output_tokens_max": 256
  },
  "power_this_session": {
-  "label": "unknown",
-  "ac": 0,
+  "label": "ac",
+  "ac": 86,
   "battery": 0,
   "unknown": 0,
-  "latency_quotable": false
+  "latency_quotable": true
  },
  "power_per_row": {
   "ac": 2000,
@@ -66,16 +68,16 @@
   "unknown": 0
  },
  "memory_this_session": {
-  "peak_process_rss_gib": 0.082,
-  "peak_runner_rss_gib": 0.702,
-  "lowest_free_gib": 5.551,
+  "peak_process_rss_gib": 0.095,
+  "peak_runner_rss_gib": 0.73,
+  "lowest_free_gib": 4.39,
   "total_gib": 15.638,
   "abort_below_gib": 0.4
  },
  "provenance": {
-  "commit": "04061c0486f9098c27aad6e6442965f6e8424103",
-  "tree_dirty": false,
-  "created_utc": "2026-11-26T18:30:12+00:00",
+  "commit": "adbacf0a0cc702fd69afcd3c64c8eed65961edd1",
+  "tree_dirty": true,
+  "created_utc": "2026-11-26T20:47:15+00:00",
   "python": "3.12.13",
   "platform": "Windows-11-10.0.26300-SP0",
   "n": 2000

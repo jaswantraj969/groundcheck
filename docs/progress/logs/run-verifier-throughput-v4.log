@@ -1,0 +1,9 @@
+=== squad-cal V4a start 2026-11-26T20:47:38Z
+{"load_seconds": 3.68, "memory": {"peak_process_rss_gib": 0.81, "peak_runner_rss_gib": 0.024, "lowest_free_gib": 5.372, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 50, "battery": 0, "unknown": 0, "latency_quotable": true}}
+stopped early: 50/2000 rows (resumable)
+EXIT=0 end 2026-11-26T20:47:54Z
+=== squad-cal V4b start 2026-11-26T20:47:54Z
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   5%|▍         | 9/199 [00:00<00:02, 83.19it/s]Loading weights:  11%|█         | 22/199 [00:00<00:01, 101.45it/s]Loading weights:  17%|█▋        | 33/199 [00:00<00:02, 79.05it/s] Loading weights:  22%|██▏       | 43/199 [00:00<00:01, 79.45it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 332.50it/s]
+{"load_seconds": 14.4, "memory": {"peak_process_rss_gib": 0.966, "peak_runner_rss_gib": 0.024, "lowest_free_gib": 5.206, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 50, "battery": 0, "unknown": 0, "latency_quotable": true}}
+stopped early: 50/2000 rows (resumable)
+EXIT=0 end 2026-11-26T20:49:22Z

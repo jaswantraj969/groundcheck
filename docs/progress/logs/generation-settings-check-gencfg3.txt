@@ -1,0 +1,5 @@
+C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\calibration\generation_gpu.jsonl: 2000 rows
+current settings: {"isolation": "fresh-load-per-request", "mode": "gpu", "options": {"num_ctx": 4096, "num_predict": 256, "seed": 42, "temperature": 0}, "prompt_version": "GEN-2", "version": "GENCFG-3"}
+- rows 1-2000 (2000): MATCHES current
+    {"isolation": "fresh-load-per-request", "mode": "gpu", "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72", "options": {"num_ctx": 4096, "num_predict": 256, "seed": 42, "temperature": 0}, "prompt_version": "GEN-2", "version": "GENCFG-3"}
+ROWS_DIFFERING_FROM_CURRENT=0/2000
