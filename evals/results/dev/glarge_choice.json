@@ -1,0 +1,39 @@
+{
+ "candidates": [
+  {
+   "model": "qwen2.5:7b-instruct-q4_K_M",
+   "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+   "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 256
+   },
+   "size_bytes": 5152041860,
+   "size_vram_bytes": 4199263764,
+   "vram_fraction": 0.8151,
+   "runner_rss_gib": 1.262,
+   "vram_used_mib": 4131,
+   "free_ram_gib_before_load": 4.185,
+   "free_ram_gib_after_load": 2.932,
+   "licence_text_start": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND",
+   "status": "does not fit fully in VRAM"
+  },
+  {
+   "model": "qwen2.5:7b-instruct-q4_0",
+   "status": "not pulled"
+  },
+  {
+   "model": "mistral:7b-instruct-v0.3-q4_0",
+   "status": "not pulled"
+  }
+ ],
+ "chosen": null,
+ "provenance": {
+  "commit": "c29c9d1bcd80073de1ecf84b3100741bcb001b5f",
+  "tree_dirty": false,
+  "created_utc": "2026-11-27T10:05:49+00:00",
+  "python": "3.12.13",
+  "platform": "Windows-11-10.0.26300-SP0"
+ }
+}
