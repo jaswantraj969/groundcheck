@@ -66,9 +66,12 @@ VM_PROCESS_NAMES = ("vmmem", "vmmemwsl")
 
 
 class Run:
-    def __init__(self, name: str, total_hours: float) -> None:
+    def __init__(self, name: str, total_hours: float, single_log: bool = False) -> None:
         stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-        self.log_path = ROOT / "docs" / "progress" / "logs" / f"run-{name}-{stamp}.log"
+        logs = ROOT / "docs" / "progress" / "logs"
+        existing = sorted(logs.glob(f"run-{name}-*.log")) if single_log else []
+        # The final test run keeps one log across resumes (protocol section 6, check 6).
+        self.log_path = existing[0] if existing else logs / f"run-{name}-{stamp}.log"
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
         self.deadline = time.monotonic() + total_hours * 3600
         self.step = "start"
@@ -182,7 +185,8 @@ def preflight(run: Run) -> None:
         check(ok, f"dataset {name} present and matches its sha256", failures)
     for name in ("bge-small-en-v1.5", "ms-marco-MiniLM-L6-v2", "nli-deberta-v3-xsmall",
                  "hhem-2.1-open", "flan-t5-base-tokenizer", "tinylettuce-ettin-17m-en",
-                 "tinylettuce-ettin-32m-en", "tinylettuce-ettin-68m-en"):  # fmt: skip
+                 "tinylettuce-ettin-32m-en", "tinylettuce-ettin-68m-en",
+                 "nli-deberta-v3-small", "roberta-base-squad2"):  # fmt: skip
         present = all(
             (registry.local_dir(name) / p).exists() for p in registry.MODELS[name].weights
         )
@@ -474,7 +478,134 @@ def plan_calibration_glarge(run: Run) -> None:
             30)  # fmt: skip
 
 
+# Final test (docs/evaluation/final-test-protocol.md, section 7). Wall-clock seconds per question,
+# measured on calibration on AC: retrieval 81.5 min for 1980 questions including ingest
+# (run-calibration-20261124T192243Z.log), generation 268.5 min for 2000 questions with one fresh
+# load per request (run-calibration-20261126T101032Z.log). Verifier means: MEAN_SECONDS.
+RETRIEVAL_ROW_SECONDS = 81.5 * 60 / 1980
+GENERATION_ROW_SECONDS = 268.5 * 60 / 2000
+FINAL_VERIFIERS = ("V1", "V2", "V3-17m", "V4a", "V4b")
+FINAL_RAGTRUTH_VERIFIERS = ("V1", "V2", "V3-17m")
+
+
+def final_step_minutes() -> dict[str, float]:
+    minutes = {
+        "retrieve": step_minutes(N_SQUAD, RETRIEVAL_ROW_SECONDS),
+        "generate": step_minutes(N_SQUAD, GENERATION_ROW_SECONDS),
+    }
+    for v in FINAL_VERIFIERS:
+        minutes[f"verify-{v}"] = step_minutes(N_SQUAD, MEAN_SECONDS["squad"][v])
+    for v in FINAL_RAGTRUTH_VERIFIERS:
+        minutes[f"ragtruth-{v}"] = step_minutes(RAGTRUTH_ITEMS, MEAN_SECONDS["ragtruth"][v])
+    minutes |= {"ragtruth-metrics": 10.0, "evaluate": 30.0, "integrity": 10.0}
+    return minutes
+
+
+def expected_final_minutes() -> float:
+    """Expected run time without margin (measured means), for the G1 checklist."""
+    total = N_SQUAD * (RETRIEVAL_ROW_SECONDS + GENERATION_ROW_SECONDS) / 60
+    total += sum(N_SQUAD * MEAN_SECONDS["squad"][v] / 60 for v in FINAL_VERIFIERS)
+    total += sum(
+        RAGTRUTH_ITEMS * MEAN_SECONDS["ragtruth"][v] / 60 for v in FINAL_RAGTRUTH_VERIFIERS
+    )
+    return total
+
+
+def check_ollama_digest(run: Run) -> None:
+    tags = httpx.get(f"{OLLAMA_URL}/api/tags", timeout=30).json()
+    digest = {m["name"]: m["digest"] for m in tags.get("models", [])}.get(MODEL)
+    if digest != MODEL_DIGEST:
+        run.log(f"FAILED CHECK: {MODEL} digest {digest} is not the frozen {MODEL_DIGEST}")
+        raise SystemExit(FAILED_CHECK_EXIT_CODE)
+    run.log(f"{MODEL} digest matches the protocol ({digest})")
+
+
+def run_final(run: Run, split: str, ragtruth: str, out_dir: str) -> None:
+    minutes = final_step_minutes()
+    run.log("STEP TIMEOUTS (min): " + ", ".join(f"{k} {v:.0f}" for k, v in minutes.items()))
+    run.log(f"EXPECTED RUN TIME without margin: {expected_final_minutes() / 60:.1f} h")
+    if stage_sealed(split, "retrieval", N_SQUAD):
+        run.log(f"retrieve-{split}: sealed with all rows; skipped (Docker not started)")
+    else:
+        docker_up(run)
+        run.run(f"retrieve-{split}",
+                module("evals.runners.stage_retrieve", "--split", split, "--n", str(N_SQUAD)),
+                minutes["retrieve"])  # fmt: skip
+        docker_down(run)
+    if stage_sealed(split, "generation_gpu", N_SQUAD):
+        run.log(f"generate-{split}: sealed with all rows; skipped (Ollama not used)")
+    else:
+        ram_gate(run, f"generate-{split}")
+        ensure_ollama(run)
+        check_ollama_digest(run)
+        run.run(f"generate-{split}",
+                module("evals.runners.stage_generate", "--split", split, "--n", str(N_SQUAD),
+                       "--mode", "gpu"), minutes["generate"])  # fmt: skip
+        unload_model(run)
+    for v in FINAL_VERIFIERS:
+        if stage_sealed(split, f"verify_{v}", N_SQUAD):
+            run.log(f"verify-{split}-{v}: sealed with all rows; skipped")
+            continue
+        ram_gate(run, f"verify-{split}-{v}")
+        run.run(f"verify-{split}-{v}",
+                module("evals.runners.stage_verify", "--split", split, "--n", str(N_SQUAD),
+                       "--verifier", v), minutes[f"verify-{v}"])  # fmt: skip
+    for v in FINAL_RAGTRUTH_VERIFIERS:
+        if stage_sealed(ragtruth, f"verify_{v}", RAGTRUTH_ITEMS):
+            run.log(f"{ragtruth}-{v}: sealed with all rows; skipped")
+            continue
+        ram_gate(run, f"{ragtruth}-{v}")
+        run.run(f"{ragtruth}-{v}",
+                module("evals.runners.ragtruth_verify", "--split", ragtruth, "--verifier", v),
+                minutes[f"ragtruth-{v}"])  # fmt: skip
+    rt_out = f"{Path(out_dir).name}/{split}_ragtruth_verifiers"
+    run.run(f"{ragtruth}-metrics",
+            module("evals.runners.verifier_metrics", "--split", ragtruth, "--out", rt_out,
+                   "--verifiers", *FINAL_RAGTRUTH_VERIFIERS),
+            minutes["ragtruth-metrics"])  # fmt: skip
+    run.run("evaluate",
+            module("evals.runners.final_test_eval", "--split", split, "--out-dir", out_dir),
+            minutes["evaluate"])  # fmt: skip
+    run.run("integrity",
+            module("evals.runners.final_integrity", "--split", split, "--ragtruth-split", ragtruth,
+                   "--out-dir", out_dir), minutes["integrity"])  # fmt: skip
+
+
+def report_final_plan(run: Run) -> None:
+    """Timeouts, expected time and what is already on disk; reads no test data."""
+    minutes = final_step_minutes()
+    timeouts = ", ".join(f"{k} {v:.0f}" for k, v in minutes.items())
+    run.log(f"DRY RUN STEP TIMEOUTS (min): {timeouts}")
+    run.log(f"DRY RUN sum of step timeouts {sum(minutes.values()) / 60:.1f} h")
+    run.log(f"DRY RUN expected run time without margin {expected_final_minutes() / 60:.1f} h")
+    from evals.stages import stage_path
+
+    names = [("test", "retrieval"), ("test", "generation_gpu")]
+    names += [("test", f"verify_{v}") for v in FINAL_VERIFIERS]
+    names += [("ragtruth-test", f"verify_{v}") for v in FINAL_RAGTRUTH_VERIFIERS]
+    for split, name in names:
+        path = stage_path(split, name)
+        run.log(f"DRY RUN {split}/{name}: {'exists' if path.exists() else 'not started'}")
+
+
+def plan_final_test(run: Run) -> None:
+    """The single test read (owner gate G1). Only this plan sets GROUNDCHECK_FINAL_TEST_READ=1."""
+    if (ROOT / "evals/results/final/integrity.json").exists():
+        run.log("FAILED CHECK: the final test run has already completed; it is not run twice")
+        raise SystemExit(FAILED_CHECK_EXIT_CODE)
+    run.env["GROUNDCHECK_FINAL_TEST_READ"] = "1"
+    run_final(run, "test", "ragtruth-test", "evals/results/final")
+
+
+def plan_dryrun_final_test(run: Run) -> None:
+    """The same steps on calibration data only (sealed stages skip); never touches test."""
+    run.env.pop("GROUNDCHECK_FINAL_TEST_READ", None)
+    run_final(run, "calibration", "ragtruth-cal", "evals/results/dryrun")
+
+
 PLANS: dict[str, tuple[Callable[[Run], None], float]] = {
+    "final-test": (plan_final_test, 19.0),
+    "dryrun-final-test": (plan_dryrun_final_test, 19.0),
     "calibration-glarge": (plan_calibration_glarge, 14.0),
     "calibration": (plan_calibration, 12.0),
     "calibration-v2": (plan_calibration_v2, 6.0),
@@ -490,7 +621,7 @@ def main() -> int:
     )
     args = parser.parse_args()
     plan, hours = PLANS[args.plan]
-    run = Run(args.plan, hours)
+    run = Run(args.plan, hours, single_log=args.plan == "final-test")
     run.log(f"RUN {args.plan} log={run.log_path} total timeout {hours} h")
     keep_awake = None
     if sys.platform == "win32":
@@ -506,6 +637,9 @@ def main() -> int:
         preflight(run)
         if args.preflight_only:
             run.log("preflight only: no step run")
+            return 0
+        if args.dry_run and args.plan == "final-test":
+            report_final_plan(run)
             return 0
         if args.dry_run:
             report_progress(run)
