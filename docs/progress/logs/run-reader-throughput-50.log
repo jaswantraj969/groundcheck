@@ -1,0 +1,5 @@
+{"memory": {"peak_process_rss_gib": 0.969, "peak_runner_rss_gib": 0.05, "lowest_free_gib": 3.042, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 50, "battery": 0, "unknown": 0, "latency_quotable": true}}
+V4b consistency: 50/50 question scores equal
+stopped early: 50/2000 rows (resumable)
+reader rows 50 mean 1.3118 s; power {'ac': 50, 'battery': 0}
+example spans: ['Mexican wave style', 'University President Robert Maynard Hutchins de-emphasized varsity athletics in 1939 and dropped football', 'the Scramble for Africa', 'Ergänzungsschulen', 'The principle of inclusions and components']
