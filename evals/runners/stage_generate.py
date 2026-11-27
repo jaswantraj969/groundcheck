@@ -52,7 +52,8 @@ from groundcheck.runtime.power import PowerTracker
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "evals" / "cache" / "generation"
-MODEL = "llama3.2:3b"
+DEFAULT_MODEL = "llama3.2:3b"
+MODEL = DEFAULT_MODEL  # --model sets it for the whole process (ADR-0013 G-large)
 FULL_GPU = 0.999
 ISOLATION = "fresh-load-per-request"
 MAX_RETRIES = 2
@@ -191,7 +192,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--carry-from", default="", help="earlier stage file whose byte-identical rows are kept"
     )
+    parser.add_argument("--model", default=DEFAULT_MODEL, help="Ollama model tag (ADR-0013)")
+    parser.add_argument("--stage", default="", help="stage name (default generation_<mode>)")
     args = parser.parse_args(argv)
+    global MODEL
+    MODEL = args.model
     check_split(args.split)
     check_step()
 
@@ -200,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
     if len(retrieved) < args.n:
         raise SystemExit(f"retrieval stage has {len(retrieved)} rows; {args.n} needed")
     order = [r["qid"] for r in retrieved]
-    path = stage_path(args.split, f"generation_{args.mode}")
+    path = stage_path(args.split, args.stage or f"generation_{args.mode}")
     base_url = get_settings().ollama_url
     ollama_control.start(base_url)
     generator = OllamaGenerator(
@@ -339,7 +344,8 @@ def main(argv: list[str] | None = None) -> int:
         "memory_this_session": memory,
         "provenance": provenance(n=args.n),
     }
-    out = ROOT / "evals/results/dev" / f"generation_{args.mode}_{args.split}_{args.n}.json"
+    stage_name = args.stage or f"generation_{args.mode}"
+    out = ROOT / "evals/results/dev" / f"{stage_name}_{args.split}_{args.n}.json"
     write_text_atomic(out, json.dumps(result, indent=1) + "\n")
     mark_done(out)
     print(json.dumps(result["summary"] | {"memory": memory}, indent=1))

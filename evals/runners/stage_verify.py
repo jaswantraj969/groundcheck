@@ -29,6 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--n", type=int, required=True)
     parser.add_argument("--verifier", required=True)
     parser.add_argument("--generation", default="generation_gpu")
+    parser.add_argument("--tag", default="", help="suffix of the output stage (e.g. _glarge)")
     parser.add_argument(
         "--max-items", type=int, default=0, help="stop after this many new items (stays resumable)"
     )
@@ -42,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     generated = sealed_rows(generation_path, len(read_rows(generation_path)))[: args.n]
     if len(generated) < args.n or [r["qid"] for r in retrieved] != [g["qid"] for g in generated]:
         raise SystemExit("retrieval and generation stages do not cover the same first n questions")
-    path = stage_path(args.split, f"verify_{args.verifier}")
+    path = stage_path(args.split, f"verify_{args.verifier}{args.tag}")
     writer = StageWriter(path, [g["qid"] for g in generated])
     if writer.remaining:
         chunks = {r["qid"]: {c["chunk_id"]: c["text"] for c in r["chunks"]} for r in retrieved}

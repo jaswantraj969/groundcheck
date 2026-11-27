@@ -161,3 +161,14 @@ def test_g3_v2_choice_rule() -> None:
     assert choose(cands) == "G3v2:min(V4b,V2)"  # 0.10 decides first
     tied = [cand("V4a*V3", 0.0, 0.0, 0.0), cand("min(V4a,V3)", 0.0, 0.0, 0.0)]
     assert choose(tied) == "G3v2:V4a*V3"  # full tie: listed order
+
+
+def test_v5_reader_agreement() -> None:
+    from evals.selective import COMBINATIONS_V3, reader_agreement
+
+    span = "the Jin dynasty"
+    assert reader_agreement(["It came from the Jin dynasty.", "Rome."], span) == [1.0, 0.0]
+    assert reader_agreement(["Anything."], "") == [0.0]
+    assert list(COMBINATIONS_V3)[:8] == list(COMBINATIONS_V3)[:8]
+    assert list(COMBINATIONS_V3)[8:] == ["V5*V2", "V5*V3", "V5*V4a", "V5*V4b"]
+    assert len(COMBINATIONS_V3) == 12

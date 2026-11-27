@@ -81,6 +81,17 @@ def token_f1(prediction: str, gold: str) -> float:
     return 2 * precision * recall / (precision + recall)
 
 
+V5_F1 = 0.5
+
+
+def reader_agreement(claims: Sequence[str], span: str) -> list[float]:
+    """V5 (ADR-0013): 1.0 for a claim whose token F1 with the reader's span is >= 0.5, else 0.0.
+    An empty span (the reader found nothing) matches no claim."""
+    if not span.strip():
+        return [0.0] * len(claims)
+    return [1.0 if token_f1(c, span) >= V5_F1 else 0.0 for c in claims]
+
+
 def contains_gold(delivered: str, golds: Sequence[str]) -> bool:
     answer = f" {normalise_answer(delivered)} "
     return any(normalise_answer(g) and f" {normalise_answer(g)} " in answer for g in golds)
@@ -275,4 +286,22 @@ def g3_candidates_v2(records: Sequence[Record], v3_id: str) -> list[System]:
     return [
         claim_level(f"G3v2:{label}", records, _bind(formula, names))
         for label, formula in COMBINATIONS_V2.items()
+    ]
+
+
+# G3 candidates for G-large (ADR-0013): the eight ADR-0012 candidates, then four with V5.
+COMBINATIONS_V3: dict[str, Formula] = {
+    **COMBINATIONS_V2,
+    "V5*V2": _pair("V5", "V2", _product),
+    "V5*V3": _pair("V5", "V3", _product),
+    "V5*V4a": _pair("V5", "V4a", _product),
+    "V5*V4b": _pair("V5", "V4b", _product),
+}
+
+
+def g3_candidates_v3(records: Sequence[Record], v3_id: str) -> list[System]:
+    names = {"V3": v3_id}
+    return [
+        claim_level(f"G3v3:{label}", records, _bind(formula, names))
+        for label, formula in COMBINATIONS_V3.items()
     ]

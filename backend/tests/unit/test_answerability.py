@@ -28,3 +28,11 @@ def test_sigmoid_is_stable() -> None:
     assert sigmoid(800.0) == 1.0
     assert sigmoid(-800.0) == 0.0
     assert math.isclose(sigmoid(2.0) + sigmoid(-2.0), 1.0)
+
+
+def test_best_span_returns_positions() -> None:
+    from groundcheck.verify.answerability import best_span
+
+    start = [1.0, 9.0, 9.0, 0.5, 4.0, 0.0, 0.0]
+    end = [1.0, 9.0, 9.0, 0.0, 0.0, 3.0, 0.0]
+    assert best_span(start, end, [3, 4, 5, 6], max_len=30) == (5.0, 4, 5)

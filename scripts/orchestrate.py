@@ -219,12 +219,12 @@ def ensure_ollama(run: Run) -> None:
     run.log(f"Ollama up; {MODEL} digest matches")
 
 
-def unload_model(run: Run) -> None:
+def unload_model(run: Run, model: str = MODEL) -> None:
     if ollama_up():
         httpx.post(
-            f"{OLLAMA_URL}/api/generate", json={"model": MODEL, "keep_alive": 0}, timeout=120
+            f"{OLLAMA_URL}/api/generate", json={"model": model, "keep_alive": 0}, timeout=120
         )
-        run.log(f"unloaded {MODEL} (frees RAM and VRAM for the verifiers)")
+        run.log(f"unloaded {model} (frees RAM and VRAM for the verifiers)")
 
 
 def docker_up(run: Run) -> None:
@@ -388,6 +388,11 @@ def report_progress(run: Run) -> None:
         ("calibration", "generation_gpu", squad_order),
     ]
     stages += [("calibration", f"verify_{v}", squad_order) for v in (*verifiers, "V4a", "V4b")]
+    stages += [
+        ("calibration", "generation_glarge", squad_order),
+        ("calibration", "reader_V4b", squad_order),
+    ]
+    stages += [("calibration", f"verify_{v}_glarge", squad_order) for v in ("V2", "V3-17m", "V4a")]
     stages += [("ragtruth-cal", f"verify_{v}", ragtruth_order) for v in verifiers]
     bad = 0
     for split, name, expected in stages:
@@ -427,7 +432,50 @@ def plan_calibration_v2(run: Run) -> None:
     run.run("check-inputs", module("evals.runners.check_inputs"), 10)
 
 
+# ADR-0013: G-large per-question seconds (fresh load + generation), mean of the first 20
+# calibration questions (docs/progress/logs/run-generation-glarge-20.log); reader mean of 50
+# (docs/progress/logs/run-reader-throughput-50.log).
+GLARGE_ROW_SECONDS = 0.0
+READER_MEAN_SECONDS = 1.3118
+
+
+def plan_calibration_glarge(run: Run) -> None:
+    """ADR-0013: G-large generation, reader stage, V2/V3/V4a on G-large, analysis."""
+    choice = json.loads((ROOT / "evals/results/dev/glarge_choice.json").read_text())["chosen"]
+    if not choice or GLARGE_ROW_SECONDS <= 0:
+        raise SystemExit(FAILED_CHECK_EXIT_CODE)  # selection and the 20-question measurement first
+    model = str(choice["model"])
+    ram_gate(run, "generate-glarge")
+    ensure_ollama(run)
+    tags = httpx.get(f"{OLLAMA_URL}/api/tags", timeout=30).json()
+    digest = {m["name"]: m["digest"] for m in tags.get("models", [])}.get(model)
+    if digest != choice["digest"]:
+        run.log(f"FAILED CHECK: {model} digest {digest} is not the selected {choice['digest']}")
+        raise SystemExit(FAILED_CHECK_EXIT_CODE)
+    run.log(f"G-large {model} digest matches the selection ({digest})")
+    run.run("generate-glarge",
+            module("evals.runners.stage_generate", "--split", "calibration", "--n", str(N_SQUAD),
+                   "--mode", "gpu", "--model", model, "--stage", "generation_glarge"),
+            step_minutes(N_SQUAD, GLARGE_ROW_SECONDS))  # fmt: skip
+    unload_model(run, model)
+    ram_gate(run, "reader and verifiers")
+    run.run("reader-V4b",
+            module("evals.runners.stage_reader", "--split", "calibration", "--n", str(N_SQUAD)),
+            step_minutes(N_SQUAD, READER_MEAN_SECONDS))  # fmt: skip
+    chosen = json.loads((ROOT / "evals/results/v3_choice.json").read_text())["chosen"]
+    for verifier in ("V2", chosen, "V4a"):
+        run.run(f"verify-glarge-{verifier}",
+                module("evals.runners.stage_verify", "--split", "calibration", "--n", str(N_SQUAD),
+                       "--verifier", verifier, "--generation", "generation_glarge",
+                       "--tag", "_glarge"),
+                step_minutes(N_SQUAD, MEAN_SECONDS["squad"][verifier]))  # fmt: skip
+    run.run("calibrate-squad-glarge",
+            module("evals.runners.calibrate_squad_glarge", "--n", str(N_SQUAD), "--v3", chosen),
+            30)  # fmt: skip
+
+
 PLANS: dict[str, tuple[Callable[[Run], None], float]] = {
+    "calibration-glarge": (plan_calibration_glarge, 14.0),
     "calibration": (plan_calibration, 12.0),
     "calibration-v2": (plan_calibration_v2, 6.0),
 }

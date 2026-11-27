@@ -8,7 +8,7 @@ from typing import Any
 
 from evals.data.download import path_of
 from evals.data.squad import iter_questions
-from evals.selective import Record, is_absence_only
+from evals.selective import Record, is_absence_only, reader_agreement
 from evals.stages import check_split, read_rows, sealed_rows, stage_path
 
 
@@ -25,9 +25,13 @@ def load_records(
     generation: str = "generation_gpu",
     absence_rule: bool = True,
     rule: str = "containment",
+    verify_tag: str = "",
+    reader: bool = False,
 ) -> list[Record]:
     """`absence_rule`: a draft whose claims are all absence statements becomes an empty draft
-    (ADR-0012 4a). False reproduces the first calibration analysis. `rule`: correctness rule."""
+    (ADR-0012 4a). False reproduces the first calibration analysis. `rule`: correctness rule.
+    `verify_tag`: suffix of the verifier stage files (e.g. "_glarge"). `reader`: take V4b from the
+    reader stage and add V5 (reader agreement, ADR-0013); "V4b"/"V5" need not be in `verifiers`."""
     check_split(split)
     dev = json.loads(path_of("squad_v2_dev").read_text(encoding="utf-8"))
     questions = {q.qid: q for q in iter_questions(dev)}
@@ -41,7 +45,8 @@ def load_records(
 
     retrieval = stage("retrieval")
     generation_rows = stage(generation)
-    verified = {v: stage(f"verify_{v}") for v in verifiers}
+    verified = {v: stage(f"verify_{v}{verify_tag}") for v in verifiers}
+    reader_rows = stage("reader_V4b") if reader else []
     order = [str(r["qid"]) for r in retrieval]
     for name, rows in [("generation", generation_rows), *verified.items()]:
         if [str(r["qid"]) for r in rows] != order:
@@ -60,6 +65,12 @@ def load_records(
                 raise SystemExit(f"{qid}: {v} has {len(values)} scores for {len(atoms)} claims")
             supports[v] = [float(x) for x in values]
         claims = [str(a["text"]) for a in atoms]
+        if reader:
+            read = reader_rows[i]
+            if str(read["qid"]) != qid:
+                raise SystemExit("reader stage is not in the same question order as retrieval")
+            supports["V4b"] = [float(str(read["question_score"]))] * len(atoms)
+            supports["V5"] = reader_agreement(claims, str(read["span"]))
         absence = absence_rule and is_absence_only(claims)
         if absence:
             claims, supports = [], {v: [] for v in supports}

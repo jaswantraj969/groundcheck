@@ -41,16 +41,26 @@ class QuestionNliVerifier(NliVerifier):
         super().__init__(model_dir=registry.ensure("nli-deberta-v3-small"), threads=threads)
 
 
+def best_span(
+    start: Sequence[float], end: Sequence[float], context: Sequence[int], max_len: int
+) -> tuple[float, int, int]:
+    """(best start+end minus the null score, start token, end token) over context spans with
+    start <= end < start + max_len. The first best span wins ties (scan order)."""
+    null = start[0] + end[0]
+    best, best_i, best_j = -math.inf, -1, -1
+    for a_pos, i in enumerate(context):
+        for j in context[a_pos : a_pos + max_len]:
+            value = start[i] + end[j]
+            if value > best:
+                best, best_i, best_j = value, i, j
+    return best - null, best_i, best_j
+
+
 def best_span_minus_null(
     start: Sequence[float], end: Sequence[float], context: Sequence[int], max_len: int
 ) -> float:
     """best start+end over context spans (start <= end < start + max_len) minus the null score."""
-    null = start[0] + end[0]
-    best = -math.inf
-    for a_pos, i in enumerate(context):
-        for j in context[a_pos : a_pos + max_len]:
-            best = max(best, start[i] + end[j])
-    return best - null
+    return best_span(start, end, context, max_len)[0]
 
 
 def sigmoid(x: float) -> float:
@@ -78,9 +88,13 @@ class NoAnswerScorer:
         self.model.eval()
         self.torch = torch
 
-    def question_score(self, question: str, chunks: Sequence[str]) -> float:
+    def read(self, question: str, chunks: Sequence[str]) -> tuple[float, str, int]:
+        """(question score, reader span text, index of the chunk the score comes from).
+
+        The question score is V4b; the span is V5's reference answer (ADR-0013): the best span of
+        the chunk with the highest chunk score, cut from the chunk text by character offsets."""
         if not chunks:
-            return 0.0
+            return 0.0, "", -1
         check_step()
         torch = self.torch
         enc = self.tokenizer(
@@ -90,13 +104,22 @@ class NoAnswerScorer:
             max_length=MAX_LENGTH,
             padding=True,
             return_tensors="pt",
+            return_offsets_mapping=True,
         )
         with torch.no_grad():
             out = self.model(input_ids=enc["input_ids"], attention_mask=enc["attention_mask"])
-        scores = []
+        best_score, best_chunk, span = -1.0, -1, ""
         for b in range(len(chunks)):
             context = [i for i, s in enumerate(enc.sequence_ids(b)) if s == 1]
             start = out.start_logits[b].tolist()
             end = out.end_logits[b].tolist()
-            scores.append(sigmoid(best_span_minus_null(start, end, context, MAX_ANSWER_TOKENS)))
-        return max(scores)
+            margin, i, j = best_span(start, end, context, MAX_ANSWER_TOKENS)
+            score = sigmoid(margin)
+            if score > best_score:
+                char_start = int(enc["offset_mapping"][b][i][0])
+                char_end = int(enc["offset_mapping"][b][j][1])
+                best_score, best_chunk, span = score, b, chunks[b][char_start:char_end]
+        return best_score, span, best_chunk
+
+    def question_score(self, question: str, chunks: Sequence[str]) -> float:
+        return self.read(question, chunks)[0]
