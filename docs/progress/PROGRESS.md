@@ -97,3 +97,11 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
   byte-identical requests; settings check: one setting (GENCFG-3) for all 2000 rows.
 - V4a 0.1434 s, V4b 1.3029 s per question (50 each, AC). Dry run OK; owner to start
   scripts/run_calibration_v2.ps1.
+
+## 2026-11-27 — final design iteration ended; design frozen
+
+- v2 calibration (ADR-0012) finished: only G2-V4b (in-domain upper bound) reaches alpha 0.20
+  (coverage 0.05, error 0.09); nothing reaches 0.10 or 0.05; G3 picked by tie-break.
+- ADR-0013 (last design change): none of the three 7B candidates fits 100% in VRAM (0.8151,
+  0.8734, 0.8898), so there is no G-large and V5 was not computed. The 3B v2 results are final.
+  Report: docs/progress/reports/phase-6-final-iteration.md. Next: final test protocol and G1.

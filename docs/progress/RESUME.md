@@ -4,10 +4,11 @@ Any new session reads this file, then [PROGRESS.md](PROGRESS.md) and [TASKS.md](
 
 | Item | Value |
 |---|---|
-| Current phase | P6 v2 (ADR-0012): generation rebuilt under GENCFG-3; waiting for the owner to run scripts/run_calibration_v2.ps1 |
+| Current phase | P6 done: design frozen (ADR-0013 outcome: no G-large fits). Next: P8 final test protocol and gate G1 |
 | Last verified commit | see `git log -1`; 97 unit + 3 frontend tests pass |
-| Running now | nothing. Retrieval and generation (GENCFG-3) sealed; V4a/V4b 50 rows each; V1-V3 SQuAD stages to be rescored |
-| Next | Owner runs `powershell -ExecutionPolicy Bypass -File scriptsun_calibration_v2.ps1` (about 75 min); then report the v2 frontier, thresholds, G3 choice; then STOP for review before P7 |
+| Running now | nothing |
+| Next | Owner runs `powershell -ExecutionPolicy Bypass -File scripts
+un_calibration_v2.ps1` (about 75 min); then report the v2 frontier, thresholds, G3 choice; then STOP for review before P7 |
 
 ## Standing rules (short form; the full brief is the owner's prompt)
 
