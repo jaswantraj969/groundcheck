@@ -1,0 +1,224 @@
+{
+ "split": "calibration",
+ "pass": true,
+ "checks": [
+  {
+   "check": "1 sealed calibration/retrieval",
+   "pass": true,
+   "detail": "sealed, sha256 matches"
+  },
+  {
+   "check": "2 order calibration/retrieval",
+   "pass": true,
+   "detail": "2000 rows, expected 2000"
+  },
+  {
+   "check": "1 sealed calibration/generation_gpu",
+   "pass": true,
+   "detail": "sealed, sha256 matches"
+  },
+  {
+   "check": "2 order calibration/generation_gpu",
+   "pass": true,
+   "detail": "2000 rows, expected 2000"
+  },
+  {
+   "check": "3 settings calibration/generation_gpu",
+   "pass": true,
+   "detail": "1 setting(s); GENCFG-3"
+  },
+  {
+   "check": "1 sealed calibration/verify_V1",
+   "pass": true,
+   "detail": "sealed, sha256 matches"
+  },
+  {
+   "check": "2 order calibration/verify_V1",
+   "pass": true,
+   "detail": "2000 rows, expected 2000"
+  },
+  {
+   "check": "3 verifier calibration/verify_V1",
+   "pass": true,
+   "detail": "[('V1-nli-deberta-v3-xsmall', '2')]"
+  },
+  {
+   "check": "1 sealed calibration/verify_V2",
+   "pass": true,
+   "detail": "sealed, sha256 matches"
+  },
+  {
+   "check": "2 order calibration/verify_V2",
+   "pass": true,
+   "detail": "2000 rows, expected 2000"
+  },
+  {
+   "check": "3 verifier calibration/verify_V2",
+   "pass": true,
+   "detail": "[('V2-hhem-2.1-open', '1')]"
+  },
+  {
+   "check": "1 sealed calibration/verify_V3-17m",
+   "pass": true,
+   "detail": "sealed, sha256 matches"
+  },
+  {
+   "check": "2 order calibration/verify_V3-17m",
+   "pass": true,
+   "detail": "2000 rows, expected 2000"
+  },
+  {
+   "check": "3 verifier calibration/verify_V3-17m",
+   "pass": true,
+   "detail": "[('V3-tinylettuce-ettin-17m-en', '1')]"
+  },
+  {
+   "check": "1 sealed calibration/verify_V4a",
+   "pass": true,
+   "detail": "sealed, sha256 matches"
+  },
+  {
+   "check": "2 order calibration/verify_V4a",
+   "pass": true,
+   "detail": "2000 rows, expected 2000"
+  },
+  {
+   "check": "3 verifier calibration/verify_V4a",
+   "pass": true,
+   "detail": "[('V4a-qnli-deberta-v3-small', '1')]"
+  },
+  {
+   "check": "1 sealed calibration/verify_V4b",
+   "pass": true,
+   "detail": "sealed, sha256 matches"
+  },
+  {
+   "check": "2 order calibration/verify_V4b",
+   "pass": true,
+   "detail": "2000 rows, expected 2000"
+  },
+  {
+   "check": "3 verifier calibration/verify_V4b",
+   "pass": true,
+   "detail": "[('V4b-roberta-base-squad2-noanswer', '1')]"
+  },
+  {
+   "check": "1 sealed ragtruth-cal/verify_V1",
+   "pass": true,
+   "detail": "sealed, sha256 matches"
+  },
+  {
+   "check": "2 order ragtruth-cal/verify_V1",
+   "pass": true,
+   "detail": "225 rows, expected 225"
+  },
+  {
+   "check": "3 verifier ragtruth-cal/verify_V1",
+   "pass": true,
+   "detail": "[('V1-nli-deberta-v3-xsmall', '2')]"
+  },
+  {
+   "check": "1 sealed ragtruth-cal/verify_V2",
+   "pass": true,
+   "detail": "sealed, sha256 matches"
+  },
+  {
+   "check": "2 order ragtruth-cal/verify_V2",
+   "pass": true,
+   "detail": "225 rows, expected 225"
+  },
+  {
+   "check": "3 verifier ragtruth-cal/verify_V2",
+   "pass": true,
+   "detail": "[('V2-hhem-2.1-open', '1')]"
+  },
+  {
+   "check": "1 sealed ragtruth-cal/verify_V3-17m",
+   "pass": true,
+   "detail": "sealed, sha256 matches"
+  },
+  {
+   "check": "2 order ragtruth-cal/verify_V3-17m",
+   "pass": true,
+   "detail": "225 rows, expected 225"
+  },
+  {
+   "check": "3 verifier ragtruth-cal/verify_V3-17m",
+   "pass": true,
+   "detail": "[('V3-tinylettuce-ettin-17m-en', '1')]"
+  },
+  {
+   "check": "4 frozen thresholds sha256",
+   "pass": true,
+   "detail": "file 6f9c87fb643f5397b0f7ce2a5359fe3a32fb7ef51229a8c04000f52bdf800718, protocol 6f9c87fb643f5397b0f7ce2a5359fe3a32fb7ef51229a8c04000f52bdf800718"
+  },
+  {
+   "check": "4 thresholds used equal frozen",
+   "pass": true,
+   "detail": "all equal"
+  },
+  {
+   "check": "4 results record the frozen sha256",
+   "pass": true,
+   "detail": "6f9c87fb643f5397b0f7ce2a5359fe3a32fb7ef51229a8c04000f52bdf800718"
+  },
+  {
+   "check": "5 output calibration_squad_selective.json",
+   "pass": true,
+   "detail": "present, done-marker matches"
+  },
+  {
+   "check": "5 output calibration_squad_sensitivity_f1.json",
+   "pass": true,
+   "detail": "present, done-marker matches"
+  },
+  {
+   "check": "5 output calibration_ragtruth_verifiers.json",
+   "pass": true,
+   "detail": "present, done-marker matches"
+  },
+  {
+   "check": "5 output figure",
+   "pass": true,
+   "detail": "evals\\results\\dryrun\\figures\\calibration_frontier.png"
+  },
+  {
+   "check": "6 run log",
+   "pass": true,
+   "detail": "dry run on calibration: not applicable"
+  }
+ ],
+ "power_per_stage": {
+  "calibration/retrieval": {
+   "ac": 2000
+  },
+  "calibration/generation_gpu": {
+   "ac": 2000
+  },
+  "calibration/verify_V1": {
+   "ac": 2000
+  },
+  "calibration/verify_V2": {
+   "ac": 2000
+  },
+  "calibration/verify_V3-17m": {
+   "ac": 2000
+  },
+  "calibration/verify_V4a": {
+   "ac": 2000
+  },
+  "calibration/verify_V4b": {
+   "ac": 2000
+  },
+  "ragtruth-cal/verify_V1": {
+   "ac": 225
+  },
+  "ragtruth-cal/verify_V2": {
+   "ac": 225
+  },
+  "ragtruth-cal/verify_V3-17m": {
+   "ac": 225
+  }
+ },
+ "frozen_thresholds_sha256": "6f9c87fb643f5397b0f7ce2a5359fe3a32fb7ef51229a8c04000f52bdf800718"
+}

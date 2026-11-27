@@ -4,11 +4,15 @@ Any new session reads this file, then [PROGRESS.md](PROGRESS.md) and [TASKS.md](
 
 | Item | Value |
 |---|---|
-| Current phase | P6 done: design frozen (ADR-0013 outcome: no G-large fits). Next: P8 final test protocol and gate G1 |
-| Last verified commit | see `git log -1`; 97 unit + 3 frontend tests pass |
+| Current phase | P8 ready: final test protocol frozen (977bdfd), test-read script rehearsed on calibration. STOPPED at owner gate G1 |
+| Last verified commit | see `git log -1`; 122 unit + 3 frontend tests pass |
 | Running now | nothing |
-| Next | Owner runs `powershell -ExecutionPolicy Bypass -File scripts
-un_calibration_v2.ps1` (about 75 min); then report the v2 frontier, thresholds, G3 choice; then STOP for review before P7 |
+| Next | Owner approves G1 and runs `powershell -ExecutionPolicy Bypass -File scripts\run_final_test.ps1` (about 8.3 h); then report the test results; then P7 |
+
+P7 requirement (owner, 2026-11-27): the app's default policy is a fixed-coverage operating point
+(not an alpha guarantee), and the UI shows the measured calibration coverage and selective error
+for that point (evals/frozen/final_thresholds.json), never a promised error rate. Implemented
+only after G1.
 
 ## Standing rules (short form; the full brief is the owner's prompt)
 

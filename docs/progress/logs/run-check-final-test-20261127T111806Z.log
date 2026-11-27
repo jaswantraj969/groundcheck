@@ -1,0 +1,17 @@
+2026-11-27T11:18:06+00:00 RUN final-test log=C:\Users\jknm6\Desktop\GroundCheck\docs\progress\logs\run-check-final-test-20261127T111806Z.log total timeout 19.0 h
+2026-11-27T11:18:06+00:00 keep-awake on
+2026-11-27T11:18:06+00:00 PREFLIGHT commit=209ee431520a2cc10df501e92150689b5bcb54bb free_gib=3.957 power=ac
+2026-11-27T11:18:06+00:00 PREFLIGHT OK
+2026-11-27T11:18:06+00:00 DRY RUN STEP TIMEOUTS (min): retrieve 170, generate 542, verify-V1 11, verify-V2 41, verify-V3-17m 10, verify-V4a 15, verify-V4b 92, ragtruth-V1 34, ragtruth-V2 105, ragtruth-V3-17m 13, ragtruth-metrics 10, evaluate 30, integrity 10
+2026-11-27T11:18:06+00:00 DRY RUN sum of step timeouts 18.1 h
+2026-11-27T11:18:06+00:00 DRY RUN expected run time without margin 8.2 h
+2026-11-27T11:18:06+00:00 DRY RUN test/retrieval: not started
+2026-11-27T11:18:06+00:00 DRY RUN test/generation_gpu: not started
+2026-11-27T11:18:06+00:00 DRY RUN test/verify_V1: not started
+2026-11-27T11:18:06+00:00 DRY RUN test/verify_V2: not started
+2026-11-27T11:18:06+00:00 DRY RUN test/verify_V3-17m: not started
+2026-11-27T11:18:06+00:00 DRY RUN test/verify_V4a: not started
+2026-11-27T11:18:06+00:00 DRY RUN test/verify_V4b: not started
+2026-11-27T11:18:06+00:00 DRY RUN ragtruth-test/verify_V1: not started
+2026-11-27T11:18:06+00:00 DRY RUN ragtruth-test/verify_V2: not started
+2026-11-27T11:18:06+00:00 DRY RUN ragtruth-test/verify_V3-17m: not started

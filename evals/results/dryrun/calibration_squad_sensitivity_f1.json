@@ -1,0 +1,648 @@
+{
+ "split": "calibration",
+ "rule": "token F1 >= 0.5 (sensitivity only)",
+ "frozen_thresholds_sha256": "6f9c87fb643f5397b0f7ce2a5359fe3a32fb7ef51229a8c04000f52bdf800718",
+ "systems": [
+  {
+   "name": "G0",
+   "label": "",
+   "operating_point": {
+    "n": 2000,
+    "answered": 1849,
+    "wrong": 1225,
+    "coverage": 0.9245,
+    "selective_error": 0.6625202812330989,
+    "noans_total": 970,
+    "noans_abstained": 135,
+    "noans_abstention_rate": 0.13917525773195877,
+    "noans_wrong_answer_rate": 0.8608247422680413,
+    "generation_failures": 0,
+    "absence_only_drafts": 17,
+    "threshold": null,
+    "error_ci95": [
+     0.6404523253481906,
+     0.6840714290994115
+    ],
+    "coverage_ci95_by_article": [
+     0.9030990887328993,
+     0.9429771881772048
+    ]
+   },
+   "aurc": {
+    "aurc": 0.6124999999999999,
+    "max_coverage": 0.9245,
+    "note": "single point: coverage x selective error"
+   }
+  },
+  {
+   "name": "G1",
+   "label": "",
+   "fixed_coverage": {
+    "0.1": {
+     "n": 2000,
+     "answered": 200,
+     "wrong": 114,
+     "coverage": 0.1,
+     "selective_error": 0.57,
+     "noans_total": 970,
+     "noans_abstained": 916,
+     "noans_abstention_rate": 0.9443298969072165,
+     "noans_wrong_answer_rate": 0.05567010309278351,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 7.843230247497559,
+     "error_ci95": [
+      0.4982791528284219,
+      0.6396144081730113
+     ],
+     "coverage_ci95_by_article": [
+      0.08260736032475163,
+      0.12037143221202853
+     ],
+     "calibration_coverage": 0.1,
+     "calibration_error": 0.355
+    },
+    "0.2": {
+     "n": 2000,
+     "answered": 400,
+     "wrong": 240,
+     "coverage": 0.2,
+     "selective_error": 0.6,
+     "noans_total": 970,
+     "noans_abstained": 847,
+     "noans_abstention_rate": 0.8731958762886598,
+     "noans_wrong_answer_rate": 0.1268041237113402,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 6.921546936035156,
+     "error_ci95": [
+      0.550146161727167,
+      0.6483628520036339
+     ],
+     "coverage_ci95_by_article": [
+      0.16658135960320825,
+      0.23498740414469418
+     ],
+     "calibration_coverage": 0.2,
+     "calibration_error": 0.4025
+    },
+    "0.5": {
+     "n": 2000,
+     "answered": 1000,
+     "wrong": 618,
+     "coverage": 0.5,
+     "selective_error": 0.618,
+     "noans_total": 970,
+     "noans_abstained": 591,
+     "noans_abstention_rate": 0.6092783505154639,
+     "noans_wrong_answer_rate": 0.3907216494845361,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 4.525023460388184,
+     "error_ci95": [
+      0.5870738501726676,
+      0.6482291898918402
+     ],
+     "coverage_ci95_by_article": [
+      0.44602166833186024,
+      0.550671827459432
+     ],
+     "calibration_coverage": 0.5,
+     "calibration_error": 0.474
+    }
+   },
+   "aurc": {
+    "aurc": 0.5650558906732311,
+    "max_coverage": 0.9245,
+    "aurc_ci95": [
+     0.5163317182372366,
+     0.6160328316731147
+    ]
+   }
+  },
+  {
+   "name": "G2-V1",
+   "label": "",
+   "fixed_coverage": {
+    "0.1": {
+     "n": 2000,
+     "answered": 200,
+     "wrong": 156,
+     "coverage": 0.1,
+     "selective_error": 0.78,
+     "noans_total": 970,
+     "noans_abstained": 895,
+     "noans_abstention_rate": 0.9226804123711341,
+     "noans_wrong_answer_rate": 0.07731958762886598,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.9460451602935791,
+     "error_ci95": [
+      0.7161387526864924,
+      0.8353639386882141
+     ],
+     "coverage_ci95_by_article": [
+      0.08623265998114789,
+      0.1157848504589378
+     ],
+     "calibration_coverage": 0.1,
+     "calibration_error": 0.475
+    },
+    "0.2": {
+     "n": 2000,
+     "answered": 400,
+     "wrong": 314,
+     "coverage": 0.2,
+     "selective_error": 0.785,
+     "noans_total": 970,
+     "noans_abstained": 803,
+     "noans_abstention_rate": 0.8278350515463917,
+     "noans_wrong_answer_rate": 0.17216494845360825,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.43837037682533264,
+     "error_ci95": [
+      0.7414517139179753,
+      0.8242726847695605
+     ],
+     "coverage_ci95_by_article": [
+      0.18173402663648486,
+      0.22253177473058608
+     ],
+     "calibration_coverage": 0.2,
+     "calibration_error": 0.525
+    },
+    "0.5": {
+     "n": 2000,
+     "answered": 1000,
+     "wrong": 731,
+     "coverage": 0.5,
+     "selective_error": 0.731,
+     "noans_total": 970,
+     "noans_abstained": 516,
+     "noans_abstention_rate": 0.5319587628865979,
+     "noans_wrong_answer_rate": 0.46804123711340206,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.0060335625894367695,
+     "error_ci95": [
+      0.7023620968228451,
+      0.7582707605480967
+     ],
+     "coverage_ci95_by_article": [
+      0.463118037291078,
+      0.5401897710516991
+     ],
+     "calibration_coverage": 0.5,
+     "calibration_error": 0.563
+    }
+   },
+   "aurc": {
+    "aurc": 0.6738857446175017,
+    "max_coverage": 0.9245,
+    "aurc_ci95": [
+     0.633480281967333,
+     0.7162783733018083
+    ]
+   }
+  },
+  {
+   "name": "G2-V2",
+   "label": "",
+   "fixed_coverage": {
+    "0.1": {
+     "n": 2000,
+     "answered": 200,
+     "wrong": 164,
+     "coverage": 0.1,
+     "selective_error": 0.82,
+     "noans_total": 970,
+     "noans_abstained": 884,
+     "noans_abstention_rate": 0.911340206185567,
+     "noans_wrong_answer_rate": 0.088659793814433,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.9798785448074341,
+     "error_ci95": [
+      0.7596189031159926,
+      0.8706310716516028
+     ],
+     "coverage_ci95_by_article": [
+      0.08054581855138472,
+      0.12246921292389691
+     ],
+     "calibration_coverage": 0.1,
+     "calibration_error": 0.565
+    },
+    "0.2": {
+     "n": 2000,
+     "answered": 400,
+     "wrong": 314,
+     "coverage": 0.2,
+     "selective_error": 0.785,
+     "noans_total": 970,
+     "noans_abstained": 801,
+     "noans_abstention_rate": 0.8257731958762886,
+     "noans_wrong_answer_rate": 0.17422680412371133,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.9679396152496338,
+     "error_ci95": [
+      0.7414517139179753,
+      0.8242726847695605
+     ],
+     "coverage_ci95_by_article": [
+      0.1664736595230955,
+      0.2344567717376509
+     ],
+     "calibration_coverage": 0.2,
+     "calibration_error": 0.555
+    },
+    "0.5": {
+     "n": 2000,
+     "answered": 1000,
+     "wrong": 712,
+     "coverage": 0.5,
+     "selective_error": 0.712,
+     "noans_total": 970,
+     "noans_abstained": 548,
+     "noans_abstention_rate": 0.5649484536082474,
+     "noans_wrong_answer_rate": 0.4350515463917526,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.9027959108352661,
+     "error_ci95": [
+      0.6828381132838073,
+      0.7399077928992207
+     ],
+     "coverage_ci95_by_article": [
+      0.45220033788044306,
+      0.5489915577780965
+     ],
+     "calibration_coverage": 0.5,
+     "calibration_error": 0.539
+    }
+   },
+   "aurc": {
+    "aurc": 0.6715743901743378,
+    "max_coverage": 0.9245,
+    "aurc_ci95": [
+     0.6282852310082009,
+     0.7111763151406246
+    ]
+   }
+  },
+  {
+   "name": "G2-V3-17m",
+   "label": "",
+   "fixed_coverage": {
+    "0.1": {
+     "n": 2000,
+     "answered": 200,
+     "wrong": 155,
+     "coverage": 0.1,
+     "selective_error": 0.775,
+     "noans_total": 970,
+     "noans_abstained": 876,
+     "noans_abstention_rate": 0.9030927835051547,
+     "noans_wrong_answer_rate": 0.09690721649484536,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.9939667177386582,
+     "error_ci95": [
+      0.7107603940312353,
+      0.8308974528701734
+     ],
+     "coverage_ci95_by_article": [
+      0.08012965255757057,
+      0.12096074772858513
+     ],
+     "calibration_coverage": 0.1,
+     "calibration_error": 0.63
+    },
+    "0.2": {
+     "n": 2000,
+     "answered": 400,
+     "wrong": 302,
+     "coverage": 0.2,
+     "selective_error": 0.755,
+     "noans_total": 970,
+     "noans_abstained": 787,
+     "noans_abstention_rate": 0.811340206185567,
+     "noans_wrong_answer_rate": 0.18865979381443299,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.9831298906356096,
+     "error_ci95": [
+      0.7098051255663441,
+      0.7963758456100445
+     ],
+     "coverage_ci95_by_article": [
+      0.1716245839733743,
+      0.22649128648327702
+     ],
+     "calibration_coverage": 0.2,
+     "calibration_error": 0.5875
+    },
+    "0.5": {
+     "n": 2000,
+     "answered": 1001,
+     "wrong": 687,
+     "coverage": 0.5005,
+     "selective_error": 0.6863136863136863,
+     "noans_total": 970,
+     "noans_abstained": 523,
+     "noans_abstention_rate": 0.5391752577319587,
+     "noans_wrong_answer_rate": 0.4608247422680412,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.9003598466515541,
+     "error_ci95": [
+      0.6565536067653315,
+      0.7149733304074981
+     ],
+     "coverage_ci95_by_article": [
+      0.45870603975535174,
+      0.5422332981497249
+     ],
+     "calibration_coverage": 0.5005,
+     "calibration_error": 0.5604395604395604
+    }
+   },
+   "aurc": {
+    "aurc": 0.6598359225404269,
+    "max_coverage": 0.9245,
+    "aurc_ci95": [
+     0.6216200041295812,
+     0.697018898232138
+    ]
+   }
+  },
+  {
+   "name": "G2-V4a",
+   "label": "",
+   "fixed_coverage": {
+    "0.1": {
+     "n": 2000,
+     "answered": 200,
+     "wrong": 127,
+     "coverage": 0.1,
+     "selective_error": 0.635,
+     "noans_total": 970,
+     "noans_abstained": 896,
+     "noans_abstention_rate": 0.9237113402061856,
+     "noans_wrong_answer_rate": 0.07628865979381444,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.6788936257362366,
+     "error_ci95": [
+      0.5641659702100028,
+      0.7017665736329881
+     ],
+     "coverage_ci95_by_article": [
+      0.07875760898237474,
+      0.12364671930702187
+     ],
+     "calibration_coverage": 0.1,
+     "calibration_error": 0.485
+    },
+    "0.2": {
+     "n": 2000,
+     "answered": 400,
+     "wrong": 271,
+     "coverage": 0.2,
+     "selective_error": 0.6775,
+     "noans_total": 970,
+     "noans_abstained": 810,
+     "noans_abstention_rate": 0.8350515463917526,
+     "noans_wrong_answer_rate": 0.16494845360824742,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.1265794187784195,
+     "error_ci95": [
+      0.6292537905732669,
+      0.7230956084675009
+     ],
+     "coverage_ci95_by_article": [
+      0.1661761501185286,
+      0.23790925340871297
+     ],
+     "calibration_coverage": 0.2,
+     "calibration_error": 0.525
+    },
+    "0.5": {
+     "n": 2000,
+     "answered": 1000,
+     "wrong": 652,
+     "coverage": 0.5,
+     "selective_error": 0.652,
+     "noans_total": 970,
+     "noans_abstained": 551,
+     "noans_abstention_rate": 0.568041237113402,
+     "noans_wrong_answer_rate": 0.43195876288659796,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.005262275226414204,
+     "error_ci95": [
+      0.6215630555184662,
+      0.681538785852142
+     ],
+     "coverage_ci95_by_article": [
+      0.4509259092458338,
+      0.5508397885139283
+     ],
+     "calibration_coverage": 0.5,
+     "calibration_error": 0.53
+    }
+   },
+   "aurc": {
+    "aurc": 0.6066902251632941,
+    "max_coverage": 0.9245,
+    "aurc_ci95": [
+     0.571519996076493,
+     0.6401708991661154
+    ]
+   }
+  },
+  {
+   "name": "G2-V4b",
+   "label": "in-domain upper bound: V4b was trained on SQuAD 2.0 (ADR-0012)",
+   "fixed_coverage": {
+    "0.1": {
+     "n": 2000,
+     "answered": 200,
+     "wrong": 66,
+     "coverage": 0.1,
+     "selective_error": 0.33,
+     "noans_total": 970,
+     "noans_abstained": 964,
+     "noans_abstention_rate": 0.9938144329896907,
+     "noans_wrong_answer_rate": 0.006185567010309278,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.9999800009431405,
+     "error_ci95": [
+      0.2652982034725618,
+      0.39982926033305477
+     ],
+     "coverage_ci95_by_article": [
+      0.07602329257174568,
+      0.12323888413069499
+     ],
+     "calibration_coverage": 0.1,
+     "calibration_error": 0.125
+    },
+    "0.2": {
+     "n": 2000,
+     "answered": 400,
+     "wrong": 151,
+     "coverage": 0.2,
+     "selective_error": 0.3775,
+     "noans_total": 970,
+     "noans_abstained": 947,
+     "noans_abstention_rate": 0.9762886597938144,
+     "noans_wrong_answer_rate": 0.023711340206185566,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.9998842414172874,
+     "error_ci95": [
+      0.3298053686716761,
+      0.4270217138605766
+     ],
+     "coverage_ci95_by_article": [
+      0.16091112182628625,
+      0.2356029104816987
+     ],
+     "calibration_coverage": 0.2,
+     "calibration_error": 0.18
+    },
+    "0.5": {
+     "n": 2000,
+     "answered": 1000,
+     "wrong": 477,
+     "coverage": 0.5,
+     "selective_error": 0.477,
+     "noans_total": 970,
+     "noans_abstained": 812,
+     "noans_abstention_rate": 0.8371134020618557,
+     "noans_wrong_answer_rate": 0.16288659793814433,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.942138098733647,
+     "error_ci95": [
+      0.44564978031646174,
+      0.5084859896841311
+     ],
+     "coverage_ci95_by_article": [
+      0.45494182469644995,
+      0.544427895814216
+     ],
+     "calibration_coverage": 0.5,
+     "calibration_error": 0.296
+    }
+   },
+   "aurc": {
+    "aurc": 0.4331821193670638,
+    "max_coverage": 0.9245,
+    "aurc_ci95": [
+     0.39820961706885505,
+     0.4694252762714677
+    ]
+   }
+  },
+  {
+   "name": "G3:V4a*V3",
+   "label": "chosen by the final tie-break of the G3 rule, not on merit (ADR-0013)",
+   "fixed_coverage": {
+    "0.1": {
+     "n": 2000,
+     "answered": 200,
+     "wrong": 126,
+     "coverage": 0.1,
+     "selective_error": 0.63,
+     "noans_total": 970,
+     "noans_abstained": 890,
+     "noans_abstention_rate": 0.9175257731958762,
+     "noans_wrong_answer_rate": 0.08247422680412371,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.47666241732232706,
+     "error_ci95": [
+      0.5590535152152594,
+      0.6970301757287629
+     ],
+     "coverage_ci95_by_article": [
+      0.07845960279772009,
+      0.12363951395139512
+     ],
+     "calibration_coverage": 0.1,
+     "calibration_error": 0.505
+    },
+    "0.2": {
+     "n": 2000,
+     "answered": 400,
+     "wrong": 270,
+     "coverage": 0.2,
+     "selective_error": 0.675,
+     "noans_total": 970,
+     "noans_abstained": 815,
+     "noans_abstention_rate": 0.8402061855670103,
+     "noans_wrong_answer_rate": 0.15979381443298968,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.09023764599340171,
+     "error_ci95": [
+      0.6266808578304117,
+      0.720706050702826
+     ],
+     "coverage_ci95_by_article": [
+      0.16634355915432672,
+      0.23781035489995614
+     ],
+     "calibration_coverage": 0.2,
+     "calibration_error": 0.5225
+    },
+    "0.5": {
+     "n": 2000,
+     "answered": 1000,
+     "wrong": 659,
+     "coverage": 0.5,
+     "selective_error": 0.659,
+     "noans_total": 970,
+     "noans_abstained": 549,
+     "noans_abstention_rate": 0.565979381443299,
+     "noans_wrong_answer_rate": 0.43402061855670104,
+     "generation_failures": 0,
+     "absence_only_drafts": 17,
+     "threshold": 0.004107728637497324,
+     "error_ci95": [
+      0.6286839339263411,
+      0.6883764471521683
+     ],
+     "coverage_ci95_by_article": [
+      0.44851505395726177,
+      0.5546837532411913
+     ],
+     "calibration_coverage": 0.5,
+     "calibration_error": 0.535
+    }
+   },
+   "aurc": {
+    "aurc": 0.61100812746689,
+    "max_coverage": 0.9245,
+    "aurc_ci95": [
+     0.5740372471660331,
+     0.646153272195891
+    ]
+   }
+  }
+ ],
+ "provenance": {
+  "commit": "4c47856338e2365be29d3ab165999e9a270acae5",
+  "tree_dirty": false,
+  "created_utc": "2026-11-27T11:17:19+00:00",
+  "python": "3.12.13",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "split": "calibration"
+ }
+}

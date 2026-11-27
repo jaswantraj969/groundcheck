@@ -105,3 +105,17 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
 - ADR-0013 (last design change): none of the three 7B candidates fits 100% in VRAM (0.8151,
   0.8734, 0.8898), so there is no G-large and V5 was not computed. The 3B v2 results are final.
   Report: docs/progress/reports/phase-6-final-iteration.md. Next: final test protocol and G1.
+
+## 2026-11-27 — final test protocol frozen; test-read script rehearsed; stopped at G1
+
+- Three unused 7B models deleted from Ollama (owner approval, ec05100).
+- docs/evaluation/final-test-protocol.md and evals/frozen/final_thresholds.json committed in
+  977bdfd (2026-11-27T16:02:23+05:00) before any test-split access.
+- Test-read pipeline: evals/runners/final_test_eval.py, evals/runners/final_integrity.py,
+  orchestrator plans final-test and dryrun-final-test, scripts/run_final_test.ps1.
+- Rehearsal on calibration only: exit 0, INTEGRITY=PASS
+  (docs/progress/logs/run-dryrun-final-test-20261127T111339Z.log,
+  docs/progress/logs/dryrun-integrity-calibration.txt); every calibration fixed-coverage point
+  reproduces the frozen calibration coverage and error. Without GROUNDCHECK_FINAL_TEST_READ=1 the
+  test split is refused (StageError). No test stage file exists.
+- Report: docs/progress/reports/phase-8-g1-ready.md. STOPPED at owner gate G1.
