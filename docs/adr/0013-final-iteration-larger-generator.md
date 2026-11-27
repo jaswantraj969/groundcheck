@@ -82,3 +82,21 @@ Long runs (generation, verifiers) go through the standalone script with timeouts
 throughput. The report gives the frontier for the 3B generator and G-large side by side, with
 exact intervals, the thresholds per alpha, the G3 and G3-deployable choices, and whether any system
 reaches 0.20, 0.10 or 0.05. Then the project stops.
+
+## Outcome (2026-11-27)
+
+The selection rule ran on all three candidates (docs/progress/logs/glarge-selection.log,
+evals/results/dev/glarge_choice.json). Loaded with the GENCFG-3 options (num_ctx 4096), none is
+fully in VRAM on the RTX 3050 6 GB (Ollama reports 4.6 GiB available to a model):
+
+| Candidate | Size with context (bytes) | In VRAM (bytes) | Fraction |
+|---|---|---|---|
+| qwen2.5:7b-instruct-q4_K_M | 5152041860 | 4199263764 | 0.8151 |
+| qwen2.5:7b-instruct-q4_0 | 4897332263 | 4277539962 | 0.8734 |
+| mistral:7b-instruct-v0.3-q4_0 | 4825190233 | 4293310545 | 0.8898 |
+
+Under the rule, there is no G-large and the iteration ends. No G-large answers were generated, so
+V5 (defined for G-large only) and the G-large rescoring were not computed. The reader stage holds
+its first 50 rows (consistency with V4b 50/50); it is not used in any result. The 3B results
+(evals/results/calibration_squad_v2.json) are the final calibration results. As decided, the next
+step is the final test protocol and gate G1, with no further design changes.
