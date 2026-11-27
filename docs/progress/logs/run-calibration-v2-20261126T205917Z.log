@@ -1,0 +1,130 @@
+2026-11-26T20:59:17+00:00 RUN calibration-v2 log=C:\Users\jknm6\Desktop\GroundCheck\docs\progress\logs\run-calibration-v2-20261126T205917Z.log total timeout 6.0 h
+2026-11-26T20:59:17+00:00 keep-awake on
+2026-11-26T20:59:17+00:00 PREFLIGHT commit=1ec563b0e72235abb6098a8604f409e68f7fb8b0 free_gib=7.789 power=ac
+2026-11-26T20:59:17+00:00 PREFLIGHT OK
+2026-11-26T20:59:17+00:00 RAM GATE before verifiers: free 7.778 GiB (minimum 2.0)
+2026-11-26T20:59:17+00:00 STEP START verify-squad-cal-V1: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_verify --split calibration --n 2000 --verifier V1 (timeout 11 min)
+2026-11-26T21:00:17+00:00 HEARTBEAT step=verify-squad-cal-V1 free_gib=7.271 power=ac
+{"load_seconds": 1.11, "memory": {"peak_process_rss_gib": 0.623, "peak_runner_rss_gib": 0.0, "lowest_free_gib": 7.144, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 2000, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\calibration\verify_V1.jsonl sha256=0cc3a2520db01b7f1db9ecd2b91591f27fb7450f54ce2ae6a1858c549d37b347 claims=2169 seconds_total=95.50
+2026-11-26T21:01:05+00:00 STEP END verify-squad-cal-V1: exit 0 in 1.8 min
+2026-11-26T21:01:05+00:00 STEP START verify-squad-cal-V2: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_verify --split calibration --n 2000 --verifier V2 (timeout 41 min)
+2026-11-26T21:01:17+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=6.882 power=ac
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (650 > 512). Running this sequence through the model will result in indexing errors
+2026-11-26T21:02:17+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=6.951 power=ac
+2026-11-26T21:03:17+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=7.013 power=ac
+2026-11-26T21:04:17+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=7.084 power=ac
+2026-11-26T21:05:17+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=7.112 power=ac
+2026-11-26T21:06:17+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=7.045 power=ac
+2026-11-26T21:07:17+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=7.071 power=ac
+2026-11-26T21:08:17+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=7.061 power=ac
+2026-11-26T21:09:17+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=7.191 power=ac
+2026-11-26T21:10:17+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=7.175 power=ac
+2026-11-26T21:11:17+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=7.032 power=ac
+2026-11-26T21:12:17+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=7.075 power=ac
+2026-11-26T21:13:17+00:00 HEARTBEAT step=verify-squad-cal-V2 free_gib=7.131 power=ac
+{"load_seconds": 6.82, "memory": {"peak_process_rss_gib": 1.014, "peak_runner_rss_gib": 0.0, "lowest_free_gib": 6.844, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 2000, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\calibration\verify_V2.jsonl sha256=2010a8261ef4509b491d1feaf4456e5e5c0cc8d00b33c5d65cb152656d6e7785 claims=2169 seconds_total=738.25
+2026-11-26T21:13:48+00:00 STEP END verify-squad-cal-V2: exit 0 in 12.7 min
+2026-11-26T21:13:48+00:00 STEP START verify-squad-cal-V3-17m: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_verify --split calibration --n 2000 --verifier V3-17m (timeout 10 min)
+
+Loading weights:   0%|          | 0/48 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 48/48 [00:00<00:00, 2189.28it/s]
+2026-11-26T21:14:17+00:00 HEARTBEAT step=verify-squad-cal-V3-17m free_gib=7.500 power=ac
+2026-11-26T21:15:17+00:00 HEARTBEAT step=verify-squad-cal-V3-17m free_gib=7.474 power=ac
+{"load_seconds": 8.95, "memory": {"peak_process_rss_gib": 0.511, "peak_runner_rss_gib": 0.0, "lowest_free_gib": 7.457, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 2000, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\calibration\verify_V3-17m.jsonl sha256=ce1a96e684000c0e139355c58dcdd4b25a773b0d5b9de9b16586dc1ee756690b claims=2169 seconds_total=99.84
+2026-11-26T21:15:48+00:00 STEP END verify-squad-cal-V3-17m: exit 0 in 2.0 min
+2026-11-26T21:15:48+00:00 STEP START verify-squad-cal-V4a: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_verify --split calibration --n 2000 --verifier V4a (timeout 15 min)
+2026-11-26T21:16:17+00:00 HEARTBEAT step=verify-squad-cal-V4a free_gib=7.062 power=ac
+2026-11-26T21:17:17+00:00 HEARTBEAT step=verify-squad-cal-V4a free_gib=7.063 power=ac
+2026-11-26T21:18:17+00:00 HEARTBEAT step=verify-squad-cal-V4a free_gib=7.059 power=ac
+2026-11-26T21:19:17+00:00 HEARTBEAT step=verify-squad-cal-V4a free_gib=7.028 power=ac
+2026-11-26T21:20:17+00:00 HEARTBEAT step=verify-squad-cal-V4a free_gib=7.020 power=ac
+{"load_seconds": 2.21, "memory": {"peak_process_rss_gib": 1.005, "peak_runner_rss_gib": 0.0, "lowest_free_gib": 6.938, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 1950, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\calibration\verify_V4a.jsonl sha256=9dc3271607f21aeba595bbc370d5547e4734b33af99d99755c40c9210e742291 claims=2169 seconds_total=282.46
+2026-11-26T21:20:53+00:00 STEP END verify-squad-cal-V4a: exit 0 in 5.1 min
+2026-11-26T21:20:53+00:00 STEP START verify-squad-cal-V4b: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_verify --split calibration --n 2000 --verifier V4b (timeout 92 min)
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   6%|▌         | 11/199 [00:00<00:01, 107.72it/s]
+Loading weights:  11%|█         | 22/199 [00:00<00:01, 90.48it/s] 
+Loading weights:  20%|█▉        | 39/199 [00:00<00:01, 117.88it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 484.14it/s]
+2026-11-26T21:21:17+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=6.995 power=ac
+2026-11-26T21:22:17+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=6.995 power=ac
+2026-11-26T21:23:17+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=6.979 power=ac
+2026-11-26T21:24:17+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.042 power=ac
+2026-11-26T21:25:17+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=6.988 power=ac
+2026-11-26T21:26:17+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=6.983 power=ac
+2026-11-26T21:27:17+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=6.982 power=ac
+2026-11-26T21:28:17+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.006 power=ac
+2026-11-26T21:29:17+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.011 power=ac
+2026-11-26T21:30:17+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=6.862 power=ac
+2026-11-26T21:31:17+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=6.749 power=ac
+2026-11-26T21:32:17+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.254 power=ac
+2026-11-26T21:33:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.155 power=ac
+2026-11-26T21:34:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.164 power=ac
+2026-11-26T21:35:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.184 power=ac
+2026-11-26T21:36:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.118 power=ac
+2026-11-26T21:37:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.188 power=ac
+2026-11-26T21:38:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.218 power=ac
+2026-11-26T21:39:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.224 power=ac
+2026-11-26T21:40:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.217 power=ac
+2026-11-26T21:41:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.129 power=ac
+2026-11-26T21:42:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.202 power=ac
+2026-11-26T21:43:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.258 power=ac
+2026-11-26T21:44:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.236 power=ac
+2026-11-26T21:45:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.242 power=ac
+2026-11-26T21:46:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.210 power=ac
+2026-11-26T21:47:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.273 power=ac
+2026-11-26T21:48:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.284 power=ac
+2026-11-26T21:49:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.268 power=ac
+2026-11-26T21:50:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.285 power=ac
+2026-11-26T21:51:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.169 power=ac
+2026-11-26T21:52:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.280 power=ac
+2026-11-26T21:53:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.284 power=ac
+2026-11-26T21:54:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.281 power=ac
+2026-11-26T21:55:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.272 power=ac
+2026-11-26T21:56:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.092 power=ac
+2026-11-26T21:57:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.201 power=ac
+2026-11-26T21:58:18+00:00 HEARTBEAT step=verify-squad-cal-V4b free_gib=7.265 power=ac
+{"load_seconds": 10.13, "memory": {"peak_process_rss_gib": 1.033, "peak_runner_rss_gib": 0.0, "lowest_free_gib": 6.528, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 1950, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\calibration\verify_V4b.jsonl sha256=0e5e0abbcfffc73cef8943ef5be360d788609360497e2e1fb2cacc3499aa98e8 claims=2169 seconds_total=2285.40
+2026-11-26T21:58:26+00:00 STEP END verify-squad-cal-V4b: exit 0 in 37.5 min
+2026-11-26T21:58:26+00:00 STEP START calibrate-squad-v2: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.calibrate_squad_v2 --n 2000 --v3 V3-17m (timeout 30 min)
+G0: coverage=0.9245 error=0.5489453758788534
+G1 a=0.05: t=inf cov=0.0000; a=0.1: t=inf cov=0.0000; a=0.2: t=inf cov=0.0000
+G2-V1 a=0.05: t=inf cov=0.0000; a=0.1: t=inf cov=0.0000; a=0.2: t=inf cov=0.0000
+G2-V2 a=0.05: t=inf cov=0.0000; a=0.1: t=inf cov=0.0000; a=0.2: t=inf cov=0.0000
+G2-V3-17m a=0.05: t=inf cov=0.0000; a=0.1: t=inf cov=0.0000; a=0.2: t=inf cov=0.0000
+G2-V4a a=0.05: t=inf cov=0.0000; a=0.1: t=inf cov=0.0000; a=0.2: t=inf cov=0.0000
+G2-V4b a=0.05: t=inf cov=0.0000; a=0.1: t=inf cov=0.0000; a=0.2: t=0.9999939917107799 cov=0.0500
+G3v2:V4a*V3 a=0.05: t=inf cov=0.0000; a=0.1: t=inf cov=0.0000; a=0.2: t=inf cov=0.0000
+G3v2:min(V4a,V3) a=0.05: t=inf cov=0.0000; a=0.1: t=inf cov=0.0000; a=0.2: t=inf cov=0.0000
+G3v2:V4a*V2 a=0.05: t=inf cov=0.0000; a=0.1: t=inf cov=0.0000; a=0.2: t=inf cov=0.0000
+G3v2:min(V4a,V2) a=0.05: t=inf cov=0.0000; a=0.1: t=inf cov=0.0000; a=0.2: t=inf cov=0.0000
+G3v2:V4b*V3 a=0.05: t=inf cov=0.0000; a=0.1: t=inf cov=0.0000; a=0.2: t=inf cov=0.0000
+G3v2:min(V4b,V3) a=0.05: t=inf cov=0.0000; a=0.1: t=inf cov=0.0000; a=0.2: t=inf cov=0.0000
+G3v2:V4b*V2 a=0.05: t=inf cov=0.0000; a=0.1: t=inf cov=0.0000; a=0.2: t=inf cov=0.0000
+G3v2:min(V4b,V2) a=0.05: t=inf cov=0.0000; a=0.1: t=inf cov=0.0000; a=0.2: t=inf cov=0.0000
+G3 choice: G3v2:V4a*V3 (uses V4b: False); G3-deployable: G3v2:V4a*V3
+systems with coverage > 0 per alpha: {"0.05": [], "0.1": [], "0.2": ["G2-V4b"]}
+2026-11-26T21:59:15+00:00 STEP END calibrate-squad-v2: exit 0 in 0.8 min
+2026-11-26T21:59:15+00:00 STEP START check-inputs: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.check_inputs (timeout 10 min)
+calibration/retrieval: 2000/2000 rows, sealed=True; retrieval_version {'1': 2000} -> OK
+calibration/generation_gpu: 2000/2000 rows, sealed=True; settings GENCFG-3 for all rows (1914 carried over with a byte-identical request) -> OK
+calibration/verify_V1: 2000/2000 rows, sealed=True; verifier ('V1-nli-deberta-v3-xsmall', '2') -> OK
+calibration/verify_V2: 2000/2000 rows, sealed=True; verifier ('V2-hhem-2.1-open', '1') -> OK
+calibration/verify_V3-17m: 2000/2000 rows, sealed=True; verifier ('V3-tinylettuce-ettin-17m-en', '1') -> OK
+calibration/verify_V4a: 2000/2000 rows, sealed=True; verifier ('V4a-qnli-deberta-v3-small', '1') -> OK
+calibration/verify_V4b: 2000/2000 rows, sealed=True; verifier ('V4b-roberta-base-squad2-noanswer', '1') -> OK
+ragtruth-cal/verify_V1: 225/225 rows, sealed=True; verifier ('V1-nli-deberta-v3-xsmall', '2'); rows copied from the full-set file: 0 -> OK
+ragtruth-cal/verify_V2: 225/225 rows, sealed=True; verifier ('V2-hhem-2.1-open', '1'); rows copied from the full-set file: 0 -> OK
+ragtruth-cal/verify_V3-17m: 225/225 rows, sealed=True; verifier ('V3-tinylettuce-ettin-17m-en', '1'); rows copied from the full-set file: 141 -> OK
+ragtruth-cal/verify_V3-32m: 225/225 rows, sealed=True; verifier ('V3-tinylettuce-ettin-32m-en', '1'); rows copied from the full-set file: 0 -> OK
+ragtruth-cal/verify_V3-68m: 225/225 rows, sealed=True; verifier ('V3-tinylettuce-ettin-68m-en', '1'); rows copied from the full-set file: 0 -> OK
+V3 size used for SQuAD: V3-17m (evals/results/v3_choice.json)
+INPUT_CHECK_FAILURES=0
+2026-11-26T21:59:15+00:00 STEP END check-inputs: exit 0 in 0.0 min
+2026-11-26T21:59:15+00:00 RUN calibration-v2 FINISHED OK

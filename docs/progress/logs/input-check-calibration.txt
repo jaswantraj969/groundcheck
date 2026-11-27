@@ -1,8 +1,10 @@
 calibration/retrieval: 2000/2000 rows, sealed=True; retrieval_version {'1': 2000} -> OK
-calibration/generation_gpu: 2000/2000 rows, sealed=True; settings GENCFG-2 for all rows -> OK
+calibration/generation_gpu: 2000/2000 rows, sealed=True; settings GENCFG-3 for all rows (1914 carried over with a byte-identical request) -> OK
 calibration/verify_V1: 2000/2000 rows, sealed=True; verifier ('V1-nli-deberta-v3-xsmall', '2') -> OK
 calibration/verify_V2: 2000/2000 rows, sealed=True; verifier ('V2-hhem-2.1-open', '1') -> OK
 calibration/verify_V3-17m: 2000/2000 rows, sealed=True; verifier ('V3-tinylettuce-ettin-17m-en', '1') -> OK
+calibration/verify_V4a: 2000/2000 rows, sealed=True; verifier ('V4a-qnli-deberta-v3-small', '1') -> OK
+calibration/verify_V4b: 2000/2000 rows, sealed=True; verifier ('V4b-roberta-base-squad2-noanswer', '1') -> OK
 ragtruth-cal/verify_V1: 225/225 rows, sealed=True; verifier ('V1-nli-deberta-v3-xsmall', '2'); rows copied from the full-set file: 0 -> OK
 ragtruth-cal/verify_V2: 225/225 rows, sealed=True; verifier ('V2-hhem-2.1-open', '1'); rows copied from the full-set file: 0 -> OK
 ragtruth-cal/verify_V3-17m: 225/225 rows, sealed=True; verifier ('V3-tinylettuce-ettin-17m-en', '1'); rows copied from the full-set file: 141 -> OK
