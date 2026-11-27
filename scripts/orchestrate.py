@@ -621,7 +621,12 @@ def main() -> int:
     )
     args = parser.parse_args()
     plan, hours = PLANS[args.plan]
-    run = Run(args.plan, hours, single_log=args.plan == "final-test")
+    check_only = args.dry_run or args.preflight_only
+    if args.plan == "final-test" and check_only:
+        # A check of the final plan reads no test data and must not create a final run log.
+        run = Run("check-final-test", hours)
+    else:
+        run = Run(args.plan, hours, single_log=args.plan == "final-test")
     run.log(f"RUN {args.plan} log={run.log_path} total timeout {hours} h")
     keep_awake = None
     if sys.platform == "win32":
