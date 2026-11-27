@@ -37,3 +37,10 @@ Raw capture: [logs/environment.txt](logs/environment.txt) (regenerate with `bash
 - **`make` is missing.** `bash scripts/tasks.sh <target>` is the Windows equivalent.
 - **Long paths.** `core.longpaths=true` is set for this repository; keep the clone path short
   (for example `C:\src\GroundCheck`).
+
+## Models removed (2026-11-27)
+
+With the owner's approval, the three 7B candidates checked under ADR-0013 were deleted from
+Ollama after none fitted fully in VRAM: qwen2.5:7b-instruct-q4_K_M (845dbda0ea48),
+qwen2.5:7b-instruct-q4_0 (2e92ac0dd3a8), mistral:7b-instruct-v0.3-q4_0 (3944fe81ec14). Their fit
+results stay in docs/progress/logs/glarge-selection.log. llama3.2:3b (a80c4f17acd5) is unchanged.
