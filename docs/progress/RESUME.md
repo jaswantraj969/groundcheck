@@ -4,17 +4,13 @@ Any new session reads this file, then [PROGRESS.md](PROGRESS.md) and [TASKS.md](
 
 | Item | Value |
 |---|---|
-| Current phase | P9 done: final test read (G1) complete, integrity PASS, results written. Next: P7 application |
-| Last verified commit | see `git log -1`; 124 unit + 3 frontend tests pass |
-| Running now | nothing |
-| Next | P7: default policy G1 at the frozen 20% fixed-coverage threshold; UI shows measured test coverage and error |
+| Current phase | P7 done (application). Next: P10 hardening and security review |
+| Last verified commit | see `git log -1`; 131 unit + 13 integration + 5 frontend tests, e2e pass |
+| Running now | compose stack may be up (`bash scripts/tasks.sh stack-down` to stop) |
+| Next | P10: security-review.md, pip-audit, npm audit, gitleaks, tenant leak matrix, injection eval; then P11, P12, STOP at G2 |
 
-P7 requirement (owner, 2026-11-30): the default answer policy is G1 at the frozen 20%
-fixed-coverage threshold (evals/frozen/final_thresholds.json). The UI shows the measured test
-coverage and error for that policy (evals/results/final/test_squad_selective.json), labelled
-"measured on SQuAD 2.0 test; may differ on your documents", and never promises an error rate.
-Optional admin setting: the frozen 10% or 50% point, each with its measured numbers. No
-threshold or rule changes: the test split has been read.
+Owner instructions (2026-12-01): continue P10-P12, report at the end of each phase, stop at G2
+and wait for the private repo URL. Demo credentials are in the local .env (gitignored).
 
 ## Standing rules (short form; the full brief is the owner's prompt)
 

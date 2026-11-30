@@ -130,3 +130,11 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
   verifier-based systems 43.5-56.9% error; V4b (in-domain upper bound) 13.5-13.8% error.
 - README results section, limitations and supervisor report
   (docs/progress/reports/phase-9-test-results.md) written. Next: P7 application.
+
+## 2026-12-01 — P7 application
+
+- Policy G1 at the frozen 20% point (ADR-0014), faithfulness-only claim labels, auth, row-level
+  security, traces, feedback, audit, admin pages, compose stack; Playwright e2e passes
+  (docs/progress/logs/e2e-playwright.txt). Demo corpus: The Twelve-Factor App (ADR-0015).
+- Demo probe: the default point goes on to generate for 1 of 11 covered author-drafted questions
+  (docs/progress/logs/demo-corpus-scores.txt). Report: docs/progress/reports/phase-7-application.md.
