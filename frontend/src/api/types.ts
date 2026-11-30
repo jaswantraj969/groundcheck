@@ -22,6 +22,15 @@ export const SourceSchema = z.object({
 })
 
 export const PointSchema = z.object({
+  // Preformatted by the backend with the same rounding as the results tables.
+  display: z.object({
+    target_coverage: z.string(),
+    test_coverage: z.string(),
+    test_error: z.string(),
+    test_error_ci95: z.string(),
+    calibration_coverage: z.string(),
+    calibration_error: z.string(),
+  }),
   level: z.string(),
   target_coverage: z.number(),
   threshold: z.number(),

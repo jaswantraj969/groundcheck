@@ -39,7 +39,20 @@ class OperatingPoint:
         )
 
     def as_dict(self) -> dict[str, Any]:
+        def pct(x: float) -> str:
+            return f"{100 * x:.1f}%"  # same rounding as docs/evaluation/results-tables.md
+
         return {
+            "display": {
+                "target_coverage": pct(float(self.level)),
+                "test_coverage": pct(self.test_coverage),
+                "test_error": pct(self.test_error),
+                "test_error_ci95": (
+                    pct(self.test_error_ci95[0]) + "\N{EN DASH}" + pct(self.test_error_ci95[1])
+                ),
+                "calibration_coverage": pct(self.calibration_coverage),
+                "calibration_error": pct(self.calibration_error),
+            },
             "level": self.level,
             "target_coverage": float(self.level),
             "threshold": self.threshold,

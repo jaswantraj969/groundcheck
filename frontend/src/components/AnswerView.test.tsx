@@ -6,6 +6,14 @@ import { AnswerView } from './AnswerView.tsx'
 import { PolicyBanner } from './PolicyBanner.tsx'
 
 const point: Point = {
+  display: {
+    target_coverage: '20.0%',
+    test_coverage: '24.2%',
+    test_error: '31.8%',
+    test_error_ci95: '27.7%–36.2%',
+    calibration_coverage: '20.0%',
+    calibration_error: '40.2%',
+  },
   level: '0.2',
   target_coverage: 0.2,
   threshold: 6.921546936035156,

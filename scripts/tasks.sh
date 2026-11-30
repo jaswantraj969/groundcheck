@@ -17,10 +17,12 @@ case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) separator=";" ;; esac
 export PYTHONPATH="$root$separator$root/backend/src"
 
 compose=(docker compose -f infra/docker-compose.yml)
+# Variables for the compose file (passwords, ports) come from the root .env when it exists.
+if [ -f .env ]; then compose=(docker compose --env-file .env -f infra/docker-compose.yml); fi
 export GROUNDCHECK_TEST_POSTGRES="${GROUNDCHECK_TEST_POSTGRES:-postgresql+psycopg://groundcheck:groundcheck@127.0.0.1:5433}"
 
 usage() {
-  echo "usage: scripts/tasks.sh <test|test-integration|lint|format|typecheck|ci|db-up|db-down|migrate|models|data|retrieval-eval>"
+  echo "usage: scripts/tasks.sh <test|test-integration|lint|format|typecheck|ci|db-up|db-down|stack-up|stack-down|seed-demo|e2e|migrate|models|data|reproduce|retrieval-eval>"
 }
 
 case "${1:-}" in
@@ -32,7 +34,14 @@ case "${1:-}" in
     (cd backend && ../"$python" -m pytest -q -m integration) ;;
   db-up) "${compose[@]}" up -d --wait postgres redis ;;
   # The whole application in containers (needs .env; see README Quickstart). UI on :8180 (GROUNDCHECK_WEB_PORT).
-  stack-up) "${compose[@]}" --profile app up -d --build --wait api web worker &&     "${compose[@]}" --profile app ps ;;
+  stack-up)
+    [ -f .env ] || { echo "copy .env.example to .env and set its values first"; exit 2; }
+    "${compose[@]}" --profile app up -d --build --wait api web worker || exit $?
+    "${compose[@]}" --profile app ps ;;
+  # Demo workspace, its two users (from .env) and the Twelve-Factor pages; safe to repeat.
+  seed-demo) "${compose[@]}" --profile app run --rm seed ;;
+  # Playwright flow against the running stack, signed in as the demo admin from .env.
+  e2e) (set -a; . ./.env; set +a; cd frontend && npx playwright test) ;;
   stack-down) "${compose[@]}" --profile app down ;;
   db-down) "${compose[@]}" down ;;
   migrate) (cd backend && ../"$python" -m alembic upgrade head) ;;
@@ -41,6 +50,8 @@ case "${1:-}" in
   retrieval-eval) "$python" -m evals.runners.retrieval_squad "${@:2}" ;;
   # All final tables and the application copies, from the committed result files (P9).
   reproduce) "$python" -m evals.runners.results_tables ;;
+  # Every number in README, architecture and portfolio texts traced to a result file (P11).
+  check-numbers) "$python" scripts/check_numbers.py ;;
   lint)
     (cd backend &&
       ../"$python" -m ruff check . ../evals ../scripts --config pyproject.toml &&

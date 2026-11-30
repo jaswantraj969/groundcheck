@@ -1,0 +1,14 @@
+ok   README.md: 170 numbers checked
+ok   docs/architecture.md: 8 numbers checked
+ok   docs/portfolio/case-study.md: 40 numbers checked
+ok   docs/portfolio/summary.md: 11 numbers checked
+ok   docs/portfolio/upwork-entry.md: 14 numbers checked
+ok   docs/portfolio/screenshots/captions.md: 16 numbers checked
+ok   title 65 characters (<= 70)
+ok   title length 65 stated in the entry
+ok   description 490 characters (<= 600)
+ok   description contains the prototype line
+ok   5 skills (exactly 5)
+ok   role is Sole developer
+ok   summary 133 words (<= 150)
+NUMBERS_CHECK=PASS (0 failure(s))

@@ -53,4 +53,9 @@ test('upload, cited answer, abstention', async ({ page }) => {
   await expect(abstention).toContainText('What is the capital of Australia?')
   await expect(abstention.getByRole('status').first()).toContainText('No answer given')
   await expect(abstention.getByRole('status').first()).toContainText('Reason:')
+
+  // Clean up: the demo workspace keeps only the demo corpus.
+  await page.getByRole('button', { name: 'Admin' }).click()
+  await row.getByRole('button', { name: 'Delete' }).click()
+  await expect(row).toHaveCount(0)
 })

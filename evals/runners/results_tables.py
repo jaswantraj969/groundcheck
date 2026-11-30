@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -44,24 +45,39 @@ def to_sections(lines: list[str]) -> list[dict[str, Any]]:
     """Parse the generated Markdown into sections of notes and tables (for the admin page)."""
     sections: list[dict[str, Any]] = [{"title": "", "notes": [], "tables": []}]
     rows: list[list[str]] = []
+    paragraph: list[str] = []
+
+    def plain(text: str) -> str:
+        """Markdown links become their text; code marks are dropped."""
+        return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text).replace("`", "")
 
     def cells(line: str) -> list[str]:
-        return [c.strip() for c in line.strip().strip("|").split("|")]
+        return [plain(c.strip()) for c in line.strip().strip("|").split("|")]
 
     def flush() -> None:
         if rows:
             sections[-1]["tables"].append({"header": rows[0], "rows": rows[2:]})
             rows.clear()
+        if paragraph:
+            sections[-1]["notes"].append(plain(" ".join(paragraph)))
+            paragraph.clear()
 
     for line in lines:
+        text = line.strip()
         if line.startswith("|"):
+            if paragraph:
+                flush()
             rows.append(cells(line))
             continue
-        flush()
-        if line.startswith("## "):
-            sections.append({"title": line[3:], "notes": [], "tables": []})
-        elif line.strip() and not line.startswith("# "):
-            sections[-1]["notes"].append(line.strip())
+        if rows or not text or text.startswith(("- ", "## ", "# ")):
+            flush()
+        if text.startswith("## "):
+            sections.append({"title": text[3:], "notes": [], "tables": []})
+        elif text.startswith("- "):
+            paragraph.append(text)
+            flush()
+        elif text and not text.startswith("# "):
+            paragraph.append(text)
     flush()
     return [s for s in sections if s["title"] or s["notes"] or s["tables"]]
 

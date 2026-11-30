@@ -16,6 +16,53 @@ in source" by a faithfulness checker.
 Source support is not the same as correctness: on SQuAD 2.0 these checks did not predict whether
 an answer was right.
 
+## How it works
+
+Hybrid retrieval (pgvector plus Postgres full-text search, reciprocal rank fusion, a small
+cross-encoder reranker) finds the top 5 passages. If the top passage's rerank score is below the
+workspace's operating-point threshold, GroundCheck abstains without generating. Otherwise a
+local model (llama3.2:3b via Ollama) answers in JSON with a citation per claim; a draft that
+only says the passages do not contain the answer counts as an abstention. Each delivered claim
+is labelled for source support, and every question leaves a trace (steps, timings, RAM,
+decision) for admins. Workspaces are isolated by Postgres row-level security. Diagrams and
+details: [docs/architecture.md](docs/architecture.md); decisions: [docs/adr/](docs/adr/).
+
+## Quickstart
+
+Requirements: Docker Desktop, and [Ollama](https://ollama.com) on the host with the generator
+pulled (`ollama pull llama3.2:3b`). On Windows use Git Bash, and keep the clone path short (see
+Development).
+
+```bash
+cp .env.example .env              # then replace every value marked change-me
+bash scripts/tasks.sh stack-up    # builds the images, downloads the models, migrates the database
+bash scripts/tasks.sh seed-demo   # demo workspace, its admin and member from .env, the demo pages
+```
+
+Open http://127.0.0.1:8180 and sign in with the demo admin or member from `.env`. The demo
+corpus is [The Twelve-Factor App](https://github.com/heroku/12factor) (MIT). Try "What is a
+backing service?" (answered with a citation) and "What is the capital of Australia?"
+(abstains). Note that on these pages the default operating point abstains on most covered
+questions too (1 of 11 author-drafted covered questions goes on to generation;
+[docs/progress/logs/demo-corpus-scores.txt](docs/progress/logs/demo-corpus-scores.txt)); an
+admin can choose the 50% point under Admin, Settings.
+
+End-to-end test (upload, cited answer, abstention) against the running stack:
+`npx --prefix frontend playwright install chromium` once, then `bash scripts/tasks.sh e2e`.
+Stop everything with `bash scripts/tasks.sh stack-down`.
+
+## Security
+
+Row-level security plus tenant checks in every query (cross-tenant leak test: 0 leaks in 304
+attempts, [evals/results/security/tenant_leak.json](evals/results/security/tenant_leak.json));
+Argon2 passwords, hashed session tokens, admin and member roles, rate limits on login and ask;
+uploads checked by size and content; retrieved text treated as data (prompt-injection attacks
+that succeeded: 6 of 20 with no defences, 0 of 20 with the GEN-2 prompt, 0 of 20 with the
+prompt and the injection screen; 20 author-drafted cases,
+[evals/results/security/injection.json](evals/results/security/injection.json)); non-root
+containers; no secrets in the repository. Review with each item marked pass, fixed or risk
+accepted: [docs/security-review.md](docs/security-review.md).
+
 ## Results
 
 Pre-registered protocol: [docs/evaluation/final-test-protocol.md](docs/evaluation/final-test-protocol.md)
@@ -77,9 +124,37 @@ section 5).
 
 ![Coverage-error frontier on SQuAD 2.0 test](evals/results/final/figures/test_frontier.png)
 
-What this does not show: SQuAD questions are easier to retrieve for than real documents, the
-generator is a small 3B model, and only one dataset was used for answer correctness. See
-[docs/limitations.md](docs/limitations.md).
+To regenerate every table and the application's copies from the result files:
+`bash scripts/tasks.sh reproduce`.
+
+## Limitations
+
+The main ones, all recorded with their sources in [docs/limitations.md](docs/limitations.md):
+
+- No error-rate guarantee: no deployable system met the 5%, 10% or 20% targets.
+- One answer-correctness dataset (SQuAD 2.0, whose questions are easier to retrieve for than real
+  documents), one small generator (3B, 4-bit), one hallucination dataset (RAGTruth, 225 test
+  responses).
+- The operating points were calibrated on SQuAD 2.0 and sit high for other documents (see the
+  demo note in Quickstart).
+- Claim labels describe faithfulness to the cited passage, not correctness.
+- The prompt-injection test is small (20 author-drafted cases).
+
+## Data and model licences
+
+Checked from the official sources ([docs/datasets.md](docs/datasets.md),
+[docs/models.md](docs/models.md)). No dataset files or model weights are in this repository;
+scripts download pinned revisions and check their sha256.
+
+| Item | Use | Licence |
+|---|---|---|
+| SQuAD 2.0 dev set | answer/abstain evaluation | CC BY-SA 4.0 |
+| RAGTruth | verifier evaluation | MIT (repository); underlying sources not stated, used for evaluation only |
+| The Twelve-Factor App | demo corpus | MIT |
+| llama3.2:3b | generator | Llama 3.2 Community License ("Built with Llama") |
+| bge-small-en-v1.5, ms-marco-MiniLM-L6-v2 | retrieval, reranking | MIT, Apache 2.0 |
+| nli-deberta-v3-xsmall / -small, roberta-base-squad2 | verifiers V1, V4a, V4b | Apache 2.0, Apache 2.0, CC BY 4.0 |
+| HHEM-2.1-Open, tinylettuce-ettin-17m-en | verifiers V2, V3 (claim labels in the app) | Apache 2.0, MIT |
 
 ## Development
 
@@ -94,10 +169,15 @@ npm --prefix frontend ci
 bash scripts/tasks.sh lint
 bash scripts/tasks.sh typecheck
 bash scripts/tasks.sh test
+bash scripts/tasks.sh db-up              # PostgreSQL with pgvector and Redis on 127.0.0.1
+bash scripts/tasks.sh test-integration   # API, auth, row-level security (no models needed)
 ```
 
 `make <target>` works too where make is installed; it calls the same script.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Third-party notices: [NOTICE](NOTICE).
+
+Built with Llama. Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta
+Platforms, Inc. All Rights Reserved.

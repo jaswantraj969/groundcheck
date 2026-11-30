@@ -36,8 +36,6 @@ function ErrorLine({ error }: { error: string | null }) {
   ) : null
 }
 
-const pct = (x: number) => `${(100 * x).toFixed(1)}%`
-
 function Documents() {
   const [docs, error, reload] = useLoad<DocumentRow[]>(api.documents)
   const [file, setFile] = useState<File | null>(null)
@@ -167,12 +165,12 @@ function Settings() {
                 onChange={() => choose(p.level)}
               />
               <span>
-                <strong>{pct(p.target_coverage)} of calibration questions answered</strong> (threshold{' '}
+                <strong>{p.display.target_coverage} of calibration questions answered</strong> (threshold{' '}
                 {p.threshold.toFixed(4)})
                 <br />
-                SQuAD 2.0 test: {pct(p.test_coverage)} answered, {pct(p.test_error)} of those wrong (95% interval{' '}
-                {pct(p.test_error_ci95[0])}–{pct(p.test_error_ci95[1])}). Calibration: {pct(p.calibration_coverage)}{' '}
-                answered, {pct(p.calibration_error)} wrong.
+                SQuAD 2.0 test: {p.display.test_coverage} answered, {p.display.test_error} of those wrong (95%
+                interval {p.display.test_error_ci95}). Calibration: {p.display.calibration_coverage} answered,{' '}
+                {p.display.calibration_error} wrong.
               </span>
             </label>
           ))}
