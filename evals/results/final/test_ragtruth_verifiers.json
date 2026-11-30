@@ -1,0 +1,430 @@
+{
+ "split": "ragtruth-test",
+ "verifiers": {
+  "V1": {
+   "name": "V1-nli-deberta-v3-xsmall",
+   "version": "2",
+   "responses": 225,
+   "claims": 1515,
+   "overall": {
+    "claim_level": {
+     "n": 1515,
+     "hallucinated": 135,
+     "tp": 131,
+     "fp": 1255,
+     "fn": 4,
+     "precision": 0.09451659451659451,
+     "recall": 0.9703703703703703,
+     "f1": 0.1722550953320184,
+     "roc_auc": 0.5843156199677939,
+     "brier": 0.7390339088152938,
+     "ece": 0.7848691801416837,
+     "threshold": 0.5
+    },
+    "response_level": {
+     "n": 225,
+     "hallucinated": 79,
+     "tp": 79,
+     "fp": 141,
+     "fn": 0,
+     "precision": 0.35909090909090907,
+     "recall": 1.0,
+     "f1": 0.5284280936454849,
+     "roc_auc": 0.6034333275533206,
+     "brier": 0.5925287275534994,
+     "ece": 0.60678663108569,
+     "threshold": 0.5
+    }
+   },
+   "by_task": {
+    "QA": {
+     "claim_level": {
+      "n": 451,
+      "hallucinated": 36,
+      "tp": 35,
+      "fp": 334,
+      "fn": 1,
+      "precision": 0.0948509485094851,
+      "recall": 0.9722222222222222,
+      "f1": 0.1728395061728395,
+      "roc_auc": 0.6470548862115127,
+      "brier": 0.6430937547079509,
+      "ece": 0.7046339299912528,
+      "threshold": 0.5
+     },
+     "response_level": {
+      "n": 75,
+      "hallucinated": 12,
+      "tp": 12,
+      "fp": 58,
+      "fn": 0,
+      "precision": 0.17142857142857143,
+      "recall": 1.0,
+      "f1": 0.2926829268292683,
+      "roc_auc": 0.7447089947089947,
+      "brier": 0.721399705143651,
+      "ece": 0.7515701443110204,
+      "threshold": 0.5
+     }
+    },
+    "Summary": {
+     "claim_level": {
+      "n": 395,
+      "hallucinated": 21,
+      "tp": 21,
+      "fp": 361,
+      "fn": 0,
+      "precision": 0.0549738219895288,
+      "recall": 1.0,
+      "f1": 0.10421836228287841,
+      "roc_auc": 0.5673542144130379,
+      "brier": 0.8060064539744456,
+      "ece": 0.8574444439810335,
+      "threshold": 0.5
+     },
+     "response_level": {
+      "n": 75,
+      "hallucinated": 18,
+      "tp": 18,
+      "fp": 57,
+      "fn": 0,
+      "precision": 0.24,
+      "recall": 1.0,
+      "f1": 0.3870967741935484,
+      "roc_auc": 0.4775828460038986,
+      "brier": 0.7148432834148091,
+      "ece": 0.7309639155236073,
+      "threshold": 0.5
+     }
+    },
+    "Data2txt": {
+     "claim_level": {
+      "n": 669,
+      "hallucinated": 78,
+      "tp": 75,
+      "fp": 560,
+      "fn": 3,
+      "precision": 0.11811023622047244,
+      "recall": 0.9615384615384616,
+      "f1": 0.2103786816269285,
+      "roc_auc": 0.53052193153716,
+      "brier": 0.7641682199730616,
+      "ece": 0.7976531516195261,
+      "threshold": 0.5
+     },
+     "response_level": {
+      "n": 75,
+      "hallucinated": 49,
+      "tp": 49,
+      "fp": 26,
+      "fn": 0,
+      "precision": 0.6533333333333333,
+      "recall": 1.0,
+      "f1": 0.7903225806451613,
+      "roc_auc": 0.46075353218210363,
+      "brier": 0.3413431941020382,
+      "ece": 0.33782583342244227,
+      "threshold": 0.5
+     }
+    }
+   },
+   "cost": {
+    "seconds_per_claim_median": 0.5332,
+    "seconds_per_response_median": 3.034,
+    "power": {
+     "ac": 225,
+     "battery": 0,
+     "unknown": 0
+    },
+    "latency_quotable": true
+   },
+   "stage_file": "evals\\cache\\stages\\ragtruth-test\\verify_V1.jsonl"
+  },
+  "V2": {
+   "name": "V2-hhem-2.1-open",
+   "version": "1",
+   "responses": 225,
+   "claims": 1515,
+   "overall": {
+    "claim_level": {
+     "n": 1515,
+     "hallucinated": 135,
+     "tp": 80,
+     "fp": 266,
+     "fn": 55,
+     "precision": 0.23121387283236994,
+     "recall": 0.5925925925925926,
+     "f1": 0.33264033264033266,
+     "roc_auc": 0.8027267847557703,
+     "brier": 0.1519731941154655,
+     "ece": 0.19119388474852292,
+     "threshold": 0.5
+    },
+    "response_level": {
+     "n": 225,
+     "hallucinated": 79,
+     "tp": 69,
+     "fp": 48,
+     "fn": 10,
+     "precision": 0.5897435897435898,
+     "recall": 0.8734177215189873,
+     "f1": 0.7040816326530613,
+     "roc_auc": 0.8552973816542396,
+     "brier": 0.1893736663386557,
+     "ece": 0.17028588451238144,
+     "threshold": 0.5
+    }
+   },
+   "by_task": {
+    "QA": {
+     "claim_level": {
+      "n": 451,
+      "hallucinated": 36,
+      "tp": 23,
+      "fp": 47,
+      "fn": 13,
+      "precision": 0.32857142857142857,
+      "recall": 0.6388888888888888,
+      "f1": 0.4339622641509434,
+      "roc_auc": 0.8888888888888888,
+      "brier": 0.09728544023431575,
+      "ece": 0.11069980952238248,
+      "threshold": 0.5
+     },
+     "response_level": {
+      "n": 75,
+      "hallucinated": 12,
+      "tp": 12,
+      "fp": 17,
+      "fn": 0,
+      "precision": 0.41379310344827586,
+      "recall": 1.0,
+      "f1": 0.5853658536585366,
+      "roc_auc": 0.9166666666666666,
+      "brier": 0.1504568649655585,
+      "ece": 0.20779440865231055,
+      "threshold": 0.5
+     }
+    },
+    "Summary": {
+     "claim_level": {
+      "n": 395,
+      "hallucinated": 21,
+      "tp": 10,
+      "fp": 24,
+      "fn": 11,
+      "precision": 0.29411764705882354,
+      "recall": 0.47619047619047616,
+      "f1": 0.3636363636363637,
+      "roc_auc": 0.8132161955691367,
+      "brier": 0.0694040225917676,
+      "ece": 0.10497199569510507,
+      "threshold": 0.5
+     },
+     "response_level": {
+      "n": 75,
+      "hallucinated": 18,
+      "tp": 11,
+      "fp": 7,
+      "fn": 7,
+      "precision": 0.6111111111111112,
+      "recall": 0.6111111111111112,
+      "f1": 0.6111111111111112,
+      "roc_auc": 0.8226120857699805,
+      "brier": 0.14331085684251965,
+      "ece": 0.10394775733351706,
+      "threshold": 0.5
+     }
+    },
+    "Data2txt": {
+     "claim_level": {
+      "n": 669,
+      "hallucinated": 78,
+      "tp": 47,
+      "fp": 195,
+      "fn": 31,
+      "precision": 0.19421487603305784,
+      "recall": 0.6025641025641025,
+      "f1": 0.29374999999999996,
+      "roc_auc": 0.71233025293939,
+      "brier": 0.23759202782586789,
+      "ece": 0.29636649177855184,
+      "threshold": 0.5
+     },
+     "response_level": {
+      "n": 75,
+      "hallucinated": 49,
+      "tp": 46,
+      "fp": 24,
+      "fn": 3,
+      "precision": 0.6571428571428571,
+      "recall": 0.9387755102040817,
+      "f1": 0.773109243697479,
+      "roc_auc": 0.6546310832025117,
+      "brier": 0.274353277207889,
+      "ece": 0.2518764041022708,
+      "threshold": 0.5
+     }
+    }
+   },
+   "cost": {
+    "seconds_per_claim_median": 0.9859,
+    "seconds_per_response_median": 6.317,
+    "power": {
+     "ac": 225,
+     "battery": 0,
+     "unknown": 0
+    },
+    "latency_quotable": true
+   },
+   "stage_file": "evals\\cache\\stages\\ragtruth-test\\verify_V2.jsonl"
+  },
+  "V3-17m": {
+   "name": "V3-tinylettuce-ettin-17m-en",
+   "version": "1",
+   "responses": 225,
+   "claims": 1515,
+   "overall": {
+    "claim_level": {
+     "n": 1515,
+     "hallucinated": 135,
+     "tp": 68,
+     "fp": 126,
+     "fn": 67,
+     "precision": 0.35051546391752575,
+     "recall": 0.5037037037037037,
+     "f1": 0.4133738601823708,
+     "roc_auc": 0.8143156199677939,
+     "brier": 0.09260883764094464,
+     "ece": 0.08307606042028008,
+     "threshold": 0.5
+    },
+    "response_level": {
+     "n": 225,
+     "hallucinated": 79,
+     "tp": 58,
+     "fp": 49,
+     "fn": 21,
+     "precision": 0.5420560747663551,
+     "recall": 0.7341772151898734,
+     "f1": 0.6236559139784946,
+     "roc_auc": 0.7683370903415988,
+     "brier": 0.21246784531460353,
+     "ece": 0.1469375723802174,
+     "threshold": 0.5
+    }
+   },
+   "by_task": {
+    "QA": {
+     "claim_level": {
+      "n": 451,
+      "hallucinated": 36,
+      "tp": 20,
+      "fp": 45,
+      "fn": 16,
+      "precision": 0.3076923076923077,
+      "recall": 0.5555555555555556,
+      "f1": 0.396039603960396,
+      "roc_auc": 0.8246318607764391,
+      "brier": 0.09842144159533145,
+      "ece": 0.09471981900154575,
+      "threshold": 0.5
+     },
+     "response_level": {
+      "n": 75,
+      "hallucinated": 12,
+      "tp": 9,
+      "fp": 22,
+      "fn": 3,
+      "precision": 0.2903225806451613,
+      "recall": 0.75,
+      "f1": 0.4186046511627908,
+      "roc_auc": 0.8492063492063492,
+      "brier": 0.22754626960132518,
+      "ece": 0.26721828553980836,
+      "threshold": 0.5
+     }
+    },
+    "Summary": {
+     "claim_level": {
+      "n": 395,
+      "hallucinated": 21,
+      "tp": 5,
+      "fp": 19,
+      "fn": 16,
+      "precision": 0.20833333333333334,
+      "recall": 0.23809523809523808,
+      "f1": 0.22222222222222224,
+      "roc_auc": 0.727782021899669,
+      "brier": 0.0691426836666666,
+      "ece": 0.06437440217744127,
+      "threshold": 0.5
+     },
+     "response_level": {
+      "n": 75,
+      "hallucinated": 18,
+      "tp": 6,
+      "fp": 14,
+      "fn": 12,
+      "precision": 0.3,
+      "recall": 0.3333333333333333,
+      "f1": 0.3157894736842105,
+      "roc_auc": 0.6403508771929824,
+      "brier": 0.23035403864311632,
+      "ece": 0.19555046280225116,
+      "threshold": 0.5
+     }
+    },
+    "Data2txt": {
+     "claim_level": {
+      "n": 669,
+      "hallucinated": 78,
+      "tp": 43,
+      "fp": 62,
+      "fn": 35,
+      "precision": 0.4095238095238095,
+      "recall": 0.5512820512820513,
+      "f1": 0.4699453551912568,
+      "roc_auc": 0.8256974272202698,
+      "brier": 0.10254552887623816,
+      "ece": 0.08626861630334504,
+      "threshold": 0.5
+     },
+     "response_level": {
+      "n": 75,
+      "hallucinated": 49,
+      "tp": 43,
+      "fp": 13,
+      "fn": 6,
+      "precision": 0.7678571428571429,
+      "recall": 0.8775510204081632,
+      "f1": 0.819047619047619,
+      "roc_auc": 0.793563579277865,
+      "brier": 0.17950322769936908,
+      "ece": 0.12314447919527692,
+      "threshold": 0.5
+     }
+    }
+   },
+   "cost": {
+    "seconds_per_claim_median": 0.1033,
+    "seconds_per_response_median": 0.6827,
+    "power": {
+     "ac": 225,
+     "battery": 0,
+     "unknown": 0
+    },
+    "latency_quotable": true
+   },
+   "stage_file": "evals\\cache\\stages\\ragtruth-test\\verify_V3-17m.jsonl"
+  }
+ },
+ "provenance": {
+  "commit": "ddec4cfcb303e84d5fb801eb4b2534df58c5c7c2",
+  "tree_dirty": false,
+  "created_utc": "2026-11-30T18:25:49+00:00",
+  "python": "3.12.13",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "stage_suffix": ""
+ }
+}

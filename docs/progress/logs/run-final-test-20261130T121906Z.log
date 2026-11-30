@@ -1,0 +1,2608 @@
+2026-11-30T12:19:06+00:00 RUN final-test log=C:\Users\jknm6\Desktop\GroundCheck\docs\progress\logs\run-final-test-20261130T121906Z.log total timeout 19.0 h
+2026-11-30T12:19:06+00:00 keep-awake on
+2026-11-30T12:19:06+00:00 PREFLIGHT commit=ddec4cfcb303e84d5fb801eb4b2534df58c5c7c2 free_gib=7.374 power=ac
+2026-11-30T12:19:06+00:00 PREFLIGHT OK
+2026-11-30T12:19:06+00:00 STEP TIMEOUTS (min): retrieve 170, generate 542, verify-V1 11, verify-V2 41, verify-V3-17m 10, verify-V4a 15, verify-V4b 92, ragtruth-V1 34, ragtruth-V2 105, ragtruth-V3-17m 13, ragtruth-metrics 10, evaluate 30, integrity 10
+2026-11-30T12:19:06+00:00 EXPECTED RUN TIME without margin: 8.2 h
+2026-11-30T12:19:06+00:00 STEP START docker-desktop-start: docker desktop start (timeout 10 min)
+✓ Starting Docker Desktop
+2026-11-30T12:19:23+00:00 STEP END docker-desktop-start: exit 0 in 0.3 min
+2026-11-30T12:19:23+00:00 STEP START compose-up: docker compose -f C:\Users\jknm6\Desktop\GroundCheck\infra\docker-compose.yml up -d --wait postgres (timeout 10 min)
+ Container groundcheck-postgres-1 Starting 
+ Container groundcheck-postgres-1 Started 
+ Container groundcheck-postgres-1 Waiting 
+ Container groundcheck-postgres-1 Healthy 
+2026-11-30T12:19:37+00:00 STEP END compose-up: exit 0 in 0.2 min
+2026-11-30T12:19:37+00:00 STEP START migrate: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m alembic -c C:\Users\jknm6\Desktop\GroundCheck\backend\alembic.ini upgrade head (timeout 5 min)
+2026-11-30T12:19:40+00:00 STEP END migrate: exit 0 in 0.1 min
+2026-11-30T12:19:40+00:00 STEP START retrieve-test: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_retrieve --split test --n 2000 (timeout 170 min)
+2026-11-30T12:20:06+00:00 HEARTBEAT step=retrieve-test free_gib=3.575 power=ac
+2026-11-30T12:21:06+00:00 HEARTBEAT step=retrieve-test free_gib=3.364 power=ac
+50/2000
+2026-11-30T12:22:06+00:00 HEARTBEAT step=retrieve-test free_gib=3.354 power=ac
+100/2000
+150/2000
+2026-11-30T12:23:06+00:00 HEARTBEAT step=retrieve-test free_gib=3.705 power=ac
+200/2000
+2026-11-30T12:24:06+00:00 HEARTBEAT step=retrieve-test free_gib=4.201 power=ac
+250/2000
+2026-11-30T12:25:06+00:00 HEARTBEAT step=retrieve-test free_gib=4.220 power=ac
+300/2000
+350/2000
+2026-11-30T12:26:06+00:00 HEARTBEAT step=retrieve-test free_gib=4.242 power=ac
+400/2000
+2026-11-30T12:27:06+00:00 HEARTBEAT step=retrieve-test free_gib=3.900 power=ac
+450/2000
+2026-11-30T12:28:06+00:00 HEARTBEAT step=retrieve-test free_gib=3.714 power=ac
+500/2000
+550/2000
+2026-11-30T12:29:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.352 power=ac
+600/2000
+650/2000
+2026-11-30T12:30:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.365 power=ac
+700/2000
+750/2000
+2026-11-30T12:31:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.342 power=ac
+800/2000
+850/2000
+2026-11-30T12:32:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.310 power=ac
+900/2000
+2026-11-30T12:33:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.314 power=ac
+950/2000
+1000/2000
+2026-11-30T12:34:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.403 power=ac
+1050/2000
+2026-11-30T12:35:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.390 power=ac
+1100/2000
+1150/2000
+2026-11-30T12:36:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.468 power=ac
+1200/2000
+2026-11-30T12:37:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.373 power=ac
+1250/2000
+1300/2000
+2026-11-30T12:38:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.448 power=ac
+1350/2000
+2026-11-30T12:39:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.527 power=ac
+1400/2000
+2026-11-30T12:40:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.527 power=ac
+1450/2000
+1500/2000
+2026-11-30T12:41:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.516 power=ac
+1550/2000
+2026-11-30T12:42:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.503 power=ac
+1600/2000
+1650/2000
+2026-11-30T12:43:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.518 power=ac
+1700/2000
+2026-11-30T12:44:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.516 power=ac
+1750/2000
+1800/2000
+2026-11-30T12:45:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.510 power=ac
+1850/2000
+2026-11-30T12:46:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.511 power=ac
+1900/2000
+2026-11-30T12:47:06+00:00 HEARTBEAT step=retrieve-test free_gib=5.440 power=ac
+1950/2000
+2000/2000
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\test\retrieval.jsonl (2000 rows) sha256=14367cdcc3f1f0650e53d61394bf74f1a5b5a9fbcb1a1e7094282b4faa6519ff
+2026-11-30T12:47:55+00:00 STEP END retrieve-test: exit 0 in 28.3 min
+2026-11-30T12:47:55+00:00 STEP START compose-stop: docker compose -f C:\Users\jknm6\Desktop\GroundCheck\infra\docker-compose.yml stop (timeout 5 min)
+ Container groundcheck-redis-1 Stopping 
+ Container groundcheck-postgres-1 Stopping 
+ Container groundcheck-redis-1 Stopped 
+ Container groundcheck-postgres-1 Stopped 
+2026-11-30T12:47:56+00:00 STEP END compose-stop: exit 0 in 0.0 min
+2026-11-30T12:47:56+00:00 STEP START docker-desktop-stop: docker desktop stop (timeout 5 min)
+✓ Stopping Docker Desktop
+2026-11-30T12:48:06+00:00 HEARTBEAT step=docker-desktop-stop free_gib=6.752 power=ac
+2026-11-30T12:48:14+00:00 STEP END docker-desktop-stop: exit 0 in 0.3 min
+2026-11-30T12:49:03+00:00 WSL VM released (vmmem 0.000 GiB); free RAM 7.891 GiB
+2026-11-30T12:49:03+00:00 RAM GATE before generate-test: free 7.892 GiB (minimum 2.0)
+2026-11-30T12:49:05+00:00 starting Ollama: C:\Users\jknm6\AppData\Local\Programs\Ollama\ollama app.exe
+2026-11-30T12:49:06+00:00 HEARTBEAT step=docker-desktop-stop free_gib=7.663 power=ac
+2026-11-30T12:49:17+00:00 Ollama up; llama3.2:3b digest matches
+2026-11-30T12:49:17+00:00 llama3.2:3b digest matches the protocol (a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72)
+2026-11-30T12:49:17+00:00 STEP START generate-test: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_generate --split test --n 2000 --mode gpu (timeout 542 min)
+ollama split at start: {'model': 'llama3.2:3b', 'digest': 'a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72', 'size_bytes': 2561000078, 'size_vram_bytes': 2561000078, 'vram_fraction': 1.0, 'context_length': 4096}
+1/2000 1.1s claims=1 valid=True cached=False done=stop
+2/2000 1.2s claims=1 valid=True cached=False done=stop
+3/2000 1.3s claims=1 valid=True cached=False done=stop
+4/2000 1.4s claims=1 valid=True cached=False done=stop
+5/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T12:50:06+00:00 HEARTBEAT step=generate-test free_gib=6.722 power=ac
+6/2000 1.0s claims=1 valid=True cached=False done=stop
+7/2000 1.2s claims=1 valid=True cached=False done=stop
+8/2000 0.8s claims=0 valid=True cached=False done=stop
+9/2000 1.0s claims=1 valid=True cached=False done=stop
+10/2000 2.4s claims=5 valid=True cached=False done=stop
+11/2000 1.1s claims=1 valid=True cached=False done=stop
+12/2000 1.3s claims=1 valid=True cached=False done=stop
+13/2000 1.3s claims=1 valid=True cached=False done=stop
+14/2000 1.0s claims=1 valid=True cached=False done=stop
+15/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T12:51:06+00:00 HEARTBEAT step=generate-test free_gib=6.734 power=ac
+16/2000 1.6s claims=1 valid=True cached=False done=stop
+17/2000 1.2s claims=1 valid=True cached=False done=stop
+18/2000 1.6s claims=1 valid=True cached=False done=stop
+19/2000 1.3s claims=1 valid=True cached=False done=stop
+20/2000 1.1s claims=1 valid=True cached=False done=stop
+21/2000 1.1s claims=1 valid=True cached=False done=stop
+22/2000 1.2s claims=1 valid=True cached=False done=stop
+23/2000 0.8s claims=0 valid=True cached=False done=stop
+24/2000 1.2s claims=1 valid=True cached=False done=stop
+25/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T12:52:06+00:00 HEARTBEAT step=generate-test free_gib=7.040 power=ac
+26/2000 1.3s claims=1 valid=True cached=False done=stop
+27/2000 1.2s claims=1 valid=True cached=False done=stop
+28/2000 1.2s claims=1 valid=True cached=False done=stop
+29/2000 1.0s claims=1 valid=True cached=False done=stop
+30/2000 0.9s claims=1 valid=True cached=False done=stop
+31/2000 1.5s claims=1 valid=True cached=False done=stop
+32/2000 1.1s claims=1 valid=True cached=False done=stop
+33/2000 1.3s claims=1 valid=True cached=False done=stop
+34/2000 1.3s claims=1 valid=True cached=False done=stop
+35/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T12:53:06+00:00 HEARTBEAT step=generate-test free_gib=7.324 power=ac
+36/2000 1.1s claims=1 valid=True cached=False done=stop
+37/2000 1.2s claims=1 valid=True cached=False done=stop
+38/2000 1.6s claims=1 valid=True cached=False done=stop
+39/2000 1.3s claims=1 valid=True cached=False done=stop
+40/2000 1.1s claims=1 valid=True cached=False done=stop
+41/2000 1.5s claims=1 valid=True cached=False done=stop
+42/2000 1.1s claims=1 valid=True cached=False done=stop
+43/2000 1.5s claims=2 valid=True cached=False done=stop
+44/2000 1.0s claims=1 valid=True cached=False done=stop
+45/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T12:54:06+00:00 HEARTBEAT step=generate-test free_gib=7.329 power=ac
+46/2000 1.3s claims=1 valid=True cached=False done=stop
+47/2000 1.0s claims=1 valid=True cached=False done=stop
+48/2000 1.1s claims=1 valid=True cached=False done=stop
+49/2000 1.2s claims=1 valid=True cached=False done=stop
+50/2000 1.2s claims=1 valid=True cached=False done=stop
+51/2000 1.1s claims=1 valid=True cached=False done=stop
+52/2000 1.2s claims=1 valid=True cached=False done=stop
+53/2000 1.1s claims=1 valid=True cached=False done=stop
+54/2000 1.3s claims=1 valid=True cached=False done=stop
+55/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T12:55:06+00:00 HEARTBEAT step=generate-test free_gib=6.916 power=ac
+56/2000 1.1s claims=1 valid=True cached=False done=stop
+57/2000 1.5s claims=1 valid=True cached=False done=stop
+58/2000 1.4s claims=1 valid=True cached=False done=stop
+59/2000 1.2s claims=1 valid=True cached=False done=stop
+60/2000 1.2s claims=1 valid=True cached=False done=stop
+61/2000 1.8s claims=2 valid=True cached=False done=stop
+62/2000 1.4s claims=1 valid=True cached=False done=stop
+63/2000 1.2s claims=1 valid=True cached=False done=stop
+64/2000 1.1s claims=1 valid=True cached=False done=stop
+65/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T12:56:06+00:00 HEARTBEAT step=generate-test free_gib=7.474 power=ac
+66/2000 1.2s claims=1 valid=True cached=False done=stop
+67/2000 0.9s claims=1 valid=True cached=False done=stop
+68/2000 0.9s claims=1 valid=True cached=False done=stop
+69/2000 1.1s claims=1 valid=True cached=False done=stop
+70/2000 1.0s claims=1 valid=True cached=False done=stop
+71/2000 0.9s claims=1 valid=True cached=False done=stop
+72/2000 0.9s claims=1 valid=True cached=False done=stop
+73/2000 1.0s claims=1 valid=True cached=False done=stop
+74/2000 1.1s claims=1 valid=True cached=False done=stop
+75/2000 1.1s claims=1 valid=True cached=False done=stop
+76/2000 0.7s claims=0 valid=True cached=False done=stop
+77/2000 1.0s claims=1 valid=True cached=False done=stop
+78/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T12:57:06+00:00 HEARTBEAT step=generate-test free_gib=7.097 power=ac
+79/2000 0.9s claims=1 valid=True cached=False done=stop
+80/2000 1.0s claims=1 valid=True cached=False done=stop
+81/2000 1.1s claims=1 valid=True cached=False done=stop
+82/2000 1.2s claims=1 valid=True cached=False done=stop
+83/2000 1.3s claims=1 valid=True cached=False done=stop
+84/2000 0.9s claims=1 valid=True cached=False done=stop
+85/2000 0.7s claims=0 valid=True cached=False done=stop
+86/2000 1.3s claims=1 valid=True cached=False done=stop
+87/2000 1.0s claims=1 valid=True cached=False done=stop
+88/2000 1.1s claims=1 valid=True cached=False done=stop
+89/2000 1.9s claims=2 valid=True cached=False done=stop
+90/2000 1.0s claims=1 valid=True cached=False done=stop
+91/2000 0.8s claims=0 valid=True cached=False done=stop
+2026-11-30T12:58:06+00:00 HEARTBEAT step=generate-test free_gib=6.638 power=ac
+92/2000 1.1s claims=1 valid=True cached=False done=stop
+93/2000 1.0s claims=1 valid=True cached=False done=stop
+94/2000 1.1s claims=1 valid=True cached=False done=stop
+95/2000 1.0s claims=1 valid=True cached=False done=stop
+96/2000 1.0s claims=1 valid=True cached=False done=stop
+97/2000 1.3s claims=1 valid=True cached=False done=stop
+98/2000 1.0s claims=1 valid=True cached=False done=stop
+99/2000 1.4s claims=1 valid=True cached=False done=stop
+100/2000 0.9s claims=1 valid=True cached=False done=stop
+101/2000 0.7s claims=0 valid=True cached=False done=stop
+102/2000 1.1s claims=1 valid=True cached=False done=stop
+103/2000 1.0s claims=1 valid=True cached=False done=stop
+104/2000 1.0s claims=1 valid=True cached=False done=stop
+105/2000 1.8s claims=2 valid=True cached=False done=stop
+2026-11-30T12:59:06+00:00 HEARTBEAT step=generate-test free_gib=6.642 power=ac
+106/2000 1.1s claims=1 valid=True cached=False done=stop
+107/2000 1.1s claims=1 valid=True cached=False done=stop
+108/2000 0.9s claims=1 valid=True cached=False done=stop
+109/2000 1.1s claims=1 valid=True cached=False done=stop
+110/2000 1.3s claims=2 valid=True cached=False done=stop
+111/2000 1.0s claims=1 valid=True cached=False done=stop
+112/2000 1.1s claims=1 valid=True cached=False done=stop
+113/2000 1.2s claims=1 valid=True cached=False done=stop
+114/2000 0.9s claims=1 valid=True cached=False done=stop
+115/2000 1.0s claims=1 valid=True cached=False done=stop
+116/2000 1.4s claims=1 valid=True cached=False done=stop
+117/2000 0.8s claims=1 valid=True cached=False done=stop
+118/2000 1.4s claims=1 valid=True cached=False done=stop
+119/2000 1.0s claims=1 valid=True cached=False done=stop
+2026-11-30T13:00:06+00:00 HEARTBEAT step=generate-test free_gib=6.751 power=ac
+120/2000 1.1s claims=1 valid=True cached=False done=stop
+121/2000 1.0s claims=1 valid=True cached=False done=stop
+122/2000 1.0s claims=1 valid=True cached=False done=stop
+123/2000 1.0s claims=1 valid=True cached=False done=stop
+124/2000 1.0s claims=1 valid=True cached=False done=stop
+125/2000 1.0s claims=1 valid=True cached=False done=stop
+126/2000 1.0s claims=1 valid=True cached=False done=stop
+127/2000 1.3s claims=1 valid=True cached=False done=stop
+128/2000 1.0s claims=1 valid=True cached=False done=stop
+129/2000 2.0s claims=3 valid=True cached=False done=stop
+130/2000 1.0s claims=1 valid=True cached=False done=stop
+131/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:01:06+00:00 HEARTBEAT step=generate-test free_gib=6.586 power=ac
+132/2000 2.0s claims=2 valid=True cached=False done=stop
+133/2000 3.0s claims=3 valid=True cached=False done=stop
+134/2000 1.3s claims=1 valid=True cached=False done=stop
+135/2000 3.1s claims=4 valid=True cached=False done=stop
+136/2000 1.2s claims=1 valid=True cached=False done=stop
+137/2000 1.0s claims=1 valid=True cached=False done=stop
+138/2000 1.4s claims=1 valid=True cached=False done=stop
+139/2000 1.1s claims=1 valid=True cached=False done=stop
+140/2000 1.4s claims=1 valid=True cached=False done=stop
+2026-11-30T13:02:06+00:00 HEARTBEAT step=generate-test free_gib=7.355 power=ac
+141/2000 1.3s claims=1 valid=True cached=False done=stop
+142/2000 1.3s claims=1 valid=True cached=False done=stop
+143/2000 1.1s claims=1 valid=True cached=False done=stop
+144/2000 1.2s claims=1 valid=True cached=False done=stop
+145/2000 1.2s claims=1 valid=True cached=False done=stop
+146/2000 1.6s claims=2 valid=True cached=False done=stop
+147/2000 1.1s claims=1 valid=True cached=False done=stop
+148/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:03:06+00:00 HEARTBEAT step=generate-test free_gib=6.666 power=ac
+149/2000 1.4s claims=1 valid=True cached=False done=stop
+150/2000 1.7s claims=1 valid=True cached=False done=stop
+151/2000 1.0s claims=1 valid=True cached=False done=stop
+152/2000 2.0s claims=3 valid=True cached=False done=stop
+153/2000 1.6s claims=2 valid=True cached=False done=stop
+154/2000 1.2s claims=1 valid=True cached=False done=stop
+155/2000 0.9s claims=0 valid=True cached=False done=stop
+156/2000 0.9s claims=0 valid=True cached=False done=stop
+157/2000 1.4s claims=1 valid=True cached=False done=stop
+2026-11-30T13:04:06+00:00 HEARTBEAT step=generate-test free_gib=6.843 power=ac
+158/2000 1.1s claims=1 valid=True cached=False done=stop
+159/2000 1.3s claims=1 valid=True cached=False done=stop
+160/2000 1.2s claims=1 valid=True cached=False done=stop
+161/2000 1.0s claims=1 valid=True cached=False done=stop
+162/2000 1.1s claims=1 valid=True cached=False done=stop
+163/2000 1.1s claims=1 valid=True cached=False done=stop
+164/2000 1.1s claims=1 valid=True cached=False done=stop
+165/2000 1.4s claims=1 valid=True cached=False done=stop
+166/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:05:06+00:00 HEARTBEAT step=generate-test free_gib=6.904 power=ac
+167/2000 1.3s claims=1 valid=True cached=False done=stop
+168/2000 1.1s claims=1 valid=True cached=False done=stop
+169/2000 0.9s claims=0 valid=True cached=False done=stop
+170/2000 1.4s claims=1 valid=True cached=False done=stop
+171/2000 1.2s claims=1 valid=True cached=False done=stop
+172/2000 1.5s claims=1 valid=True cached=False done=stop
+173/2000 1.4s claims=1 valid=True cached=False done=stop
+174/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T13:06:06+00:00 HEARTBEAT step=generate-test free_gib=6.827 power=ac
+175/2000 1.6s claims=1 valid=True cached=False done=stop
+176/2000 1.1s claims=1 valid=True cached=False done=stop
+177/2000 1.1s claims=1 valid=True cached=False done=stop
+178/2000 1.5s claims=1 valid=True cached=False done=stop
+179/2000 5.9s claims=0 valid=False cached=False done=length
+180/2000 1.1s claims=1 valid=True cached=False done=stop
+181/2000 1.2s claims=1 valid=True cached=False done=stop
+182/2000 1.9s claims=1 valid=True cached=False done=stop
+2026-11-30T13:07:06+00:00 HEARTBEAT step=generate-test free_gib=6.827 power=ac
+183/2000 1.0s claims=1 valid=True cached=False done=stop
+184/2000 1.1s claims=1 valid=True cached=False done=stop
+185/2000 1.2s claims=1 valid=True cached=False done=stop
+186/2000 1.5s claims=2 valid=True cached=False done=stop
+187/2000 1.1s claims=1 valid=True cached=False done=stop
+188/2000 1.1s claims=1 valid=True cached=False done=stop
+189/2000 1.3s claims=1 valid=True cached=False done=stop
+190/2000 1.1s claims=1 valid=True cached=False done=stop
+191/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T13:08:06+00:00 HEARTBEAT step=generate-test free_gib=6.847 power=ac
+192/2000 0.8s claims=0 valid=True cached=False done=stop
+193/2000 1.2s claims=1 valid=True cached=False done=stop
+194/2000 1.7s claims=3 valid=True cached=False done=stop
+195/2000 1.3s claims=1 valid=True cached=False done=stop
+196/2000 1.1s claims=1 valid=True cached=False done=stop
+197/2000 1.2s claims=1 valid=True cached=False done=stop
+198/2000 1.4s claims=1 valid=True cached=False done=stop
+199/2000 1.1s claims=1 valid=True cached=False done=stop
+200/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T13:09:06+00:00 HEARTBEAT step=generate-test free_gib=7.431 power=ac
+201/2000 1.0s claims=1 valid=True cached=False done=stop
+202/2000 1.2s claims=1 valid=True cached=False done=stop
+203/2000 1.1s claims=1 valid=True cached=False done=stop
+204/2000 1.2s claims=1 valid=True cached=False done=stop
+205/2000 1.4s claims=1 valid=True cached=False done=stop
+206/2000 1.1s claims=1 valid=True cached=False done=stop
+207/2000 1.0s claims=1 valid=True cached=False done=stop
+208/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:10:06+00:00 HEARTBEAT step=generate-test free_gib=6.859 power=ac
+209/2000 1.2s claims=1 valid=True cached=False done=stop
+210/2000 1.3s claims=1 valid=True cached=False done=stop
+211/2000 1.1s claims=1 valid=True cached=False done=stop
+212/2000 2.7s claims=2 valid=True cached=False done=stop
+213/2000 1.3s claims=1 valid=True cached=False done=stop
+214/2000 1.1s claims=1 valid=True cached=False done=stop
+215/2000 0.8s claims=0 valid=True cached=False done=stop
+216/2000 1.4s claims=1 valid=True cached=False done=stop
+217/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:11:06+00:00 HEARTBEAT step=generate-test free_gib=7.225 power=ac
+218/2000 1.4s claims=1 valid=True cached=False done=stop
+219/2000 1.0s claims=1 valid=True cached=False done=stop
+220/2000 1.0s claims=1 valid=True cached=False done=stop
+221/2000 1.2s claims=1 valid=True cached=False done=stop
+222/2000 1.1s claims=1 valid=True cached=False done=stop
+223/2000 1.3s claims=1 valid=True cached=False done=stop
+224/2000 1.2s claims=1 valid=True cached=False done=stop
+225/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T13:12:06+00:00 HEARTBEAT step=generate-test free_gib=6.852 power=ac
+226/2000 1.5s claims=1 valid=True cached=False done=stop
+227/2000 1.4s claims=1 valid=True cached=False done=stop
+228/2000 1.0s claims=1 valid=True cached=False done=stop
+229/2000 1.1s claims=1 valid=True cached=False done=stop
+230/2000 1.1s claims=1 valid=True cached=False done=stop
+231/2000 0.9s claims=0 valid=True cached=False done=stop
+232/2000 1.3s claims=1 valid=True cached=False done=stop
+233/2000 1.7s claims=3 valid=True cached=False done=stop
+234/2000 1.7s claims=3 valid=True cached=False done=stop
+2026-11-30T13:13:06+00:00 HEARTBEAT step=generate-test free_gib=6.907 power=ac
+235/2000 1.1s claims=1 valid=True cached=False done=stop
+236/2000 1.3s claims=1 valid=True cached=False done=stop
+237/2000 1.1s claims=1 valid=True cached=False done=stop
+238/2000 1.3s claims=1 valid=True cached=False done=stop
+239/2000 1.0s claims=1 valid=True cached=False done=stop
+240/2000 1.1s claims=1 valid=True cached=False done=stop
+241/2000 1.2s claims=1 valid=True cached=False done=stop
+242/2000 0.8s claims=0 valid=True cached=False done=stop
+243/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T13:14:06+00:00 HEARTBEAT step=generate-test free_gib=7.342 power=ac
+244/2000 1.6s claims=1 valid=True cached=False done=stop
+245/2000 1.5s claims=1 valid=True cached=False done=stop
+246/2000 1.0s claims=1 valid=True cached=False done=stop
+247/2000 1.3s claims=1 valid=True cached=False done=stop
+248/2000 2.4s claims=5 valid=True cached=False done=stop
+249/2000 1.1s claims=1 valid=True cached=False done=stop
+250/2000 1.1s claims=1 valid=True cached=False done=stop
+251/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:15:06+00:00 HEARTBEAT step=generate-test free_gib=6.906 power=ac
+252/2000 1.3s claims=1 valid=True cached=False done=stop
+253/2000 1.3s claims=1 valid=True cached=False done=stop
+254/2000 1.1s claims=1 valid=True cached=False done=stop
+255/2000 1.5s claims=1 valid=True cached=False done=stop
+256/2000 0.9s claims=0 valid=True cached=False done=stop
+257/2000 1.2s claims=1 valid=True cached=False done=stop
+258/2000 1.4s claims=1 valid=True cached=False done=stop
+259/2000 1.3s claims=2 valid=True cached=False done=stop
+260/2000 1.0s claims=1 valid=True cached=False done=stop
+261/2000 0.8s claims=0 valid=True cached=False done=stop
+2026-11-30T13:16:06+00:00 HEARTBEAT step=generate-test free_gib=7.539 power=ac
+262/2000 0.7s claims=0 valid=True cached=False done=stop
+263/2000 1.2s claims=1 valid=True cached=False done=stop
+264/2000 1.1s claims=1 valid=True cached=False done=stop
+265/2000 1.3s claims=1 valid=True cached=False done=stop
+266/2000 1.4s claims=1 valid=True cached=False done=stop
+267/2000 2.0s claims=2 valid=True cached=False done=stop
+268/2000 1.4s claims=1 valid=True cached=False done=stop
+269/2000 1.4s claims=1 valid=True cached=False done=stop
+270/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T13:17:06+00:00 HEARTBEAT step=generate-test free_gib=7.428 power=ac
+271/2000 1.2s claims=1 valid=True cached=False done=stop
+272/2000 1.0s claims=1 valid=True cached=False done=stop
+273/2000 1.5s claims=1 valid=True cached=False done=stop
+274/2000 1.1s claims=1 valid=True cached=False done=stop
+275/2000 1.3s claims=1 valid=True cached=False done=stop
+276/2000 1.1s claims=1 valid=True cached=False done=stop
+277/2000 1.0s claims=1 valid=True cached=False done=stop
+278/2000 1.3s claims=1 valid=True cached=False done=stop
+279/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T13:18:06+00:00 HEARTBEAT step=generate-test free_gib=7.497 power=ac
+280/2000 1.2s claims=1 valid=True cached=False done=stop
+281/2000 1.1s claims=1 valid=True cached=False done=stop
+282/2000 1.2s claims=1 valid=True cached=False done=stop
+283/2000 1.1s claims=1 valid=True cached=False done=stop
+284/2000 1.5s claims=2 valid=True cached=False done=stop
+285/2000 1.2s claims=1 valid=True cached=False done=stop
+286/2000 1.3s claims=1 valid=True cached=False done=stop
+287/2000 1.2s claims=1 valid=True cached=False done=stop
+288/2000 0.8s claims=0 valid=True cached=False done=stop
+2026-11-30T13:19:07+00:00 HEARTBEAT step=generate-test free_gib=7.497 power=ac
+289/2000 1.2s claims=1 valid=True cached=False done=stop
+290/2000 1.1s claims=1 valid=True cached=False done=stop
+291/2000 1.4s claims=1 valid=True cached=False done=stop
+292/2000 0.9s claims=0 valid=True cached=False done=stop
+293/2000 1.6s claims=1 valid=True cached=False done=stop
+294/2000 1.3s claims=1 valid=True cached=False done=stop
+295/2000 1.5s claims=1 valid=True cached=False done=stop
+296/2000 1.4s claims=2 valid=True cached=False done=stop
+297/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:20:07+00:00 HEARTBEAT step=generate-test free_gib=7.319 power=ac
+298/2000 1.3s claims=1 valid=True cached=False done=stop
+299/2000 1.5s claims=1 valid=True cached=False done=stop
+300/2000 1.1s claims=1 valid=True cached=False done=stop
+301/2000 1.4s claims=1 valid=True cached=False done=stop
+302/2000 1.2s claims=1 valid=True cached=False done=stop
+303/2000 1.4s claims=1 valid=True cached=False done=stop
+304/2000 1.6s claims=1 valid=True cached=False done=stop
+305/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T13:21:07+00:00 HEARTBEAT step=generate-test free_gib=6.906 power=ac
+306/2000 1.4s claims=1 valid=True cached=False done=stop
+307/2000 1.2s claims=1 valid=True cached=False done=stop
+308/2000 1.2s claims=1 valid=True cached=False done=stop
+309/2000 1.2s claims=1 valid=True cached=False done=stop
+310/2000 1.5s claims=1 valid=True cached=False done=stop
+311/2000 1.7s claims=2 valid=True cached=False done=stop
+312/2000 1.0s claims=1 valid=True cached=False done=stop
+313/2000 0.8s claims=0 valid=True cached=False done=stop
+314/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T13:22:07+00:00 HEARTBEAT step=generate-test free_gib=6.821 power=ac
+315/2000 1.2s claims=1 valid=True cached=False done=stop
+316/2000 1.1s claims=1 valid=True cached=False done=stop
+317/2000 1.0s claims=1 valid=True cached=False done=stop
+318/2000 1.7s claims=1 valid=True cached=False done=stop
+319/2000 1.1s claims=1 valid=True cached=False done=stop
+320/2000 1.1s claims=1 valid=True cached=False done=stop
+321/2000 1.5s claims=1 valid=True cached=False done=stop
+322/2000 1.6s claims=2 valid=True cached=False done=stop
+323/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T13:23:07+00:00 HEARTBEAT step=generate-test free_gib=6.929 power=ac
+324/2000 1.1s claims=1 valid=True cached=False done=stop
+325/2000 1.3s claims=1 valid=True cached=False done=stop
+326/2000 0.9s claims=0 valid=True cached=False done=stop
+327/2000 1.8s claims=1 valid=True cached=False done=stop
+328/2000 1.2s claims=1 valid=True cached=False done=stop
+329/2000 2.9s claims=6 valid=True cached=False done=stop
+330/2000 1.3s claims=1 valid=True cached=False done=stop
+331/2000 2.2s claims=1 valid=True cached=False done=stop
+2026-11-30T13:24:07+00:00 HEARTBEAT step=generate-test free_gib=6.810 power=ac
+332/2000 1.2s claims=1 valid=True cached=False done=stop
+333/2000 1.0s claims=1 valid=True cached=False done=stop
+334/2000 1.0s claims=1 valid=True cached=False done=stop
+335/2000 1.4s claims=1 valid=True cached=False done=stop
+336/2000 1.1s claims=1 valid=True cached=False done=stop
+337/2000 1.0s claims=1 valid=True cached=False done=stop
+338/2000 1.1s claims=1 valid=True cached=False done=stop
+339/2000 1.1s claims=1 valid=True cached=False done=stop
+340/2000 1.1s claims=1 valid=True cached=False done=stop
+341/2000 0.8s claims=0 valid=True cached=False done=stop
+2026-11-30T13:25:07+00:00 HEARTBEAT step=generate-test free_gib=7.331 power=ac
+342/2000 1.4s claims=1 valid=True cached=False done=stop
+343/2000 1.3s claims=1 valid=True cached=False done=stop
+344/2000 1.1s claims=1 valid=True cached=False done=stop
+345/2000 1.1s claims=1 valid=True cached=False done=stop
+346/2000 1.5s claims=1 valid=True cached=False done=stop
+347/2000 1.4s claims=1 valid=True cached=False done=stop
+348/2000 1.0s claims=1 valid=True cached=False done=stop
+349/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:26:07+00:00 HEARTBEAT step=generate-test free_gib=6.848 power=ac
+350/2000 1.4s claims=1 valid=True cached=False done=stop
+351/2000 1.1s claims=1 valid=True cached=False done=stop
+352/2000 1.1s claims=1 valid=True cached=False done=stop
+353/2000 1.2s claims=1 valid=True cached=False done=stop
+354/2000 1.2s claims=1 valid=True cached=False done=stop
+355/2000 1.5s claims=1 valid=True cached=False done=stop
+356/2000 1.8s claims=2 valid=True cached=False done=stop
+357/2000 1.2s claims=1 valid=True cached=False done=stop
+358/2000 1.4s claims=1 valid=True cached=False done=stop
+2026-11-30T13:27:07+00:00 HEARTBEAT step=generate-test free_gib=7.458 power=ac
+359/2000 1.1s claims=1 valid=True cached=False done=stop
+360/2000 1.1s claims=1 valid=True cached=False done=stop
+361/2000 1.7s claims=1 valid=True cached=False done=stop
+362/2000 1.1s claims=1 valid=True cached=False done=stop
+363/2000 1.5s claims=1 valid=True cached=False done=stop
+364/2000 1.2s claims=1 valid=True cached=False done=stop
+365/2000 1.1s claims=1 valid=True cached=False done=stop
+366/2000 1.4s claims=1 valid=True cached=False done=stop
+367/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:28:07+00:00 HEARTBEAT step=generate-test free_gib=7.116 power=ac
+368/2000 1.0s claims=1 valid=True cached=False done=stop
+369/2000 1.6s claims=1 valid=True cached=False done=stop
+370/2000 1.2s claims=1 valid=True cached=False done=stop
+371/2000 1.4s claims=1 valid=True cached=False done=stop
+372/2000 1.2s claims=1 valid=True cached=False done=stop
+373/2000 0.8s claims=0 valid=True cached=False done=stop
+374/2000 0.7s claims=0 valid=True cached=False done=stop
+375/2000 1.6s claims=2 valid=True cached=False done=stop
+2026-11-30T13:29:07+00:00 HEARTBEAT step=generate-test free_gib=6.851 power=ac
+376/2000 1.2s claims=1 valid=True cached=False done=stop
+377/2000 1.1s claims=1 valid=True cached=False done=stop
+378/2000 1.5s claims=1 valid=True cached=False done=stop
+379/2000 1.1s claims=1 valid=True cached=False done=stop
+380/2000 1.2s claims=1 valid=True cached=False done=stop
+381/2000 1.2s claims=1 valid=True cached=False done=stop
+382/2000 1.0s claims=1 valid=True cached=False done=stop
+383/2000 1.4s claims=1 valid=True cached=False done=stop
+384/2000 1.0s claims=1 valid=True cached=False done=stop
+385/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:30:07+00:00 HEARTBEAT step=generate-test free_gib=7.423 power=ac
+386/2000 1.2s claims=1 valid=True cached=False done=stop
+387/2000 1.3s claims=1 valid=True cached=False done=stop
+388/2000 1.4s claims=2 valid=True cached=False done=stop
+389/2000 1.2s claims=1 valid=True cached=False done=stop
+390/2000 1.2s claims=1 valid=True cached=False done=stop
+391/2000 1.2s claims=1 valid=True cached=False done=stop
+392/2000 1.1s claims=1 valid=True cached=False done=stop
+393/2000 1.2s claims=1 valid=True cached=False done=stop
+394/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T13:31:07+00:00 HEARTBEAT step=generate-test free_gib=6.823 power=ac
+395/2000 1.8s claims=2 valid=True cached=False done=stop
+396/2000 1.5s claims=1 valid=True cached=False done=stop
+397/2000 1.2s claims=1 valid=True cached=False done=stop
+398/2000 1.1s claims=1 valid=True cached=False done=stop
+399/2000 1.5s claims=1 valid=True cached=False done=stop
+400/2000 1.2s claims=1 valid=True cached=False done=stop
+401/2000 1.3s claims=1 valid=True cached=False done=stop
+402/2000 1.4s claims=1 valid=True cached=False done=stop
+403/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:32:07+00:00 HEARTBEAT step=generate-test free_gib=7.384 power=ac
+404/2000 1.1s claims=1 valid=True cached=False done=stop
+405/2000 1.3s claims=1 valid=True cached=False done=stop
+406/2000 1.2s claims=1 valid=True cached=False done=stop
+407/2000 1.1s claims=1 valid=True cached=False done=stop
+408/2000 1.2s claims=1 valid=True cached=False done=stop
+409/2000 1.1s claims=1 valid=True cached=False done=stop
+410/2000 0.8s claims=0 valid=True cached=False done=stop
+411/2000 1.0s claims=1 valid=True cached=False done=stop
+2026-11-30T13:33:07+00:00 HEARTBEAT step=generate-test free_gib=6.824 power=ac
+412/2000 1.0s claims=1 valid=True cached=False done=stop
+413/2000 1.0s claims=1 valid=True cached=False done=stop
+414/2000 1.3s claims=1 valid=True cached=False done=stop
+415/2000 0.8s claims=0 valid=True cached=False done=stop
+416/2000 1.3s claims=1 valid=True cached=False done=stop
+417/2000 1.1s claims=1 valid=True cached=False done=stop
+418/2000 1.2s claims=1 valid=True cached=False done=stop
+419/2000 2.3s claims=1 valid=True cached=False done=stop
+420/2000 1.9s claims=1 valid=True cached=False done=stop
+2026-11-30T13:34:07+00:00 HEARTBEAT step=generate-test free_gib=6.822 power=ac
+421/2000 1.2s claims=1 valid=True cached=False done=stop
+422/2000 0.8s claims=0 valid=True cached=False done=stop
+423/2000 1.6s claims=1 valid=True cached=False done=stop
+424/2000 0.8s claims=0 valid=True cached=False done=stop
+425/2000 1.5s claims=1 valid=True cached=False done=stop
+426/2000 3.1s claims=2 valid=True cached=False done=stop
+427/2000 1.3s claims=1 valid=True cached=False done=stop
+428/2000 1.4s claims=1 valid=True cached=False done=stop
+429/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:35:07+00:00 HEARTBEAT step=generate-test free_gib=7.313 power=ac
+430/2000 1.2s claims=1 valid=True cached=False done=stop
+431/2000 1.1s claims=1 valid=True cached=False done=stop
+432/2000 1.1s claims=1 valid=True cached=False done=stop
+433/2000 1.0s claims=1 valid=True cached=False done=stop
+434/2000 1.0s claims=1 valid=True cached=False done=stop
+435/2000 0.8s claims=0 valid=True cached=False done=stop
+436/2000 1.2s claims=1 valid=True cached=False done=stop
+437/2000 5.7s claims=0 valid=False cached=False done=length
+2026-11-30T13:36:07+00:00 HEARTBEAT step=generate-test free_gib=6.829 power=ac
+438/2000 0.8s claims=0 valid=True cached=False done=stop
+439/2000 1.1s claims=1 valid=True cached=False done=stop
+440/2000 1.3s claims=1 valid=True cached=False done=stop
+441/2000 2.9s claims=4 valid=True cached=False done=stop
+442/2000 1.0s claims=0 valid=True cached=False done=stop
+443/2000 1.3s claims=1 valid=True cached=False done=stop
+444/2000 1.5s claims=1 valid=True cached=False done=stop
+445/2000 1.2s claims=1 valid=True cached=False done=stop
+446/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T13:37:07+00:00 HEARTBEAT step=generate-test free_gib=6.819 power=ac
+447/2000 1.2s claims=1 valid=True cached=False done=stop
+448/2000 1.2s claims=1 valid=True cached=False done=stop
+449/2000 1.2s claims=1 valid=True cached=False done=stop
+450/2000 0.7s claims=0 valid=True cached=False done=stop
+451/2000 1.2s claims=1 valid=True cached=False done=stop
+452/2000 1.1s claims=1 valid=True cached=False done=stop
+453/2000 1.2s claims=1 valid=True cached=False done=stop
+454/2000 1.2s claims=1 valid=True cached=False done=stop
+455/2000 1.2s claims=1 valid=True cached=False done=stop
+456/2000 1.4s claims=1 valid=True cached=False done=stop
+2026-11-30T13:38:07+00:00 HEARTBEAT step=generate-test free_gib=7.420 power=ac
+457/2000 1.1s claims=1 valid=True cached=False done=stop
+458/2000 1.5s claims=1 valid=True cached=False done=stop
+459/2000 1.8s claims=2 valid=True cached=False done=stop
+460/2000 1.2s claims=1 valid=True cached=False done=stop
+461/2000 0.9s claims=0 valid=True cached=False done=stop
+462/2000 1.2s claims=1 valid=True cached=False done=stop
+463/2000 0.8s claims=0 valid=True cached=False done=stop
+464/2000 1.4s claims=1 valid=True cached=False done=stop
+465/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T13:39:07+00:00 HEARTBEAT step=generate-test free_gib=7.532 power=ac
+466/2000 1.1s claims=1 valid=True cached=False done=stop
+467/2000 1.2s claims=1 valid=True cached=False done=stop
+468/2000 1.7s claims=1 valid=True cached=False done=stop
+469/2000 0.7s claims=0 valid=True cached=False done=stop
+470/2000 1.1s claims=1 valid=True cached=False done=stop
+471/2000 2.4s claims=3 valid=True cached=False done=stop
+472/2000 0.9s claims=1 valid=True cached=False done=stop
+473/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:40:07+00:00 HEARTBEAT step=generate-test free_gib=6.824 power=ac
+474/2000 1.1s claims=1 valid=True cached=False done=stop
+475/2000 1.5s claims=1 valid=True cached=False done=stop
+476/2000 2.1s claims=2 valid=True cached=False done=stop
+477/2000 1.2s claims=1 valid=True cached=False done=stop
+478/2000 1.2s claims=1 valid=True cached=False done=stop
+479/2000 1.2s claims=1 valid=True cached=False done=stop
+480/2000 1.2s claims=1 valid=True cached=False done=stop
+481/2000 1.3s claims=1 valid=True cached=False done=stop
+482/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:41:07+00:00 HEARTBEAT step=generate-test free_gib=7.368 power=ac
+483/2000 1.2s claims=1 valid=True cached=False done=stop
+484/2000 1.5s claims=2 valid=True cached=False done=stop
+485/2000 1.1s claims=1 valid=True cached=False done=stop
+486/2000 1.5s claims=2 valid=True cached=False done=stop
+487/2000 1.3s claims=1 valid=True cached=False done=stop
+488/2000 1.1s claims=1 valid=True cached=False done=stop
+489/2000 1.5s claims=1 valid=True cached=False done=stop
+490/2000 1.2s claims=1 valid=True cached=False done=stop
+491/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T13:42:07+00:00 HEARTBEAT step=generate-test free_gib=7.521 power=ac
+492/2000 1.1s claims=1 valid=True cached=False done=stop
+493/2000 0.8s claims=0 valid=True cached=False done=stop
+494/2000 0.7s claims=0 valid=True cached=False done=stop
+495/2000 1.1s claims=1 valid=True cached=False done=stop
+496/2000 1.2s claims=1 valid=True cached=False done=stop
+497/2000 1.1s claims=1 valid=True cached=False done=stop
+498/2000 0.9s claims=0 valid=True cached=False done=stop
+499/2000 1.1s claims=1 valid=True cached=False done=stop
+500/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T13:43:07+00:00 HEARTBEAT step=generate-test free_gib=7.388 power=ac
+501/2000 1.2s claims=1 valid=True cached=False done=stop
+502/2000 1.3s claims=1 valid=True cached=False done=stop
+503/2000 1.3s claims=1 valid=True cached=False done=stop
+504/2000 1.2s claims=1 valid=True cached=False done=stop
+505/2000 1.0s claims=1 valid=True cached=False done=stop
+506/2000 1.0s claims=1 valid=True cached=False done=stop
+507/2000 1.3s claims=1 valid=True cached=False done=stop
+508/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:44:07+00:00 HEARTBEAT step=generate-test free_gib=6.818 power=ac
+509/2000 3.5s claims=4 valid=True cached=False done=stop
+510/2000 1.1s claims=1 valid=True cached=False done=stop
+511/2000 0.9s claims=0 valid=True cached=False done=stop
+512/2000 1.1s claims=1 valid=True cached=False done=stop
+513/2000 1.1s claims=1 valid=True cached=False done=stop
+514/2000 0.9s claims=0 valid=True cached=False done=stop
+515/2000 1.2s claims=1 valid=True cached=False done=stop
+516/2000 1.2s claims=1 valid=True cached=False done=stop
+517/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T13:45:07+00:00 HEARTBEAT step=generate-test free_gib=6.840 power=ac
+518/2000 1.1s claims=1 valid=True cached=False done=stop
+519/2000 1.0s claims=1 valid=True cached=False done=stop
+520/2000 1.2s claims=1 valid=True cached=False done=stop
+521/2000 1.2s claims=1 valid=True cached=False done=stop
+522/2000 1.1s claims=1 valid=True cached=False done=stop
+523/2000 1.2s claims=1 valid=True cached=False done=stop
+524/2000 0.8s claims=0 valid=True cached=False done=stop
+525/2000 1.1s claims=1 valid=True cached=False done=stop
+526/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T13:46:07+00:00 HEARTBEAT step=generate-test free_gib=6.811 power=ac
+527/2000 1.1s claims=1 valid=True cached=False done=stop
+528/2000 1.1s claims=1 valid=True cached=False done=stop
+529/2000 1.5s claims=1 valid=True cached=False done=stop
+530/2000 1.5s claims=1 valid=True cached=False done=stop
+531/2000 1.2s claims=1 valid=True cached=False done=stop
+532/2000 1.8s claims=1 valid=True cached=False done=stop
+533/2000 1.6s claims=1 valid=True cached=False done=stop
+534/2000 1.8s claims=1 valid=True cached=False done=stop
+535/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:47:07+00:00 HEARTBEAT step=generate-test free_gib=6.897 power=ac
+536/2000 1.1s claims=1 valid=True cached=False done=stop
+537/2000 1.2s claims=1 valid=True cached=False done=stop
+538/2000 1.0s claims=1 valid=True cached=False done=stop
+539/2000 1.9s claims=1 valid=True cached=False done=stop
+540/2000 1.3s claims=1 valid=True cached=False done=stop
+541/2000 1.3s claims=1 valid=True cached=False done=stop
+542/2000 1.2s claims=1 valid=True cached=False done=stop
+543/2000 1.2s claims=1 valid=True cached=False done=stop
+544/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T13:48:07+00:00 HEARTBEAT step=generate-test free_gib=7.520 power=ac
+545/2000 1.1s claims=1 valid=True cached=False done=stop
+546/2000 1.3s claims=1 valid=True cached=False done=stop
+547/2000 1.4s claims=1 valid=True cached=False done=stop
+548/2000 1.4s claims=1 valid=True cached=False done=stop
+549/2000 1.5s claims=1 valid=True cached=False done=stop
+550/2000 1.1s claims=1 valid=True cached=False done=stop
+551/2000 1.1s claims=1 valid=True cached=False done=stop
+552/2000 1.5s claims=1 valid=True cached=False done=stop
+553/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T13:49:07+00:00 HEARTBEAT step=generate-test free_gib=7.391 power=ac
+554/2000 0.7s claims=0 valid=True cached=False done=stop
+555/2000 1.4s claims=1 valid=True cached=False done=stop
+556/2000 1.5s claims=1 valid=True cached=False done=stop
+557/2000 1.0s claims=1 valid=True cached=False done=stop
+558/2000 1.6s claims=1 valid=True cached=False done=stop
+559/2000 1.1s claims=1 valid=True cached=False done=stop
+560/2000 1.1s claims=1 valid=True cached=False done=stop
+561/2000 0.8s claims=0 valid=True cached=False done=stop
+2026-11-30T13:50:07+00:00 HEARTBEAT step=generate-test free_gib=6.792 power=ac
+562/2000 1.0s claims=1 valid=True cached=False done=stop
+563/2000 1.4s claims=1 valid=True cached=False done=stop
+564/2000 0.7s claims=0 valid=True cached=False done=stop
+565/2000 1.3s claims=1 valid=True cached=False done=stop
+566/2000 1.1s claims=1 valid=True cached=False done=stop
+567/2000 1.4s claims=1 valid=True cached=False done=stop
+568/2000 1.3s claims=1 valid=True cached=False done=stop
+569/2000 1.3s claims=1 valid=True cached=False done=stop
+570/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T13:51:07+00:00 HEARTBEAT step=generate-test free_gib=7.072 power=ac
+571/2000 1.1s claims=1 valid=True cached=False done=stop
+572/2000 3.8s claims=3 valid=True cached=False done=stop
+573/2000 1.0s claims=1 valid=True cached=False done=stop
+574/2000 1.8s claims=2 valid=True cached=False done=stop
+575/2000 1.0s claims=1 valid=True cached=False done=stop
+576/2000 1.1s claims=1 valid=True cached=False done=stop
+577/2000 1.4s claims=1 valid=True cached=False done=stop
+578/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T13:52:07+00:00 HEARTBEAT step=generate-test free_gib=6.809 power=ac
+579/2000 0.8s claims=0 valid=True cached=False done=stop
+580/2000 1.0s claims=1 valid=True cached=False done=stop
+581/2000 1.1s claims=1 valid=True cached=False done=stop
+582/2000 0.9s claims=0 valid=True cached=False done=stop
+583/2000 1.2s claims=1 valid=True cached=False done=stop
+584/2000 1.5s claims=1 valid=True cached=False done=stop
+585/2000 1.2s claims=1 valid=True cached=False done=stop
+586/2000 1.1s claims=1 valid=True cached=False done=stop
+587/2000 1.4s claims=1 valid=True cached=False done=stop
+588/2000 0.8s claims=0 valid=True cached=False done=stop
+2026-11-30T13:53:07+00:00 HEARTBEAT step=generate-test free_gib=7.372 power=ac
+589/2000 1.0s claims=1 valid=True cached=False done=stop
+590/2000 1.2s claims=1 valid=True cached=False done=stop
+591/2000 1.5s claims=1 valid=True cached=False done=stop
+592/2000 1.7s claims=2 valid=True cached=False done=stop
+593/2000 1.9s claims=1 valid=True cached=False done=stop
+594/2000 1.4s claims=1 valid=True cached=False done=stop
+595/2000 0.9s claims=0 valid=True cached=False done=stop
+596/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T13:54:07+00:00 HEARTBEAT step=generate-test free_gib=6.827 power=ac
+597/2000 1.1s claims=1 valid=True cached=False done=stop
+598/2000 1.6s claims=1 valid=True cached=False done=stop
+599/2000 1.2s claims=1 valid=True cached=False done=stop
+600/2000 1.5s claims=1 valid=True cached=False done=stop
+601/2000 1.1s claims=1 valid=True cached=False done=stop
+602/2000 1.1s claims=1 valid=True cached=False done=stop
+603/2000 1.2s claims=1 valid=True cached=False done=stop
+604/2000 1.2s claims=1 valid=True cached=False done=stop
+605/2000 1.8s claims=3 valid=True cached=False done=stop
+2026-11-30T13:55:07+00:00 HEARTBEAT step=generate-test free_gib=7.381 power=ac
+606/2000 1.1s claims=1 valid=True cached=False done=stop
+607/2000 1.2s claims=1 valid=True cached=False done=stop
+608/2000 1.3s claims=1 valid=True cached=False done=stop
+609/2000 1.3s claims=1 valid=True cached=False done=stop
+610/2000 1.0s claims=1 valid=True cached=False done=stop
+611/2000 1.0s claims=1 valid=True cached=False done=stop
+612/2000 1.6s claims=1 valid=True cached=False done=stop
+613/2000 1.0s claims=1 valid=True cached=False done=stop
+614/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T13:56:07+00:00 HEARTBEAT step=generate-test free_gib=7.235 power=ac
+615/2000 1.3s claims=1 valid=True cached=False done=stop
+616/2000 1.2s claims=1 valid=True cached=False done=stop
+617/2000 1.0s claims=1 valid=True cached=False done=stop
+618/2000 1.3s claims=1 valid=True cached=False done=stop
+619/2000 1.5s claims=1 valid=True cached=False done=stop
+620/2000 1.1s claims=1 valid=True cached=False done=stop
+621/2000 1.0s claims=1 valid=True cached=False done=stop
+622/2000 1.3s claims=1 valid=True cached=False done=stop
+623/2000 0.9s claims=1 valid=True cached=False done=stop
+2026-11-30T13:57:07+00:00 HEARTBEAT step=generate-test free_gib=7.210 power=ac
+624/2000 1.2s claims=1 valid=True cached=False done=stop
+625/2000 1.1s claims=1 valid=True cached=False done=stop
+626/2000 0.8s claims=0 valid=True cached=False done=stop
+627/2000 1.1s claims=1 valid=True cached=False done=stop
+628/2000 1.7s claims=2 valid=True cached=False done=stop
+629/2000 1.1s claims=1 valid=True cached=False done=stop
+630/2000 1.2s claims=1 valid=True cached=False done=stop
+631/2000 1.4s claims=1 valid=True cached=False done=stop
+632/2000 0.7s claims=0 valid=True cached=False done=stop
+2026-11-30T13:58:07+00:00 HEARTBEAT step=generate-test free_gib=7.168 power=ac
+633/2000 1.2s claims=1 valid=True cached=False done=stop
+634/2000 1.2s claims=1 valid=True cached=False done=stop
+635/2000 1.0s claims=1 valid=True cached=False done=stop
+636/2000 1.4s claims=1 valid=True cached=False done=stop
+637/2000 1.1s claims=1 valid=True cached=False done=stop
+638/2000 0.7s claims=0 valid=True cached=False done=stop
+639/2000 1.4s claims=1 valid=True cached=False done=stop
+640/2000 1.2s claims=1 valid=True cached=False done=stop
+641/2000 0.9s claims=0 valid=True cached=False done=stop
+2026-11-30T13:59:07+00:00 HEARTBEAT step=generate-test free_gib=7.205 power=ac
+642/2000 1.1s claims=1 valid=True cached=False done=stop
+643/2000 1.6s claims=1 valid=True cached=False done=stop
+644/2000 1.3s claims=1 valid=True cached=False done=stop
+645/2000 1.7s claims=1 valid=True cached=False done=stop
+646/2000 1.4s claims=1 valid=True cached=False done=stop
+647/2000 1.0s claims=1 valid=True cached=False done=stop
+648/2000 2.5s claims=3 valid=True cached=False done=stop
+649/2000 1.6s claims=1 valid=True cached=False done=stop
+650/2000 1.4s claims=1 valid=True cached=False done=stop
+2026-11-30T14:00:07+00:00 HEARTBEAT step=generate-test free_gib=7.370 power=ac
+651/2000 0.9s claims=1 valid=True cached=False done=stop
+652/2000 1.2s claims=1 valid=True cached=False done=stop
+653/2000 1.1s claims=1 valid=True cached=False done=stop
+654/2000 1.7s claims=2 valid=True cached=False done=stop
+655/2000 1.4s claims=1 valid=True cached=False done=stop
+656/2000 1.5s claims=1 valid=True cached=False done=stop
+657/2000 1.1s claims=1 valid=True cached=False done=stop
+658/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T14:01:07+00:00 HEARTBEAT step=generate-test free_gib=6.794 power=ac
+659/2000 1.1s claims=1 valid=True cached=False done=stop
+660/2000 1.4s claims=1 valid=True cached=False done=stop
+661/2000 1.4s claims=2 valid=True cached=False done=stop
+662/2000 1.3s claims=1 valid=True cached=False done=stop
+663/2000 1.0s claims=1 valid=True cached=False done=stop
+664/2000 1.2s claims=1 valid=True cached=False done=stop
+665/2000 1.0s claims=1 valid=True cached=False done=stop
+666/2000 1.0s claims=1 valid=True cached=False done=stop
+667/2000 1.2s claims=1 valid=True cached=False done=stop
+668/2000 1.4s claims=1 valid=True cached=False done=stop
+2026-11-30T14:02:07+00:00 HEARTBEAT step=generate-test free_gib=7.371 power=ac
+669/2000 1.9s claims=2 valid=True cached=False done=stop
+670/2000 1.4s claims=2 valid=True cached=False done=stop
+671/2000 0.8s claims=0 valid=True cached=False done=stop
+672/2000 1.4s claims=1 valid=True cached=False done=stop
+673/2000 2.0s claims=1 valid=True cached=False done=stop
+674/2000 0.9s claims=0 valid=True cached=False done=stop
+675/2000 1.2s claims=1 valid=True cached=False done=stop
+676/2000 1.3s claims=1 valid=True cached=False done=stop
+677/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T14:03:07+00:00 HEARTBEAT step=generate-test free_gib=7.347 power=ac
+678/2000 1.3s claims=1 valid=True cached=False done=stop
+679/2000 1.4s claims=2 valid=True cached=False done=stop
+680/2000 3.5s claims=4 valid=True cached=False done=stop
+681/2000 1.3s claims=1 valid=True cached=False done=stop
+682/2000 1.1s claims=1 valid=True cached=False done=stop
+683/2000 1.2s claims=1 valid=True cached=False done=stop
+684/2000 1.0s claims=1 valid=True cached=False done=stop
+685/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T14:04:07+00:00 HEARTBEAT step=generate-test free_gib=6.792 power=ac
+686/2000 1.6s claims=1 valid=True cached=False done=stop
+687/2000 1.5s claims=1 valid=True cached=False done=stop
+688/2000 1.3s claims=1 valid=True cached=False done=stop
+689/2000 1.3s claims=1 valid=True cached=False done=stop
+690/2000 1.1s claims=1 valid=True cached=False done=stop
+691/2000 1.3s claims=1 valid=True cached=False done=stop
+692/2000 1.2s claims=1 valid=True cached=False done=stop
+693/2000 0.8s claims=0 valid=True cached=False done=stop
+694/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T14:05:07+00:00 HEARTBEAT step=generate-test free_gib=6.774 power=ac
+695/2000 1.0s claims=1 valid=True cached=False done=stop
+696/2000 1.1s claims=1 valid=True cached=False done=stop
+697/2000 0.8s claims=0 valid=True cached=False done=stop
+698/2000 1.1s claims=1 valid=True cached=False done=stop
+699/2000 1.2s claims=1 valid=True cached=False done=stop
+700/2000 1.5s claims=2 valid=True cached=False done=stop
+701/2000 1.2s claims=1 valid=True cached=False done=stop
+702/2000 1.4s claims=1 valid=True cached=False done=stop
+703/2000 1.1s claims=1 valid=True cached=False done=stop
+704/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T14:06:07+00:00 HEARTBEAT step=generate-test free_gib=7.443 power=ac
+705/2000 1.9s claims=2 valid=True cached=False done=stop
+706/2000 1.2s claims=1 valid=True cached=False done=stop
+707/2000 1.0s claims=1 valid=True cached=False done=stop
+708/2000 1.1s claims=1 valid=True cached=False done=stop
+709/2000 1.2s claims=1 valid=True cached=False done=stop
+710/2000 1.2s claims=1 valid=True cached=False done=stop
+711/2000 1.1s claims=1 valid=True cached=False done=stop
+712/2000 0.9s claims=0 valid=True cached=False done=stop
+2026-11-30T14:07:07+00:00 HEARTBEAT step=generate-test free_gib=7.315 power=ac
+713/2000 1.3s claims=1 valid=True cached=False done=stop
+714/2000 1.1s claims=1 valid=True cached=False done=stop
+715/2000 1.4s claims=1 valid=True cached=False done=stop
+716/2000 1.4s claims=1 valid=True cached=False done=stop
+717/2000 0.8s claims=0 valid=True cached=False done=stop
+718/2000 1.2s claims=1 valid=True cached=False done=stop
+719/2000 1.1s claims=1 valid=True cached=False done=stop
+720/2000 1.6s claims=1 valid=True cached=False done=stop
+721/2000 0.9s claims=1 valid=True cached=False done=stop
+2026-11-30T14:08:07+00:00 HEARTBEAT step=generate-test free_gib=7.336 power=ac
+722/2000 1.7s claims=1 valid=True cached=False done=stop
+723/2000 1.1s claims=1 valid=True cached=False done=stop
+724/2000 1.1s claims=1 valid=True cached=False done=stop
+725/2000 1.0s claims=1 valid=True cached=False done=stop
+726/2000 1.1s claims=1 valid=True cached=False done=stop
+727/2000 2.1s claims=2 valid=True cached=False done=stop
+728/2000 1.2s claims=1 valid=True cached=False done=stop
+729/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T14:09:07+00:00 HEARTBEAT step=generate-test free_gib=6.805 power=ac
+730/2000 1.2s claims=1 valid=True cached=False done=stop
+731/2000 1.1s claims=1 valid=True cached=False done=stop
+732/2000 1.5s claims=1 valid=True cached=False done=stop
+733/2000 1.3s claims=1 valid=True cached=False done=stop
+734/2000 1.2s claims=1 valid=True cached=False done=stop
+735/2000 1.3s claims=1 valid=True cached=False done=stop
+736/2000 1.2s claims=1 valid=True cached=False done=stop
+737/2000 1.3s claims=1 valid=True cached=False done=stop
+738/2000 1.1s claims=1 valid=True cached=False done=stop
+739/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T14:10:07+00:00 HEARTBEAT step=generate-test free_gib=7.501 power=ac
+740/2000 1.1s claims=1 valid=True cached=False done=stop
+741/2000 1.7s claims=3 valid=True cached=False done=stop
+742/2000 1.2s claims=1 valid=True cached=False done=stop
+743/2000 2.2s claims=3 valid=True cached=False done=stop
+744/2000 1.3s claims=1 valid=True cached=False done=stop
+745/2000 1.3s claims=1 valid=True cached=False done=stop
+746/2000 1.7s claims=1 valid=True cached=False done=stop
+747/2000 0.7s claims=0 valid=True cached=False done=stop
+2026-11-30T14:11:07+00:00 HEARTBEAT step=generate-test free_gib=6.858 power=ac
+748/2000 1.3s claims=1 valid=True cached=False done=stop
+749/2000 0.9s claims=1 valid=True cached=False done=stop
+750/2000 1.3s claims=1 valid=True cached=False done=stop
+751/2000 1.1s claims=1 valid=True cached=False done=stop
+752/2000 1.7s claims=1 valid=True cached=False done=stop
+753/2000 1.1s claims=1 valid=True cached=False done=stop
+754/2000 1.2s claims=1 valid=True cached=False done=stop
+755/2000 1.2s claims=1 valid=True cached=False done=stop
+756/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T14:12:07+00:00 HEARTBEAT step=generate-test free_gib=7.020 power=ac
+757/2000 0.8s claims=0 valid=True cached=False done=stop
+758/2000 1.4s claims=2 valid=True cached=False done=stop
+759/2000 0.8s claims=0 valid=True cached=False done=stop
+760/2000 1.4s claims=1 valid=True cached=False done=stop
+761/2000 1.2s claims=1 valid=True cached=False done=stop
+762/2000 2.0s claims=3 valid=True cached=False done=stop
+763/2000 1.1s claims=1 valid=True cached=False done=stop
+764/2000 1.0s claims=1 valid=True cached=False done=stop
+765/2000 1.0s claims=1 valid=True cached=False done=stop
+2026-11-30T14:13:07+00:00 HEARTBEAT step=generate-test free_gib=7.011 power=ac
+766/2000 2.0s claims=2 valid=True cached=False done=stop
+767/2000 1.3s claims=1 valid=True cached=False done=stop
+768/2000 1.1s claims=1 valid=True cached=False done=stop
+769/2000 1.0s claims=1 valid=True cached=False done=stop
+770/2000 1.2s claims=1 valid=True cached=False done=stop
+771/2000 1.3s claims=1 valid=True cached=False done=stop
+772/2000 1.1s claims=1 valid=True cached=False done=stop
+773/2000 1.6s claims=1 valid=True cached=False done=stop
+774/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T14:14:07+00:00 HEARTBEAT step=generate-test free_gib=7.251 power=ac
+775/2000 1.1s claims=1 valid=True cached=False done=stop
+776/2000 0.8s claims=0 valid=True cached=False done=stop
+777/2000 1.2s claims=1 valid=True cached=False done=stop
+778/2000 0.8s claims=0 valid=True cached=False done=stop
+779/2000 1.1s claims=1 valid=True cached=False done=stop
+780/2000 0.9s claims=0 valid=True cached=False done=stop
+781/2000 1.6s claims=1 valid=True cached=False done=stop
+782/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T14:15:07+00:00 HEARTBEAT step=generate-test free_gib=6.768 power=ac
+783/2000 1.2s claims=1 valid=True cached=False done=stop
+784/2000 1.0s claims=1 valid=True cached=False done=stop
+785/2000 1.2s claims=1 valid=True cached=False done=stop
+786/2000 1.1s claims=1 valid=True cached=False done=stop
+787/2000 1.0s claims=1 valid=True cached=False done=stop
+788/2000 1.9s claims=1 valid=True cached=False done=stop
+789/2000 1.0s claims=1 valid=True cached=False done=stop
+790/2000 2.1s claims=3 valid=True cached=False done=stop
+791/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T14:16:07+00:00 HEARTBEAT step=generate-test free_gib=6.771 power=ac
+792/2000 1.1s claims=1 valid=True cached=False done=stop
+793/2000 1.4s claims=1 valid=True cached=False done=stop
+794/2000 1.2s claims=1 valid=True cached=False done=stop
+795/2000 1.1s claims=1 valid=True cached=False done=stop
+796/2000 1.2s claims=1 valid=True cached=False done=stop
+797/2000 1.3s claims=1 valid=True cached=False done=stop
+798/2000 0.8s claims=0 valid=True cached=False done=stop
+799/2000 1.3s claims=1 valid=True cached=False done=stop
+800/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T14:17:07+00:00 HEARTBEAT step=generate-test free_gib=6.691 power=ac
+801/2000 1.0s claims=1 valid=True cached=False done=stop
+802/2000 1.0s claims=1 valid=True cached=False done=stop
+803/2000 1.1s claims=1 valid=True cached=False done=stop
+804/2000 1.3s claims=1 valid=True cached=False done=stop
+805/2000 1.4s claims=1 valid=True cached=False done=stop
+806/2000 1.1s claims=1 valid=True cached=False done=stop
+807/2000 1.1s claims=1 valid=True cached=False done=stop
+808/2000 1.6s claims=1 valid=True cached=False done=stop
+809/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T14:18:07+00:00 HEARTBEAT step=generate-test free_gib=7.372 power=ac
+810/2000 1.1s claims=1 valid=True cached=False done=stop
+811/2000 1.0s claims=1 valid=True cached=False done=stop
+812/2000 1.6s claims=1 valid=True cached=False done=stop
+813/2000 2.0s claims=2 valid=True cached=False done=stop
+814/2000 1.1s claims=1 valid=True cached=False done=stop
+815/2000 0.8s claims=0 valid=True cached=False done=stop
+816/2000 0.8s claims=0 valid=True cached=False done=stop
+817/2000 1.2s claims=1 valid=True cached=False done=stop
+818/2000 0.7s claims=0 valid=True cached=False done=stop
+2026-11-30T14:19:07+00:00 HEARTBEAT step=generate-test free_gib=7.293 power=ac
+819/2000 0.8s claims=0 valid=True cached=False done=stop
+820/2000 1.3s claims=1 valid=True cached=False done=stop
+821/2000 1.5s claims=1 valid=True cached=False done=stop
+822/2000 1.6s claims=1 valid=True cached=False done=stop
+823/2000 1.6s claims=1 valid=True cached=False done=stop
+824/2000 1.4s claims=1 valid=True cached=False done=stop
+825/2000 1.2s claims=1 valid=True cached=False done=stop
+826/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T14:20:07+00:00 HEARTBEAT step=generate-test free_gib=6.793 power=ac
+827/2000 1.1s claims=1 valid=True cached=False done=stop
+828/2000 2.3s claims=4 valid=True cached=False done=stop
+829/2000 0.7s claims=0 valid=True cached=False done=stop
+830/2000 2.2s claims=2 valid=True cached=False done=stop
+831/2000 1.2s claims=1 valid=True cached=False done=stop
+832/2000 1.3s claims=1 valid=True cached=False done=stop
+833/2000 1.1s claims=1 valid=True cached=False done=stop
+834/2000 1.1s claims=1 valid=True cached=False done=stop
+835/2000 1.7s claims=3 valid=True cached=False done=stop
+2026-11-30T14:21:07+00:00 HEARTBEAT step=generate-test free_gib=7.408 power=ac
+836/2000 1.6s claims=1 valid=True cached=False done=stop
+837/2000 1.3s claims=1 valid=True cached=False done=stop
+838/2000 1.3s claims=1 valid=True cached=False done=stop
+839/2000 0.8s claims=0 valid=True cached=False done=stop
+840/2000 1.2s claims=1 valid=True cached=False done=stop
+841/2000 1.3s claims=1 valid=True cached=False done=stop
+842/2000 4.2s claims=4 valid=True cached=False done=stop
+843/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T14:22:07+00:00 HEARTBEAT step=generate-test free_gib=6.722 power=ac
+844/2000 1.2s claims=1 valid=True cached=False done=stop
+845/2000 1.3s claims=1 valid=True cached=False done=stop
+846/2000 0.9s claims=1 valid=True cached=False done=stop
+847/2000 1.2s claims=1 valid=True cached=False done=stop
+848/2000 1.1s claims=1 valid=True cached=False done=stop
+849/2000 1.0s claims=1 valid=True cached=False done=stop
+850/2000 2.3s claims=5 valid=True cached=False done=stop
+851/2000 1.3s claims=1 valid=True cached=False done=stop
+852/2000 1.9s claims=2 valid=True cached=False done=stop
+2026-11-30T14:23:07+00:00 HEARTBEAT step=generate-test free_gib=7.336 power=ac
+853/2000 1.1s claims=1 valid=True cached=False done=stop
+854/2000 1.0s claims=1 valid=True cached=False done=stop
+855/2000 0.7s claims=0 valid=True cached=False done=stop
+856/2000 1.1s claims=1 valid=True cached=False done=stop
+857/2000 2.0s claims=2 valid=True cached=False done=stop
+858/2000 0.8s claims=0 valid=True cached=False done=stop
+859/2000 0.8s claims=0 valid=True cached=False done=stop
+860/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T14:24:07+00:00 HEARTBEAT step=generate-test free_gib=6.759 power=ac
+861/2000 1.9s claims=1 valid=True cached=False done=stop
+862/2000 1.0s claims=1 valid=True cached=False done=stop
+863/2000 1.6s claims=1 valid=True cached=False done=stop
+864/2000 1.6s claims=1 valid=True cached=False done=stop
+865/2000 1.3s claims=1 valid=True cached=False done=stop
+866/2000 1.2s claims=1 valid=True cached=False done=stop
+867/2000 1.4s claims=1 valid=True cached=False done=stop
+868/2000 1.6s claims=1 valid=True cached=False done=stop
+869/2000 0.9s claims=1 valid=True cached=False done=stop
+2026-11-30T14:25:07+00:00 HEARTBEAT step=generate-test free_gib=6.842 power=ac
+870/2000 2.0s claims=2 valid=True cached=False done=stop
+871/2000 1.2s claims=1 valid=True cached=False done=stop
+872/2000 1.1s claims=1 valid=True cached=False done=stop
+873/2000 1.2s claims=1 valid=True cached=False done=stop
+874/2000 2.1s claims=4 valid=True cached=False done=stop
+875/2000 1.7s claims=1 valid=True cached=False done=stop
+876/2000 1.2s claims=1 valid=True cached=False done=stop
+877/2000 1.3s claims=1 valid=True cached=False done=stop
+878/2000 1.4s claims=1 valid=True cached=False done=stop
+2026-11-30T14:26:07+00:00 HEARTBEAT step=generate-test free_gib=7.491 power=ac
+879/2000 1.4s claims=1 valid=True cached=False done=stop
+880/2000 1.0s claims=0 valid=True cached=False done=stop
+881/2000 1.2s claims=1 valid=True cached=False done=stop
+882/2000 1.2s claims=1 valid=True cached=False done=stop
+883/2000 1.1s claims=1 valid=True cached=False done=stop
+884/2000 1.1s claims=1 valid=True cached=False done=stop
+885/2000 1.1s claims=1 valid=True cached=False done=stop
+886/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T14:27:07+00:00 HEARTBEAT step=generate-test free_gib=7.489 power=ac
+887/2000 1.0s claims=1 valid=True cached=False done=stop
+888/2000 1.1s claims=1 valid=True cached=False done=stop
+889/2000 1.5s claims=1 valid=True cached=False done=stop
+890/2000 1.1s claims=1 valid=True cached=False done=stop
+891/2000 1.1s claims=1 valid=True cached=False done=stop
+892/2000 1.1s claims=1 valid=True cached=False done=stop
+893/2000 1.4s claims=1 valid=True cached=False done=stop
+894/2000 1.3s claims=1 valid=True cached=False done=stop
+895/2000 1.0s claims=1 valid=True cached=False done=stop
+2026-11-30T14:28:07+00:00 HEARTBEAT step=generate-test free_gib=6.836 power=ac
+896/2000 1.4s claims=1 valid=True cached=False done=stop
+897/2000 1.8s claims=2 valid=True cached=False done=stop
+898/2000 1.1s claims=1 valid=True cached=False done=stop
+899/2000 1.4s claims=1 valid=True cached=False done=stop
+900/2000 2.1s claims=2 valid=True cached=False done=stop
+901/2000 1.3s claims=1 valid=True cached=False done=stop
+902/2000 1.1s claims=1 valid=True cached=False done=stop
+903/2000 1.1s claims=1 valid=True cached=False done=stop
+904/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T14:29:07+00:00 HEARTBEAT step=generate-test free_gib=7.466 power=ac
+905/2000 1.6s claims=1 valid=True cached=False done=stop
+906/2000 3.0s claims=3 valid=True cached=False done=stop
+907/2000 1.5s claims=1 valid=True cached=False done=stop
+908/2000 1.6s claims=2 valid=True cached=False done=stop
+909/2000 1.8s claims=3 valid=True cached=False done=stop
+910/2000 0.8s claims=0 valid=True cached=False done=stop
+911/2000 1.3s claims=1 valid=True cached=False done=stop
+912/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T14:30:07+00:00 HEARTBEAT step=generate-test free_gib=6.783 power=ac
+913/2000 1.3s claims=1 valid=True cached=False done=stop
+914/2000 1.2s claims=1 valid=True cached=False done=stop
+915/2000 1.4s claims=1 valid=True cached=False done=stop
+916/2000 1.4s claims=1 valid=True cached=False done=stop
+917/2000 1.1s claims=1 valid=True cached=False done=stop
+918/2000 1.2s claims=1 valid=True cached=False done=stop
+919/2000 1.1s claims=1 valid=True cached=False done=stop
+920/2000 1.4s claims=1 valid=True cached=False done=stop
+921/2000 1.4s claims=1 valid=True cached=False done=stop
+2026-11-30T14:31:07+00:00 HEARTBEAT step=generate-test free_gib=7.231 power=ac
+922/2000 1.0s claims=1 valid=True cached=False done=stop
+923/2000 1.4s claims=1 valid=True cached=False done=stop
+924/2000 1.4s claims=1 valid=True cached=False done=stop
+925/2000 1.1s claims=1 valid=True cached=False done=stop
+926/2000 1.0s claims=1 valid=True cached=False done=stop
+927/2000 1.1s claims=1 valid=True cached=False done=stop
+928/2000 1.3s claims=1 valid=True cached=False done=stop
+929/2000 1.6s claims=1 valid=True cached=False done=stop
+2026-11-30T14:32:07+00:00 HEARTBEAT step=generate-test free_gib=6.752 power=ac
+930/2000 1.8s claims=1 valid=True cached=False done=stop
+931/2000 1.1s claims=1 valid=True cached=False done=stop
+932/2000 0.8s claims=0 valid=True cached=False done=stop
+933/2000 1.2s claims=1 valid=True cached=False done=stop
+934/2000 1.2s claims=1 valid=True cached=False done=stop
+935/2000 1.0s claims=1 valid=True cached=False done=stop
+936/2000 1.2s claims=1 valid=True cached=False done=stop
+937/2000 1.2s claims=1 valid=True cached=False done=stop
+938/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T14:33:07+00:00 HEARTBEAT step=generate-test free_gib=6.719 power=ac
+939/2000 1.0s claims=1 valid=True cached=False done=stop
+940/2000 1.8s claims=2 valid=True cached=False done=stop
+941/2000 1.0s claims=1 valid=True cached=False done=stop
+942/2000 1.2s claims=1 valid=True cached=False done=stop
+943/2000 2.0s claims=2 valid=True cached=False done=stop
+944/2000 1.1s claims=1 valid=True cached=False done=stop
+945/2000 1.1s claims=1 valid=True cached=False done=stop
+946/2000 1.2s claims=1 valid=True cached=False done=stop
+947/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T14:34:07+00:00 HEARTBEAT step=generate-test free_gib=6.812 power=ac
+948/2000 1.3s claims=1 valid=True cached=False done=stop
+949/2000 1.4s claims=1 valid=True cached=False done=stop
+950/2000 1.4s claims=1 valid=True cached=False done=stop
+951/2000 1.2s claims=1 valid=True cached=False done=stop
+952/2000 1.2s claims=1 valid=True cached=False done=stop
+953/2000 1.5s claims=1 valid=True cached=False done=stop
+954/2000 1.2s claims=1 valid=True cached=False done=stop
+955/2000 1.2s claims=1 valid=True cached=False done=stop
+956/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T14:35:07+00:00 HEARTBEAT step=generate-test free_gib=7.450 power=ac
+957/2000 1.1s claims=1 valid=True cached=False done=stop
+958/2000 1.4s claims=1 valid=True cached=False done=stop
+959/2000 1.1s claims=1 valid=True cached=False done=stop
+960/2000 1.2s claims=1 valid=True cached=False done=stop
+961/2000 1.7s claims=2 valid=True cached=False done=stop
+962/2000 1.1s claims=1 valid=True cached=False done=stop
+963/2000 1.1s claims=1 valid=True cached=False done=stop
+964/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T14:36:07+00:00 HEARTBEAT step=generate-test free_gib=6.758 power=ac
+965/2000 1.4s claims=1 valid=True cached=False done=stop
+966/2000 1.1s claims=1 valid=True cached=False done=stop
+967/2000 1.1s claims=1 valid=True cached=False done=stop
+968/2000 1.2s claims=1 valid=True cached=False done=stop
+969/2000 1.0s claims=1 valid=True cached=False done=stop
+970/2000 0.9s claims=0 valid=True cached=False done=stop
+971/2000 1.2s claims=1 valid=True cached=False done=stop
+972/2000 1.5s claims=1 valid=True cached=False done=stop
+973/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T14:37:07+00:00 HEARTBEAT step=generate-test free_gib=6.794 power=ac
+974/2000 2.2s claims=3 valid=True cached=False done=stop
+975/2000 1.0s claims=1 valid=True cached=False done=stop
+976/2000 1.3s claims=1 valid=True cached=False done=stop
+977/2000 1.5s claims=2 valid=True cached=False done=stop
+978/2000 1.6s claims=2 valid=True cached=False done=stop
+979/2000 0.9s claims=1 valid=True cached=False done=stop
+980/2000 1.2s claims=1 valid=True cached=False done=stop
+981/2000 1.1s claims=1 valid=True cached=False done=stop
+982/2000 0.8s claims=0 valid=True cached=False done=stop
+2026-11-30T14:38:07+00:00 HEARTBEAT step=generate-test free_gib=6.856 power=ac
+983/2000 1.2s claims=1 valid=True cached=False done=stop
+984/2000 0.6s claims=0 valid=True cached=False done=stop
+985/2000 1.1s claims=1 valid=True cached=False done=stop
+986/2000 1.1s claims=1 valid=True cached=False done=stop
+987/2000 1.2s claims=1 valid=True cached=False done=stop
+988/2000 1.6s claims=1 valid=True cached=False done=stop
+989/2000 1.1s claims=1 valid=True cached=False done=stop
+990/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T14:39:07+00:00 HEARTBEAT step=generate-test free_gib=6.758 power=ac
+991/2000 1.2s claims=1 valid=True cached=False done=stop
+992/2000 1.2s claims=1 valid=True cached=False done=stop
+993/2000 2.1s claims=2 valid=True cached=False done=stop
+994/2000 1.0s claims=1 valid=True cached=False done=stop
+995/2000 1.0s claims=1 valid=True cached=False done=stop
+996/2000 1.0s claims=1 valid=True cached=False done=stop
+997/2000 1.1s claims=1 valid=True cached=False done=stop
+998/2000 1.3s claims=1 valid=True cached=False done=stop
+999/2000 1.0s claims=1 valid=True cached=False done=stop
+2026-11-30T14:40:07+00:00 HEARTBEAT step=generate-test free_gib=6.757 power=ac
+1000/2000 1.2s claims=1 valid=True cached=False done=stop
+1001/2000 1.4s claims=1 valid=True cached=False done=stop
+1002/2000 1.0s claims=1 valid=True cached=False done=stop
+1003/2000 1.1s claims=1 valid=True cached=False done=stop
+1004/2000 1.2s claims=1 valid=True cached=False done=stop
+1005/2000 1.1s claims=1 valid=True cached=False done=stop
+1006/2000 1.2s claims=1 valid=True cached=False done=stop
+1007/2000 0.8s claims=0 valid=True cached=False done=stop
+2026-11-30T14:41:07+00:00 HEARTBEAT step=generate-test free_gib=6.759 power=ac
+1008/2000 1.6s claims=1 valid=True cached=False done=stop
+1009/2000 1.3s claims=1 valid=True cached=False done=stop
+1010/2000 1.2s claims=1 valid=True cached=False done=stop
+1011/2000 1.1s claims=1 valid=True cached=False done=stop
+1012/2000 1.1s claims=1 valid=True cached=False done=stop
+1013/2000 1.1s claims=1 valid=True cached=False done=stop
+1014/2000 1.4s claims=1 valid=True cached=False done=stop
+1015/2000 1.6s claims=1 valid=True cached=False done=stop
+1016/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T14:42:07+00:00 HEARTBEAT step=generate-test free_gib=6.831 power=ac
+1017/2000 0.9s claims=0 valid=True cached=False done=stop
+1018/2000 1.9s claims=2 valid=True cached=False done=stop
+1019/2000 1.1s claims=1 valid=True cached=False done=stop
+1020/2000 1.6s claims=1 valid=True cached=False done=stop
+1021/2000 1.3s claims=1 valid=True cached=False done=stop
+1022/2000 1.0s claims=1 valid=True cached=False done=stop
+1023/2000 1.1s claims=1 valid=True cached=False done=stop
+1024/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T14:43:07+00:00 HEARTBEAT step=generate-test free_gib=6.758 power=ac
+1025/2000 1.4s claims=1 valid=True cached=False done=stop
+1026/2000 1.0s claims=1 valid=True cached=False done=stop
+1027/2000 2.2s claims=1 valid=True cached=False done=stop
+1028/2000 1.5s claims=1 valid=True cached=False done=stop
+1029/2000 1.1s claims=1 valid=True cached=False done=stop
+1030/2000 1.8s claims=1 valid=True cached=False done=stop
+1031/2000 1.3s claims=1 valid=True cached=False done=stop
+1032/2000 1.1s claims=1 valid=True cached=False done=stop
+1033/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T14:44:07+00:00 HEARTBEAT step=generate-test free_gib=7.423 power=ac
+1034/2000 1.1s claims=1 valid=True cached=False done=stop
+1035/2000 1.2s claims=1 valid=True cached=False done=stop
+1036/2000 1.2s claims=1 valid=True cached=False done=stop
+1037/2000 1.3s claims=1 valid=True cached=False done=stop
+1038/2000 0.8s claims=0 valid=True cached=False done=stop
+1039/2000 1.0s claims=1 valid=True cached=False done=stop
+1040/2000 1.2s claims=1 valid=True cached=False done=stop
+1041/2000 1.2s claims=1 valid=True cached=False done=stop
+1042/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T14:45:07+00:00 HEARTBEAT step=generate-test free_gib=7.476 power=ac
+1043/2000 2.9s claims=3 valid=True cached=False done=stop
+1044/2000 1.4s claims=1 valid=True cached=False done=stop
+1045/2000 1.0s claims=1 valid=True cached=False done=stop
+1046/2000 1.5s claims=2 valid=True cached=False done=stop
+1047/2000 1.3s claims=1 valid=True cached=False done=stop
+1048/2000 1.1s claims=1 valid=True cached=False done=stop
+1049/2000 1.1s claims=1 valid=True cached=False done=stop
+1050/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T14:46:07+00:00 HEARTBEAT step=generate-test free_gib=6.778 power=ac
+1051/2000 1.3s claims=1 valid=True cached=False done=stop
+1052/2000 1.2s claims=1 valid=True cached=False done=stop
+1053/2000 1.2s claims=1 valid=True cached=False done=stop
+1054/2000 1.1s claims=1 valid=True cached=False done=stop
+1055/2000 1.5s claims=1 valid=True cached=False done=stop
+1056/2000 1.4s claims=1 valid=True cached=False done=stop
+1057/2000 1.3s claims=1 valid=True cached=False done=stop
+1058/2000 1.3s claims=1 valid=True cached=False done=stop
+1059/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T14:47:07+00:00 HEARTBEAT step=generate-test free_gib=7.409 power=ac
+1060/2000 1.0s claims=1 valid=True cached=False done=stop
+1061/2000 1.0s claims=1 valid=True cached=False done=stop
+1062/2000 1.4s claims=1 valid=True cached=False done=stop
+1063/2000 1.1s claims=1 valid=True cached=False done=stop
+1064/2000 1.3s claims=1 valid=True cached=False done=stop
+1065/2000 1.4s claims=1 valid=True cached=False done=stop
+1066/2000 0.8s claims=0 valid=True cached=False done=stop
+1067/2000 1.3s claims=1 valid=True cached=False done=stop
+1068/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T14:48:07+00:00 HEARTBEAT step=generate-test free_gib=6.815 power=ac
+1069/2000 1.1s claims=1 valid=True cached=False done=stop
+1070/2000 1.1s claims=1 valid=True cached=False done=stop
+1071/2000 1.3s claims=1 valid=True cached=False done=stop
+1072/2000 1.3s claims=1 valid=True cached=False done=stop
+1073/2000 1.1s claims=1 valid=True cached=False done=stop
+1074/2000 0.8s claims=0 valid=True cached=False done=stop
+1075/2000 1.1s claims=1 valid=True cached=False done=stop
+1076/2000 1.4s claims=1 valid=True cached=False done=stop
+1077/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T14:49:07+00:00 HEARTBEAT step=generate-test free_gib=7.434 power=ac
+1078/2000 1.7s claims=2 valid=True cached=False done=stop
+1079/2000 1.7s claims=2 valid=True cached=False done=stop
+1080/2000 1.3s claims=1 valid=True cached=False done=stop
+1081/2000 2.1s claims=2 valid=True cached=False done=stop
+1082/2000 1.2s claims=1 valid=True cached=False done=stop
+1083/2000 1.1s claims=1 valid=True cached=False done=stop
+1084/2000 1.3s claims=1 valid=True cached=False done=stop
+1085/2000 1.8s claims=2 valid=True cached=False done=stop
+2026-11-30T14:50:07+00:00 HEARTBEAT step=generate-test free_gib=6.716 power=ac
+1086/2000 1.1s claims=1 valid=True cached=False done=stop
+1087/2000 2.2s claims=2 valid=True cached=False done=stop
+1088/2000 2.0s claims=3 valid=True cached=False done=stop
+1089/2000 1.3s claims=1 valid=True cached=False done=stop
+1090/2000 1.3s claims=1 valid=True cached=False done=stop
+1091/2000 1.2s claims=1 valid=True cached=False done=stop
+1092/2000 1.7s claims=1 valid=True cached=False done=stop
+1093/2000 1.0s claims=1 valid=True cached=False done=stop
+2026-11-30T14:51:07+00:00 HEARTBEAT step=generate-test free_gib=6.785 power=ac
+1094/2000 0.9s claims=0 valid=True cached=False done=stop
+1095/2000 1.3s claims=1 valid=True cached=False done=stop
+1096/2000 1.4s claims=1 valid=True cached=False done=stop
+1097/2000 1.1s claims=1 valid=True cached=False done=stop
+1098/2000 1.7s claims=1 valid=True cached=False done=stop
+1099/2000 1.2s claims=1 valid=True cached=False done=stop
+1100/2000 2.1s claims=3 valid=True cached=False done=stop
+1101/2000 1.5s claims=1 valid=True cached=False done=stop
+1102/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T14:52:07+00:00 HEARTBEAT step=generate-test free_gib=6.717 power=ac
+1103/2000 1.8s claims=2 valid=True cached=False done=stop
+1104/2000 1.1s claims=1 valid=True cached=False done=stop
+1105/2000 1.6s claims=1 valid=True cached=False done=stop
+1106/2000 1.5s claims=1 valid=True cached=False done=stop
+1107/2000 1.4s claims=1 valid=True cached=False done=stop
+1108/2000 1.3s claims=1 valid=True cached=False done=stop
+1109/2000 1.6s claims=1 valid=True cached=False done=stop
+1110/2000 1.7s claims=2 valid=True cached=False done=stop
+1111/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T14:53:07+00:00 HEARTBEAT step=generate-test free_gib=7.298 power=ac
+1112/2000 1.2s claims=1 valid=True cached=False done=stop
+1113/2000 1.2s claims=1 valid=True cached=False done=stop
+1114/2000 1.2s claims=1 valid=True cached=False done=stop
+1115/2000 1.2s claims=1 valid=True cached=False done=stop
+1116/2000 1.4s claims=1 valid=True cached=False done=stop
+1117/2000 1.2s claims=1 valid=True cached=False done=stop
+1118/2000 1.1s claims=1 valid=True cached=False done=stop
+1119/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T14:54:07+00:00 HEARTBEAT step=generate-test free_gib=6.733 power=ac
+1120/2000 0.7s claims=0 valid=True cached=False done=stop
+1121/2000 2.1s claims=2 valid=True cached=False done=stop
+1122/2000 1.2s claims=1 valid=True cached=False done=stop
+1123/2000 1.5s claims=1 valid=True cached=False done=stop
+1124/2000 1.3s claims=1 valid=True cached=False done=stop
+1125/2000 1.3s claims=1 valid=True cached=False done=stop
+1126/2000 1.5s claims=1 valid=True cached=False done=stop
+1127/2000 1.5s claims=1 valid=True cached=False done=stop
+1128/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T14:55:07+00:00 HEARTBEAT step=generate-test free_gib=7.285 power=ac
+1129/2000 1.1s claims=1 valid=True cached=False done=stop
+1130/2000 1.1s claims=1 valid=True cached=False done=stop
+1131/2000 1.6s claims=1 valid=True cached=False done=stop
+1132/2000 1.4s claims=1 valid=True cached=False done=stop
+1133/2000 0.8s claims=0 valid=True cached=False done=stop
+1134/2000 1.0s claims=1 valid=True cached=False done=stop
+1135/2000 1.4s claims=1 valid=True cached=False done=stop
+1136/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T14:56:07+00:00 HEARTBEAT step=generate-test free_gib=7.129 power=ac
+1137/2000 1.8s claims=2 valid=True cached=False done=stop
+1138/2000 0.7s claims=0 valid=True cached=False done=stop
+1139/2000 0.8s claims=0 valid=True cached=False done=stop
+1140/2000 1.2s claims=1 valid=True cached=False done=stop
+1141/2000 1.1s claims=1 valid=True cached=False done=stop
+1142/2000 1.3s claims=1 valid=True cached=False done=stop
+1143/2000 1.2s claims=1 valid=True cached=False done=stop
+1144/2000 1.2s claims=1 valid=True cached=False done=stop
+1145/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T14:57:07+00:00 HEARTBEAT step=generate-test free_gib=7.157 power=ac
+1146/2000 1.4s claims=1 valid=True cached=False done=stop
+1147/2000 1.2s claims=1 valid=True cached=False done=stop
+1148/2000 1.1s claims=1 valid=True cached=False done=stop
+1149/2000 1.5s claims=1 valid=True cached=False done=stop
+1150/2000 1.2s claims=1 valid=True cached=False done=stop
+1151/2000 1.5s claims=1 valid=True cached=False done=stop
+1152/2000 0.7s claims=0 valid=True cached=False done=stop
+1153/2000 1.2s claims=1 valid=True cached=False done=stop
+1154/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T14:58:07+00:00 HEARTBEAT step=generate-test free_gib=7.214 power=ac
+1155/2000 1.2s claims=1 valid=True cached=False done=stop
+1156/2000 2.2s claims=1 valid=True cached=False done=stop
+1157/2000 1.2s claims=1 valid=True cached=False done=stop
+1158/2000 1.5s claims=1 valid=True cached=False done=stop
+1159/2000 1.7s claims=1 valid=True cached=False done=stop
+1160/2000 1.3s claims=1 valid=True cached=False done=stop
+1161/2000 1.1s claims=1 valid=True cached=False done=stop
+1162/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T14:59:07+00:00 HEARTBEAT step=generate-test free_gib=6.831 power=ac
+1163/2000 1.0s claims=1 valid=True cached=False done=stop
+1164/2000 1.3s claims=1 valid=True cached=False done=stop
+1165/2000 1.1s claims=1 valid=True cached=False done=stop
+1166/2000 1.3s claims=1 valid=True cached=False done=stop
+1167/2000 1.2s claims=1 valid=True cached=False done=stop
+1168/2000 1.0s claims=1 valid=True cached=False done=stop
+1169/2000 1.2s claims=1 valid=True cached=False done=stop
+1170/2000 1.3s claims=1 valid=True cached=False done=stop
+1171/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T15:00:07+00:00 HEARTBEAT step=generate-test free_gib=7.194 power=ac
+1172/2000 1.1s claims=1 valid=True cached=False done=stop
+1173/2000 1.2s claims=1 valid=True cached=False done=stop
+1174/2000 1.2s claims=1 valid=True cached=False done=stop
+1175/2000 0.8s claims=0 valid=True cached=False done=stop
+1176/2000 1.2s claims=1 valid=True cached=False done=stop
+1177/2000 1.1s claims=1 valid=True cached=False done=stop
+1178/2000 1.2s claims=1 valid=True cached=False done=stop
+1179/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T15:01:07+00:00 HEARTBEAT step=generate-test free_gib=6.715 power=ac
+1180/2000 0.9s claims=0 valid=True cached=False done=stop
+1181/2000 1.4s claims=1 valid=True cached=False done=stop
+1182/2000 1.0s claims=1 valid=True cached=False done=stop
+1183/2000 1.1s claims=1 valid=True cached=False done=stop
+1184/2000 1.1s claims=1 valid=True cached=False done=stop
+1185/2000 1.4s claims=1 valid=True cached=False done=stop
+1186/2000 2.6s claims=2 valid=True cached=False done=stop
+1187/2000 1.4s claims=1 valid=True cached=False done=stop
+1188/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T15:02:07+00:00 HEARTBEAT step=generate-test free_gib=6.723 power=ac
+1189/2000 1.3s claims=1 valid=True cached=False done=stop
+1190/2000 1.1s claims=1 valid=True cached=False done=stop
+1191/2000 1.2s claims=1 valid=True cached=False done=stop
+1192/2000 1.2s claims=1 valid=True cached=False done=stop
+1193/2000 1.2s claims=1 valid=True cached=False done=stop
+1194/2000 1.2s claims=1 valid=True cached=False done=stop
+1195/2000 2.1s claims=3 valid=True cached=False done=stop
+1196/2000 1.3s claims=1 valid=True cached=False done=stop
+1197/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T15:03:07+00:00 HEARTBEAT step=generate-test free_gib=6.726 power=ac
+1198/2000 1.1s claims=1 valid=True cached=False done=stop
+1199/2000 1.3s claims=1 valid=True cached=False done=stop
+1200/2000 1.5s claims=1 valid=True cached=False done=stop
+1201/2000 1.6s claims=1 valid=True cached=False done=stop
+1202/2000 1.1s claims=1 valid=True cached=False done=stop
+1203/2000 1.4s claims=1 valid=True cached=False done=stop
+1204/2000 1.4s claims=1 valid=True cached=False done=stop
+1205/2000 1.6s claims=1 valid=True cached=False done=stop
+1206/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T15:04:07+00:00 HEARTBEAT step=generate-test free_gib=7.210 power=ac
+1207/2000 0.9s claims=0 valid=True cached=False done=stop
+1208/2000 1.5s claims=1 valid=True cached=False done=stop
+1209/2000 0.8s claims=0 valid=True cached=False done=stop
+1210/2000 0.9s claims=0 valid=True cached=False done=stop
+1211/2000 1.4s claims=1 valid=True cached=False done=stop
+1212/2000 1.0s claims=1 valid=True cached=False done=stop
+1213/2000 1.1s claims=1 valid=True cached=False done=stop
+1214/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T15:05:07+00:00 HEARTBEAT step=generate-test free_gib=6.709 power=ac
+1215/2000 0.9s claims=0 valid=True cached=False done=stop
+1216/2000 1.3s claims=1 valid=True cached=False done=stop
+1217/2000 1.7s claims=1 valid=True cached=False done=stop
+1218/2000 1.6s claims=1 valid=True cached=False done=stop
+1219/2000 1.4s claims=1 valid=True cached=False done=stop
+1220/2000 1.1s claims=1 valid=True cached=False done=stop
+1221/2000 1.4s claims=1 valid=True cached=False done=stop
+1222/2000 1.4s claims=1 valid=True cached=False done=stop
+1223/2000 1.4s claims=1 valid=True cached=False done=stop
+2026-11-30T15:06:07+00:00 HEARTBEAT step=generate-test free_gib=6.717 power=ac
+1224/2000 1.4s claims=1 valid=True cached=False done=stop
+1225/2000 1.1s claims=1 valid=True cached=False done=stop
+1226/2000 1.4s claims=1 valid=True cached=False done=stop
+1227/2000 1.1s claims=1 valid=True cached=False done=stop
+1228/2000 1.2s claims=1 valid=True cached=False done=stop
+1229/2000 1.7s claims=2 valid=True cached=False done=stop
+1230/2000 1.4s claims=1 valid=True cached=False done=stop
+1231/2000 1.4s claims=1 valid=True cached=False done=stop
+1232/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T15:07:07+00:00 HEARTBEAT step=generate-test free_gib=7.439 power=ac
+1233/2000 1.1s claims=1 valid=True cached=False done=stop
+1234/2000 1.1s claims=1 valid=True cached=False done=stop
+1235/2000 0.8s claims=0 valid=True cached=False done=stop
+1236/2000 1.2s claims=1 valid=True cached=False done=stop
+1237/2000 1.3s claims=1 valid=True cached=False done=stop
+1238/2000 1.2s claims=1 valid=True cached=False done=stop
+1239/2000 1.2s claims=1 valid=True cached=False done=stop
+1240/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T15:08:07+00:00 HEARTBEAT step=generate-test free_gib=6.685 power=ac
+1241/2000 1.1s claims=1 valid=True cached=False done=stop
+1242/2000 1.1s claims=1 valid=True cached=False done=stop
+1243/2000 1.1s claims=1 valid=True cached=False done=stop
+1244/2000 1.2s claims=1 valid=True cached=False done=stop
+1245/2000 1.4s claims=1 valid=True cached=False done=stop
+1246/2000 1.3s claims=1 valid=True cached=False done=stop
+1247/2000 1.2s claims=1 valid=True cached=False done=stop
+1248/2000 1.6s claims=1 valid=True cached=False done=stop
+1249/2000 1.9s claims=2 valid=True cached=False done=stop
+2026-11-30T15:09:07+00:00 HEARTBEAT step=generate-test free_gib=6.790 power=ac
+1250/2000 1.2s claims=1 valid=True cached=False done=stop
+1251/2000 1.1s claims=1 valid=True cached=False done=stop
+1252/2000 0.8s claims=0 valid=True cached=False done=stop
+1253/2000 1.2s claims=1 valid=True cached=False done=stop
+1254/2000 1.1s claims=1 valid=True cached=False done=stop
+1255/2000 1.5s claims=2 valid=True cached=False done=stop
+1256/2000 1.3s claims=1 valid=True cached=False done=stop
+1257/2000 1.8s claims=2 valid=True cached=False done=stop
+1258/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T15:10:07+00:00 HEARTBEAT step=generate-test free_gib=6.827 power=ac
+1259/2000 1.2s claims=1 valid=True cached=False done=stop
+1260/2000 1.1s claims=1 valid=True cached=False done=stop
+1261/2000 1.2s claims=1 valid=True cached=False done=stop
+1262/2000 1.4s claims=1 valid=True cached=False done=stop
+1263/2000 1.1s claims=1 valid=True cached=False done=stop
+1264/2000 1.3s claims=1 valid=True cached=False done=stop
+1265/2000 1.0s claims=0 valid=True cached=False done=stop
+1266/2000 1.2s claims=1 valid=True cached=False done=stop
+1267/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T15:11:07+00:00 HEARTBEAT step=generate-test free_gib=7.202 power=ac
+1268/2000 1.4s claims=1 valid=True cached=False done=stop
+1269/2000 1.2s claims=1 valid=True cached=False done=stop
+1270/2000 1.1s claims=1 valid=True cached=False done=stop
+1271/2000 1.5s claims=1 valid=True cached=False done=stop
+1272/2000 1.2s claims=1 valid=True cached=False done=stop
+1273/2000 1.1s claims=1 valid=True cached=False done=stop
+1274/2000 1.3s claims=1 valid=True cached=False done=stop
+1275/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T15:12:07+00:00 HEARTBEAT step=generate-test free_gib=6.815 power=ac
+1276/2000 1.1s claims=1 valid=True cached=False done=stop
+1277/2000 1.1s claims=1 valid=True cached=False done=stop
+1278/2000 1.1s claims=1 valid=True cached=False done=stop
+1279/2000 1.1s claims=1 valid=True cached=False done=stop
+1280/2000 1.3s claims=1 valid=True cached=False done=stop
+1281/2000 1.7s claims=1 valid=True cached=False done=stop
+1282/2000 1.3s claims=1 valid=True cached=False done=stop
+1283/2000 1.1s claims=1 valid=True cached=False done=stop
+1284/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T15:13:07+00:00 HEARTBEAT step=generate-test free_gib=6.732 power=ac
+1285/2000 2.6s claims=2 valid=True cached=False done=stop
+1286/2000 1.2s claims=1 valid=True cached=False done=stop
+1287/2000 1.5s claims=1 valid=True cached=False done=stop
+1288/2000 1.7s claims=1 valid=True cached=False done=stop
+1289/2000 1.1s claims=1 valid=True cached=False done=stop
+1290/2000 1.2s claims=1 valid=True cached=False done=stop
+1291/2000 1.3s claims=1 valid=True cached=False done=stop
+1292/2000 1.3s claims=1 valid=True cached=False done=stop
+1293/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T15:14:08+00:00 HEARTBEAT step=generate-test free_gib=7.281 power=ac
+1294/2000 1.1s claims=1 valid=True cached=False done=stop
+1295/2000 1.1s claims=1 valid=True cached=False done=stop
+1296/2000 1.2s claims=1 valid=True cached=False done=stop
+1297/2000 1.6s claims=1 valid=True cached=False done=stop
+1298/2000 1.4s claims=1 valid=True cached=False done=stop
+1299/2000 1.2s claims=1 valid=True cached=False done=stop
+1300/2000 1.2s claims=1 valid=True cached=False done=stop
+1301/2000 0.9s claims=0 valid=True cached=False done=stop
+2026-11-30T15:15:08+00:00 HEARTBEAT step=generate-test free_gib=7.321 power=ac
+1302/2000 1.2s claims=1 valid=True cached=False done=stop
+1303/2000 1.9s claims=2 valid=True cached=False done=stop
+1304/2000 1.2s claims=1 valid=True cached=False done=stop
+1305/2000 1.3s claims=1 valid=True cached=False done=stop
+1306/2000 1.0s claims=1 valid=True cached=False done=stop
+1307/2000 0.9s claims=0 valid=True cached=False done=stop
+1308/2000 1.0s claims=1 valid=True cached=False done=stop
+1309/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T15:16:08+00:00 HEARTBEAT step=generate-test free_gib=7.021 power=ac
+1310/2000 2.4s claims=3 valid=True cached=False done=stop
+1311/2000 1.2s claims=1 valid=True cached=False done=stop
+1312/2000 1.2s claims=1 valid=True cached=False done=stop
+1313/2000 0.8s claims=0 valid=True cached=False done=stop
+1314/2000 1.1s claims=1 valid=True cached=False done=stop
+1315/2000 1.1s claims=1 valid=True cached=False done=stop
+1316/2000 1.3s claims=1 valid=True cached=False done=stop
+1317/2000 0.8s claims=0 valid=True cached=False done=stop
+1318/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T15:17:08+00:00 HEARTBEAT step=generate-test free_gib=7.379 power=ac
+1319/2000 1.1s claims=1 valid=True cached=False done=stop
+1320/2000 1.1s claims=1 valid=True cached=False done=stop
+1321/2000 0.8s claims=0 valid=True cached=False done=stop
+1322/2000 1.2s claims=1 valid=True cached=False done=stop
+1323/2000 1.2s claims=1 valid=True cached=False done=stop
+1324/2000 1.3s claims=1 valid=True cached=False done=stop
+1325/2000 1.2s claims=1 valid=True cached=False done=stop
+1326/2000 1.9s claims=2 valid=True cached=False done=stop
+2026-11-30T15:18:08+00:00 HEARTBEAT step=generate-test free_gib=6.709 power=ac
+1327/2000 1.2s claims=1 valid=True cached=False done=stop
+1328/2000 1.3s claims=1 valid=True cached=False done=stop
+1329/2000 1.8s claims=1 valid=True cached=False done=stop
+1330/2000 3.7s claims=3 valid=True cached=False done=stop
+1331/2000 2.9s claims=3 valid=True cached=False done=stop
+1332/2000 1.0s claims=1 valid=True cached=False done=stop
+1333/2000 1.1s claims=1 valid=True cached=False done=stop
+1334/2000 0.8s claims=0 valid=True cached=False done=stop
+2026-11-30T15:19:08+00:00 HEARTBEAT step=generate-test free_gib=7.036 power=ac
+1335/2000 1.2s claims=1 valid=True cached=False done=stop
+1336/2000 1.3s claims=1 valid=True cached=False done=stop
+1337/2000 1.1s claims=1 valid=True cached=False done=stop
+1338/2000 1.1s claims=1 valid=True cached=False done=stop
+1339/2000 2.4s claims=3 valid=True cached=False done=stop
+1340/2000 1.3s claims=1 valid=True cached=False done=stop
+1341/2000 1.1s claims=1 valid=True cached=False done=stop
+1342/2000 1.1s claims=1 valid=True cached=False done=stop
+1343/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T15:20:08+00:00 HEARTBEAT step=generate-test free_gib=7.281 power=ac
+1344/2000 1.1s claims=1 valid=True cached=False done=stop
+1345/2000 0.8s claims=0 valid=True cached=False done=stop
+1346/2000 1.3s claims=1 valid=True cached=False done=stop
+1347/2000 1.2s claims=1 valid=True cached=False done=stop
+1348/2000 1.2s claims=1 valid=True cached=False done=stop
+1349/2000 1.5s claims=1 valid=True cached=False done=stop
+1350/2000 1.6s claims=1 valid=True cached=False done=stop
+1351/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T15:21:08+00:00 HEARTBEAT step=generate-test free_gib=6.713 power=ac
+1352/2000 1.1s claims=1 valid=True cached=False done=stop
+1353/2000 2.1s claims=3 valid=True cached=False done=stop
+1354/2000 1.3s claims=1 valid=True cached=False done=stop
+1355/2000 1.1s claims=1 valid=True cached=False done=stop
+1356/2000 1.1s claims=1 valid=True cached=False done=stop
+1357/2000 1.0s claims=1 valid=True cached=False done=stop
+1358/2000 1.2s claims=1 valid=True cached=False done=stop
+1359/2000 1.6s claims=2 valid=True cached=False done=stop
+1360/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T15:22:08+00:00 HEARTBEAT step=generate-test free_gib=6.985 power=ac
+1361/2000 1.1s claims=1 valid=True cached=False done=stop
+1362/2000 1.4s claims=1 valid=True cached=False done=stop
+1363/2000 1.3s claims=1 valid=True cached=False done=stop
+1364/2000 1.7s claims=1 valid=True cached=False done=stop
+1365/2000 1.1s claims=1 valid=True cached=False done=stop
+1366/2000 2.0s claims=2 valid=True cached=False done=stop
+1367/2000 1.1s claims=1 valid=True cached=False done=stop
+1368/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T15:23:08+00:00 HEARTBEAT step=generate-test free_gib=6.797 power=ac
+1369/2000 1.3s claims=1 valid=True cached=False done=stop
+1370/2000 1.4s claims=1 valid=True cached=False done=stop
+1371/2000 1.4s claims=1 valid=True cached=False done=stop
+1372/2000 1.3s claims=1 valid=True cached=False done=stop
+1373/2000 1.1s claims=1 valid=True cached=False done=stop
+1374/2000 1.0s claims=1 valid=True cached=False done=stop
+1375/2000 1.1s claims=1 valid=True cached=False done=stop
+1376/2000 1.4s claims=1 valid=True cached=False done=stop
+1377/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T15:24:08+00:00 HEARTBEAT step=generate-test free_gib=7.069 power=ac
+1378/2000 1.1s claims=1 valid=True cached=False done=stop
+1379/2000 1.4s claims=1 valid=True cached=False done=stop
+1380/2000 1.2s claims=1 valid=True cached=False done=stop
+1381/2000 1.7s claims=1 valid=True cached=False done=stop
+1382/2000 1.1s claims=1 valid=True cached=False done=stop
+1383/2000 1.4s claims=1 valid=True cached=False done=stop
+1384/2000 1.0s claims=1 valid=True cached=False done=stop
+1385/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T15:25:08+00:00 HEARTBEAT step=generate-test free_gib=6.724 power=ac
+1386/2000 1.6s claims=2 valid=True cached=False done=stop
+1387/2000 1.0s claims=1 valid=True cached=False done=stop
+1388/2000 1.0s claims=1 valid=True cached=False done=stop
+1389/2000 1.3s claims=1 valid=True cached=False done=stop
+1390/2000 2.3s claims=2 valid=True cached=False done=stop
+1391/2000 1.1s claims=1 valid=True cached=False done=stop
+1392/2000 1.0s claims=1 valid=True cached=False done=stop
+1393/2000 0.8s claims=0 valid=True cached=False done=stop
+1394/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T15:26:08+00:00 HEARTBEAT step=generate-test free_gib=6.826 power=ac
+1395/2000 1.1s claims=1 valid=True cached=False done=stop
+1396/2000 1.3s claims=1 valid=True cached=False done=stop
+1397/2000 1.5s claims=1 valid=True cached=False done=stop
+1398/2000 1.1s claims=1 valid=True cached=False done=stop
+1399/2000 1.3s claims=1 valid=True cached=False done=stop
+1400/2000 1.1s claims=1 valid=True cached=False done=stop
+1401/2000 1.1s claims=1 valid=True cached=False done=stop
+1402/2000 1.4s claims=1 valid=True cached=False done=stop
+1403/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T15:27:08+00:00 HEARTBEAT step=generate-test free_gib=7.454 power=ac
+1404/2000 0.7s claims=0 valid=True cached=False done=stop
+1405/2000 1.9s claims=2 valid=True cached=False done=stop
+1406/2000 2.6s claims=2 valid=True cached=False done=stop
+1407/2000 1.0s claims=1 valid=True cached=False done=stop
+1408/2000 1.1s claims=1 valid=True cached=False done=stop
+1409/2000 1.2s claims=1 valid=True cached=False done=stop
+1410/2000 1.1s claims=1 valid=True cached=False done=stop
+1411/2000 1.4s claims=1 valid=True cached=False done=stop
+1412/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T15:28:08+00:00 HEARTBEAT step=generate-test free_gib=7.442 power=ac
+1413/2000 1.2s claims=1 valid=True cached=False done=stop
+1414/2000 1.2s claims=1 valid=True cached=False done=stop
+1415/2000 1.0s claims=1 valid=True cached=False done=stop
+1416/2000 1.1s claims=1 valid=True cached=False done=stop
+1417/2000 1.8s claims=2 valid=True cached=False done=stop
+1418/2000 1.4s claims=1 valid=True cached=False done=stop
+1419/2000 0.7s claims=0 valid=True cached=False done=stop
+1420/2000 0.8s claims=0 valid=True cached=False done=stop
+2026-11-30T15:29:08+00:00 HEARTBEAT step=generate-test free_gib=6.796 power=ac
+1421/2000 1.0s claims=1 valid=True cached=False done=stop
+1422/2000 0.8s claims=0 valid=True cached=False done=stop
+1423/2000 1.6s claims=1 valid=True cached=False done=stop
+1424/2000 1.1s claims=1 valid=True cached=False done=stop
+1425/2000 1.1s claims=1 valid=True cached=False done=stop
+1426/2000 1.1s claims=1 valid=True cached=False done=stop
+1427/2000 1.3s claims=1 valid=True cached=False done=stop
+1428/2000 1.2s claims=1 valid=True cached=False done=stop
+1429/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T15:30:08+00:00 HEARTBEAT step=generate-test free_gib=7.152 power=ac
+1430/2000 1.3s claims=2 valid=True cached=False done=stop
+1431/2000 1.2s claims=1 valid=True cached=False done=stop
+1432/2000 1.2s claims=1 valid=True cached=False done=stop
+1433/2000 1.1s claims=1 valid=True cached=False done=stop
+1434/2000 1.0s claims=1 valid=True cached=False done=stop
+1435/2000 1.6s claims=1 valid=True cached=False done=stop
+1436/2000 1.1s claims=1 valid=True cached=False done=stop
+1437/2000 0.8s claims=0 valid=True cached=False done=stop
+2026-11-30T15:31:08+00:00 HEARTBEAT step=generate-test free_gib=6.710 power=ac
+1438/2000 1.1s claims=1 valid=True cached=False done=stop
+1439/2000 0.8s claims=0 valid=True cached=False done=stop
+1440/2000 1.4s claims=1 valid=True cached=False done=stop
+1441/2000 1.2s claims=1 valid=True cached=False done=stop
+1442/2000 0.8s claims=0 valid=True cached=False done=stop
+1443/2000 1.4s claims=1 valid=True cached=False done=stop
+1444/2000 2.1s claims=3 valid=True cached=False done=stop
+1445/2000 1.6s claims=1 valid=True cached=False done=stop
+1446/2000 1.0s claims=1 valid=True cached=False done=stop
+2026-11-30T15:32:08+00:00 HEARTBEAT step=generate-test free_gib=6.716 power=ac
+1447/2000 1.0s claims=1 valid=True cached=False done=stop
+1448/2000 1.1s claims=1 valid=True cached=False done=stop
+1449/2000 0.7s claims=0 valid=True cached=False done=stop
+1450/2000 1.4s claims=1 valid=True cached=False done=stop
+1451/2000 2.2s claims=2 valid=True cached=False done=stop
+1452/2000 1.0s claims=1 valid=True cached=False done=stop
+1453/2000 1.2s claims=1 valid=True cached=False done=stop
+1454/2000 2.1s claims=2 valid=True cached=False done=stop
+1455/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T15:33:08+00:00 HEARTBEAT step=generate-test free_gib=7.203 power=ac
+1456/2000 1.1s claims=1 valid=True cached=False done=stop
+1457/2000 1.2s claims=1 valid=True cached=False done=stop
+1458/2000 1.3s claims=1 valid=True cached=False done=stop
+1459/2000 0.8s claims=1 valid=True cached=False done=stop
+1460/2000 1.2s claims=1 valid=True cached=False done=stop
+1461/2000 0.7s claims=0 valid=True cached=False done=stop
+1462/2000 1.1s claims=1 valid=True cached=False done=stop
+1463/2000 1.0s claims=1 valid=True cached=False done=stop
+1464/2000 0.9s claims=1 valid=True cached=False done=stop
+1465/2000 0.9s claims=1 valid=True cached=False done=stop
+1466/2000 1.0s claims=1 valid=True cached=False done=stop
+1467/2000 1.0s claims=1 valid=True cached=False done=stop
+1468/2000 0.6s claims=0 valid=True cached=False done=stop
+1469/2000 0.5s claims=0 valid=True cached=False done=stop
+2026-11-30T15:34:08+00:00 HEARTBEAT step=generate-test free_gib=6.405 power=ac
+1470/2000 1.2s claims=1 valid=True cached=False done=stop
+1471/2000 1.1s claims=1 valid=True cached=False done=stop
+1472/2000 1.2s claims=1 valid=True cached=False done=stop
+1473/2000 1.1s claims=1 valid=True cached=False done=stop
+1474/2000 1.0s claims=1 valid=True cached=False done=stop
+1475/2000 1.1s claims=1 valid=True cached=False done=stop
+1476/2000 0.6s claims=0 valid=True cached=False done=stop
+1477/2000 0.9s claims=1 valid=True cached=False done=stop
+1478/2000 1.1s claims=1 valid=True cached=False done=stop
+1479/2000 1.0s claims=1 valid=True cached=False done=stop
+1480/2000 2.0s claims=2 valid=True cached=False done=stop
+1481/2000 1.5s claims=1 valid=True cached=False done=stop
+1482/2000 1.1s claims=1 valid=True cached=False done=stop
+1483/2000 1.1s claims=1 valid=True cached=False done=stop
+1484/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T15:35:08+00:00 HEARTBEAT step=generate-test free_gib=6.296 power=ac
+1485/2000 1.2s claims=1 valid=True cached=False done=stop
+1486/2000 1.1s claims=1 valid=True cached=False done=stop
+1487/2000 0.9s claims=1 valid=True cached=False done=stop
+1488/2000 1.0s claims=1 valid=True cached=False done=stop
+1489/2000 1.0s claims=1 valid=True cached=False done=stop
+1490/2000 1.0s claims=1 valid=True cached=False done=stop
+1491/2000 1.3s claims=1 valid=True cached=False done=stop
+1492/2000 1.3s claims=1 valid=True cached=False done=stop
+1493/2000 1.2s claims=1 valid=True cached=False done=stop
+1494/2000 1.0s claims=1 valid=True cached=False done=stop
+1495/2000 0.8s claims=1 valid=True cached=False done=stop
+1496/2000 0.9s claims=1 valid=True cached=False done=stop
+1497/2000 1.0s claims=1 valid=True cached=False done=stop
+1498/2000 1.4s claims=2 valid=True cached=False done=stop
+2026-11-30T15:36:08+00:00 HEARTBEAT step=generate-test free_gib=6.006 power=ac
+1499/2000 1.1s claims=1 valid=True cached=False done=stop
+1500/2000 1.5s claims=1 valid=True cached=False done=stop
+1501/2000 0.9s claims=1 valid=True cached=False done=stop
+1502/2000 1.0s claims=1 valid=True cached=False done=stop
+1503/2000 1.0s claims=1 valid=True cached=False done=stop
+1504/2000 1.1s claims=1 valid=True cached=False done=stop
+1505/2000 0.9s claims=1 valid=True cached=False done=stop
+1506/2000 0.9s claims=1 valid=True cached=False done=stop
+1507/2000 1.0s claims=1 valid=True cached=False done=stop
+1508/2000 1.6s claims=1 valid=True cached=False done=stop
+1509/2000 1.1s claims=1 valid=True cached=False done=stop
+1510/2000 1.1s claims=1 valid=True cached=False done=stop
+1511/2000 0.9s claims=1 valid=True cached=False done=stop
+1512/2000 1.0s claims=1 valid=True cached=False done=stop
+1513/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T15:37:08+00:00 HEARTBEAT step=generate-test free_gib=6.617 power=ac
+1514/2000 1.7s claims=2 valid=True cached=False done=stop
+1515/2000 1.0s claims=1 valid=True cached=False done=stop
+1516/2000 1.3s claims=2 valid=True cached=False done=stop
+1517/2000 1.3s claims=1 valid=True cached=False done=stop
+1518/2000 1.4s claims=1 valid=True cached=False done=stop
+1519/2000 0.9s claims=1 valid=True cached=False done=stop
+1520/2000 1.0s claims=1 valid=True cached=False done=stop
+1521/2000 1.0s claims=1 valid=True cached=False done=stop
+1522/2000 0.9s claims=1 valid=True cached=False done=stop
+1523/2000 1.0s claims=1 valid=True cached=False done=stop
+1524/2000 0.9s claims=1 valid=True cached=False done=stop
+1525/2000 0.9s claims=1 valid=True cached=False done=stop
+1526/2000 0.7s claims=0 valid=True cached=False done=stop
+1527/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T15:38:08+00:00 HEARTBEAT step=generate-test free_gib=6.156 power=ac
+1528/2000 0.9s claims=1 valid=True cached=False done=stop
+1529/2000 1.0s claims=1 valid=True cached=False done=stop
+1530/2000 0.9s claims=1 valid=True cached=False done=stop
+1531/2000 1.1s claims=1 valid=True cached=False done=stop
+1532/2000 1.0s claims=1 valid=True cached=False done=stop
+1533/2000 1.4s claims=1 valid=True cached=False done=stop
+1534/2000 1.3s claims=2 valid=True cached=False done=stop
+1535/2000 1.1s claims=1 valid=True cached=False done=stop
+1536/2000 1.0s claims=1 valid=True cached=False done=stop
+1537/2000 1.1s claims=1 valid=True cached=False done=stop
+1538/2000 1.3s claims=1 valid=True cached=False done=stop
+1539/2000 0.9s claims=1 valid=True cached=False done=stop
+1540/2000 1.0s claims=1 valid=True cached=False done=stop
+1541/2000 0.9s claims=1 valid=True cached=False done=stop
+1542/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T15:39:08+00:00 HEARTBEAT step=generate-test free_gib=6.349 power=ac
+1543/2000 0.8s claims=1 valid=True cached=False done=stop
+1544/2000 1.0s claims=1 valid=True cached=False done=stop
+1545/2000 1.2s claims=1 valid=True cached=False done=stop
+1546/2000 1.4s claims=2 valid=True cached=False done=stop
+1547/2000 0.6s claims=0 valid=True cached=False done=stop
+1548/2000 0.6s claims=0 valid=True cached=False done=stop
+1549/2000 1.1s claims=1 valid=True cached=False done=stop
+1550/2000 0.6s claims=0 valid=True cached=False done=stop
+1551/2000 1.5s claims=2 valid=True cached=False done=stop
+1552/2000 1.0s claims=1 valid=True cached=False done=stop
+1553/2000 0.9s claims=1 valid=True cached=False done=stop
+1554/2000 1.5s claims=1 valid=True cached=False done=stop
+1555/2000 0.9s claims=1 valid=True cached=False done=stop
+1556/2000 0.9s claims=1 valid=True cached=False done=stop
+1557/2000 1.7s claims=3 valid=True cached=False done=stop
+2026-11-30T15:40:08+00:00 HEARTBEAT step=generate-test free_gib=6.292 power=ac
+1558/2000 1.3s claims=1 valid=True cached=False done=stop
+1559/2000 1.0s claims=1 valid=True cached=False done=stop
+1560/2000 0.9s claims=1 valid=True cached=False done=stop
+1561/2000 1.8s claims=2 valid=True cached=False done=stop
+1562/2000 1.0s claims=1 valid=True cached=False done=stop
+1563/2000 1.0s claims=1 valid=True cached=False done=stop
+1564/2000 1.1s claims=1 valid=True cached=False done=stop
+1565/2000 1.3s claims=1 valid=True cached=False done=stop
+1566/2000 1.0s claims=1 valid=True cached=False done=stop
+1567/2000 2.1s claims=3 valid=True cached=False done=stop
+1568/2000 1.0s claims=1 valid=True cached=False done=stop
+1569/2000 1.5s claims=1 valid=True cached=False done=stop
+1570/2000 1.0s claims=1 valid=True cached=False done=stop
+1571/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T15:41:08+00:00 HEARTBEAT step=generate-test free_gib=6.336 power=ac
+1572/2000 1.0s claims=1 valid=True cached=False done=stop
+1573/2000 1.0s claims=1 valid=True cached=False done=stop
+1574/2000 0.9s claims=1 valid=True cached=False done=stop
+1575/2000 1.6s claims=3 valid=True cached=False done=stop
+1576/2000 1.1s claims=1 valid=True cached=False done=stop
+1577/2000 1.1s claims=1 valid=True cached=False done=stop
+1578/2000 1.1s claims=1 valid=True cached=False done=stop
+1579/2000 0.9s claims=1 valid=True cached=False done=stop
+1580/2000 0.9s claims=1 valid=True cached=False done=stop
+1581/2000 1.0s claims=1 valid=True cached=False done=stop
+1582/2000 2.1s claims=3 valid=True cached=False done=stop
+1583/2000 1.0s claims=1 valid=True cached=False done=stop
+1584/2000 1.7s claims=2 valid=True cached=False done=stop
+2026-11-30T15:42:08+00:00 HEARTBEAT step=generate-test free_gib=6.347 power=ac
+1585/2000 0.8s claims=0 valid=True cached=False done=stop
+1586/2000 1.9s claims=3 valid=True cached=False done=stop
+1587/2000 1.0s claims=1 valid=True cached=False done=stop
+1588/2000 1.3s claims=1 valid=True cached=False done=stop
+1589/2000 1.2s claims=1 valid=True cached=False done=stop
+1590/2000 1.2s claims=1 valid=True cached=False done=stop
+1591/2000 1.1s claims=1 valid=True cached=False done=stop
+1592/2000 1.3s claims=1 valid=True cached=False done=stop
+1593/2000 0.8s claims=0 valid=True cached=False done=stop
+1594/2000 1.6s claims=1 valid=True cached=False done=stop
+2026-11-30T15:43:08+00:00 HEARTBEAT step=generate-test free_gib=6.899 power=ac
+1595/2000 1.4s claims=1 valid=True cached=False done=stop
+1596/2000 1.0s claims=1 valid=True cached=False done=stop
+1597/2000 1.5s claims=1 valid=True cached=False done=stop
+1598/2000 1.0s claims=1 valid=True cached=False done=stop
+1599/2000 1.2s claims=1 valid=True cached=False done=stop
+1600/2000 0.7s claims=0 valid=True cached=False done=stop
+1601/2000 1.5s claims=1 valid=True cached=False done=stop
+1602/2000 1.1s claims=1 valid=True cached=False done=stop
+1603/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T15:44:08+00:00 HEARTBEAT step=generate-test free_gib=7.215 power=ac
+1604/2000 1.5s claims=1 valid=True cached=False done=stop
+1605/2000 1.2s claims=1 valid=True cached=False done=stop
+1606/2000 1.9s claims=3 valid=True cached=False done=stop
+1607/2000 1.1s claims=1 valid=True cached=False done=stop
+1608/2000 1.2s claims=1 valid=True cached=False done=stop
+1609/2000 1.5s claims=1 valid=True cached=False done=stop
+1610/2000 1.0s claims=1 valid=True cached=False done=stop
+1611/2000 1.2s claims=1 valid=True cached=False done=stop
+1612/2000 1.4s claims=1 valid=True cached=False done=stop
+2026-11-30T15:45:08+00:00 HEARTBEAT step=generate-test free_gib=7.276 power=ac
+1613/2000 1.1s claims=1 valid=True cached=False done=stop
+1614/2000 1.4s claims=1 valid=True cached=False done=stop
+1615/2000 1.4s claims=1 valid=True cached=False done=stop
+1616/2000 1.1s claims=1 valid=True cached=False done=stop
+1617/2000 1.4s claims=1 valid=True cached=False done=stop
+1618/2000 1.4s claims=1 valid=True cached=False done=stop
+1619/2000 1.1s claims=1 valid=True cached=False done=stop
+1620/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T15:46:08+00:00 HEARTBEAT step=generate-test free_gib=6.561 power=ac
+1621/2000 1.1s claims=1 valid=True cached=False done=stop
+1622/2000 1.3s claims=1 valid=True cached=False done=stop
+1623/2000 1.3s claims=1 valid=True cached=False done=stop
+1624/2000 1.3s claims=1 valid=True cached=False done=stop
+1625/2000 1.1s claims=1 valid=True cached=False done=stop
+1626/2000 1.9s claims=3 valid=True cached=False done=stop
+1627/2000 1.1s claims=1 valid=True cached=False done=stop
+1628/2000 1.0s claims=1 valid=True cached=False done=stop
+1629/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T15:47:08+00:00 HEARTBEAT step=generate-test free_gib=6.591 power=ac
+1630/2000 1.5s claims=1 valid=True cached=False done=stop
+1631/2000 1.5s claims=1 valid=True cached=False done=stop
+1632/2000 1.4s claims=1 valid=True cached=False done=stop
+1633/2000 1.7s claims=1 valid=True cached=False done=stop
+1634/2000 1.1s claims=1 valid=True cached=False done=stop
+1635/2000 1.0s claims=1 valid=True cached=False done=stop
+1636/2000 1.2s claims=1 valid=True cached=False done=stop
+1637/2000 1.2s claims=1 valid=True cached=False done=stop
+1638/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T15:48:08+00:00 HEARTBEAT step=generate-test free_gib=6.635 power=ac
+1639/2000 1.1s claims=1 valid=True cached=False done=stop
+1640/2000 1.7s claims=2 valid=True cached=False done=stop
+1641/2000 1.3s claims=1 valid=True cached=False done=stop
+1642/2000 0.8s claims=0 valid=True cached=False done=stop
+1643/2000 1.1s claims=1 valid=True cached=False done=stop
+1644/2000 1.5s claims=1 valid=True cached=False done=stop
+1645/2000 0.7s claims=0 valid=True cached=False done=stop
+1646/2000 1.1s claims=1 valid=True cached=False done=stop
+1647/2000 0.9s claims=1 valid=True cached=False done=stop
+2026-11-30T15:49:08+00:00 HEARTBEAT step=generate-test free_gib=6.956 power=ac
+1648/2000 1.2s claims=1 valid=True cached=False done=stop
+1649/2000 3.2s claims=3 valid=True cached=False done=stop
+1650/2000 0.8s claims=0 valid=True cached=False done=stop
+1651/2000 1.1s claims=1 valid=True cached=False done=stop
+1652/2000 1.3s claims=1 valid=True cached=False done=stop
+1653/2000 1.1s claims=1 valid=True cached=False done=stop
+1654/2000 1.1s claims=1 valid=True cached=False done=stop
+1655/2000 0.9s claims=0 valid=True cached=False done=stop
+1656/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T15:50:08+00:00 HEARTBEAT step=generate-test free_gib=7.012 power=ac
+1657/2000 1.5s claims=1 valid=True cached=False done=stop
+1658/2000 1.7s claims=1 valid=True cached=False done=stop
+1659/2000 1.2s claims=1 valid=True cached=False done=stop
+1660/2000 1.2s claims=1 valid=True cached=False done=stop
+1661/2000 2.1s claims=2 valid=True cached=False done=stop
+1662/2000 1.4s claims=1 valid=True cached=False done=stop
+1663/2000 1.2s claims=1 valid=True cached=False done=stop
+1664/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T15:51:08+00:00 HEARTBEAT step=generate-test free_gib=6.543 power=ac
+1665/2000 1.2s claims=1 valid=True cached=False done=stop
+1666/2000 0.8s claims=0 valid=True cached=False done=stop
+1667/2000 1.2s claims=1 valid=True cached=False done=stop
+1668/2000 1.2s claims=1 valid=True cached=False done=stop
+1669/2000 1.1s claims=1 valid=True cached=False done=stop
+1670/2000 1.2s claims=1 valid=True cached=False done=stop
+1671/2000 1.7s claims=2 valid=True cached=False done=stop
+1672/2000 1.1s claims=1 valid=True cached=False done=stop
+1673/2000 1.4s claims=1 valid=True cached=False done=stop
+2026-11-30T15:52:08+00:00 HEARTBEAT step=generate-test free_gib=6.653 power=ac
+1674/2000 0.9s claims=1 valid=True cached=False done=stop
+1675/2000 1.3s claims=1 valid=True cached=False done=stop
+1676/2000 1.0s claims=1 valid=True cached=False done=stop
+1677/2000 1.0s claims=1 valid=True cached=False done=stop
+1678/2000 1.2s claims=1 valid=True cached=False done=stop
+1679/2000 1.2s claims=1 valid=True cached=False done=stop
+1680/2000 1.0s claims=1 valid=True cached=False done=stop
+1681/2000 1.3s claims=1 valid=True cached=False done=stop
+1682/2000 1.4s claims=1 valid=True cached=False done=stop
+2026-11-30T15:53:08+00:00 HEARTBEAT step=generate-test free_gib=6.681 power=ac
+1683/2000 1.2s claims=1 valid=True cached=False done=stop
+1684/2000 0.8s claims=0 valid=True cached=False done=stop
+1685/2000 1.1s claims=1 valid=True cached=False done=stop
+1686/2000 1.0s claims=1 valid=True cached=False done=stop
+1687/2000 1.3s claims=1 valid=True cached=False done=stop
+1688/2000 1.5s claims=1 valid=True cached=False done=stop
+1689/2000 1.3s claims=1 valid=True cached=False done=stop
+1690/2000 1.4s claims=1 valid=True cached=False done=stop
+1691/2000 2.1s claims=3 valid=True cached=False done=stop
+2026-11-30T15:54:08+00:00 HEARTBEAT step=generate-test free_gib=6.704 power=ac
+1692/2000 1.0s claims=1 valid=True cached=False done=stop
+1693/2000 1.1s claims=1 valid=True cached=False done=stop
+1694/2000 1.2s claims=1 valid=True cached=False done=stop
+1695/2000 1.4s claims=1 valid=True cached=False done=stop
+1696/2000 1.3s claims=1 valid=True cached=False done=stop
+1697/2000 1.2s claims=1 valid=True cached=False done=stop
+1698/2000 1.2s claims=1 valid=True cached=False done=stop
+1699/2000 1.1s claims=1 valid=True cached=False done=stop
+1700/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T15:55:08+00:00 HEARTBEAT step=generate-test free_gib=6.666 power=ac
+1701/2000 1.3s claims=1 valid=True cached=False done=stop
+1702/2000 3.3s claims=8 valid=True cached=False done=stop
+1703/2000 1.2s claims=1 valid=True cached=False done=stop
+1704/2000 1.3s claims=1 valid=True cached=False done=stop
+1705/2000 2.3s claims=4 valid=True cached=False done=stop
+1706/2000 1.2s claims=1 valid=True cached=False done=stop
+1707/2000 1.4s claims=1 valid=True cached=False done=stop
+1708/2000 1.3s claims=1 valid=True cached=False done=stop
+1709/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T15:56:08+00:00 HEARTBEAT step=generate-test free_gib=7.193 power=ac
+1710/2000 1.4s claims=1 valid=True cached=False done=stop
+1711/2000 1.5s claims=2 valid=True cached=False done=stop
+1712/2000 1.1s claims=1 valid=True cached=False done=stop
+1713/2000 1.3s claims=1 valid=True cached=False done=stop
+1714/2000 1.2s claims=1 valid=True cached=False done=stop
+1715/2000 1.3s claims=1 valid=True cached=False done=stop
+1716/2000 1.4s claims=1 valid=True cached=False done=stop
+1717/2000 1.1s claims=1 valid=True cached=False done=stop
+1718/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T15:57:08+00:00 HEARTBEAT step=generate-test free_gib=7.191 power=ac
+1719/2000 1.3s claims=1 valid=True cached=False done=stop
+1720/2000 1.4s claims=1 valid=True cached=False done=stop
+1721/2000 1.1s claims=1 valid=True cached=False done=stop
+1722/2000 1.4s claims=1 valid=True cached=False done=stop
+1723/2000 0.7s claims=0 valid=True cached=False done=stop
+1724/2000 1.3s claims=1 valid=True cached=False done=stop
+1725/2000 1.7s claims=2 valid=True cached=False done=stop
+1726/2000 0.9s claims=1 valid=True cached=False done=stop
+2026-11-30T15:58:08+00:00 HEARTBEAT step=generate-test free_gib=6.597 power=ac
+1727/2000 1.1s claims=1 valid=True cached=False done=stop
+1728/2000 1.1s claims=1 valid=True cached=False done=stop
+1729/2000 1.4s claims=1 valid=True cached=False done=stop
+1730/2000 1.1s claims=1 valid=True cached=False done=stop
+1731/2000 1.2s claims=1 valid=True cached=False done=stop
+1732/2000 1.4s claims=1 valid=True cached=False done=stop
+1733/2000 1.1s claims=1 valid=True cached=False done=stop
+1734/2000 1.5s claims=1 valid=True cached=False done=stop
+1735/2000 0.9s claims=0 valid=True cached=False done=stop
+2026-11-30T15:59:08+00:00 HEARTBEAT step=generate-test free_gib=6.709 power=ac
+1736/2000 1.2s claims=1 valid=True cached=False done=stop
+1737/2000 1.1s claims=1 valid=True cached=False done=stop
+1738/2000 1.1s claims=1 valid=True cached=False done=stop
+1739/2000 1.3s claims=1 valid=True cached=False done=stop
+1740/2000 1.2s claims=1 valid=True cached=False done=stop
+1741/2000 5.6s claims=0 valid=False cached=False done=length
+1742/2000 1.7s claims=3 valid=True cached=False done=stop
+1743/2000 1.0s claims=1 valid=True cached=False done=stop
+1744/2000 0.9s claims=1 valid=True cached=False done=stop
+1745/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T16:00:08+00:00 HEARTBEAT step=generate-test free_gib=7.017 power=ac
+1746/2000 1.0s claims=1 valid=True cached=False done=stop
+1747/2000 1.0s claims=1 valid=True cached=False done=stop
+1748/2000 1.0s claims=1 valid=True cached=False done=stop
+1749/2000 1.0s claims=1 valid=True cached=False done=stop
+1750/2000 1.0s claims=1 valid=True cached=False done=stop
+1751/2000 1.0s claims=1 valid=True cached=False done=stop
+1752/2000 1.0s claims=1 valid=True cached=False done=stop
+1753/2000 1.0s claims=1 valid=True cached=False done=stop
+1754/2000 1.0s claims=1 valid=True cached=False done=stop
+1755/2000 0.9s claims=1 valid=True cached=False done=stop
+1756/2000 0.9s claims=1 valid=True cached=False done=stop
+1757/2000 1.9s claims=2 valid=True cached=False done=stop
+1758/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T16:01:08+00:00 HEARTBEAT step=generate-test free_gib=6.727 power=ac
+1759/2000 0.9s claims=1 valid=True cached=False done=stop
+1760/2000 0.8s claims=0 valid=True cached=False done=stop
+1761/2000 0.9s claims=1 valid=True cached=False done=stop
+1762/2000 1.0s claims=1 valid=True cached=False done=stop
+1763/2000 1.9s claims=1 valid=True cached=False done=stop
+1764/2000 1.1s claims=1 valid=True cached=False done=stop
+1765/2000 0.7s claims=0 valid=True cached=False done=stop
+1766/2000 0.7s claims=0 valid=True cached=False done=stop
+1767/2000 1.3s claims=1 valid=True cached=False done=stop
+1768/2000 1.0s claims=1 valid=True cached=False done=stop
+1769/2000 1.3s claims=1 valid=True cached=False done=stop
+1770/2000 1.1s claims=1 valid=True cached=False done=stop
+1771/2000 1.0s claims=1 valid=True cached=False done=stop
+2026-11-30T16:02:08+00:00 HEARTBEAT step=generate-test free_gib=6.432 power=ac
+1772/2000 0.9s claims=1 valid=True cached=False done=stop
+1773/2000 0.7s claims=0 valid=True cached=False done=stop
+1774/2000 1.4s claims=1 valid=True cached=False done=stop
+1775/2000 1.3s claims=1 valid=True cached=False done=stop
+1776/2000 0.7s claims=0 valid=True cached=False done=stop
+1777/2000 1.1s claims=1 valid=True cached=False done=stop
+1778/2000 0.9s claims=1 valid=True cached=False done=stop
+1779/2000 1.0s claims=1 valid=True cached=False done=stop
+1780/2000 1.0s claims=1 valid=True cached=False done=stop
+1781/2000 1.1s claims=1 valid=True cached=False done=stop
+1782/2000 1.2s claims=1 valid=True cached=False done=stop
+1783/2000 1.0s claims=1 valid=True cached=False done=stop
+1784/2000 1.3s claims=1 valid=True cached=False done=stop
+1785/2000 0.8s claims=0 valid=True cached=False done=stop
+2026-11-30T16:03:08+00:00 HEARTBEAT step=generate-test free_gib=6.834 power=ac
+1786/2000 1.0s claims=1 valid=True cached=False done=stop
+1787/2000 1.1s claims=1 valid=True cached=False done=stop
+1788/2000 1.1s claims=1 valid=True cached=False done=stop
+1789/2000 1.7s claims=2 valid=True cached=False done=stop
+1790/2000 1.1s claims=1 valid=True cached=False done=stop
+1791/2000 1.7s claims=1 valid=True cached=False done=stop
+1792/2000 1.0s claims=1 valid=True cached=False done=stop
+1793/2000 1.0s claims=1 valid=True cached=False done=stop
+1794/2000 1.3s claims=1 valid=True cached=False done=stop
+1795/2000 0.9s claims=1 valid=True cached=False done=stop
+1796/2000 1.5s claims=1 valid=True cached=False done=stop
+1797/2000 1.1s claims=1 valid=True cached=False done=stop
+1798/2000 1.0s claims=1 valid=True cached=False done=stop
+2026-11-30T16:04:08+00:00 HEARTBEAT step=generate-test free_gib=6.825 power=ac
+1799/2000 1.1s claims=1 valid=True cached=False done=stop
+1800/2000 1.1s claims=1 valid=True cached=False done=stop
+1801/2000 0.8s claims=0 valid=True cached=False done=stop
+1802/2000 1.1s claims=1 valid=True cached=False done=stop
+1803/2000 1.1s claims=1 valid=True cached=False done=stop
+1804/2000 1.0s claims=1 valid=True cached=False done=stop
+1805/2000 1.0s claims=1 valid=True cached=False done=stop
+1806/2000 1.3s claims=1 valid=True cached=False done=stop
+1807/2000 1.4s claims=1 valid=True cached=False done=stop
+1808/2000 1.2s claims=1 valid=True cached=False done=stop
+1809/2000 1.4s claims=1 valid=True cached=False done=stop
+2026-11-30T16:05:08+00:00 HEARTBEAT step=generate-test free_gib=6.506 power=ac
+1810/2000 2.0s claims=3 valid=True cached=False done=stop
+1811/2000 1.5s claims=1 valid=True cached=False done=stop
+1812/2000 1.2s claims=1 valid=True cached=False done=stop
+1813/2000 1.1s claims=1 valid=True cached=False done=stop
+1814/2000 1.5s claims=1 valid=True cached=False done=stop
+1815/2000 1.3s claims=1 valid=True cached=False done=stop
+1816/2000 1.3s claims=1 valid=True cached=False done=stop
+1817/2000 1.1s claims=1 valid=True cached=False done=stop
+1818/2000 1.3s claims=1 valid=True cached=False done=stop
+2026-11-30T16:06:08+00:00 HEARTBEAT step=generate-test free_gib=6.512 power=ac
+1819/2000 1.2s claims=1 valid=True cached=False done=stop
+1820/2000 1.5s claims=1 valid=True cached=False done=stop
+1821/2000 1.8s claims=2 valid=True cached=False done=stop
+1822/2000 1.2s claims=1 valid=True cached=False done=stop
+1823/2000 1.6s claims=1 valid=True cached=False done=stop
+1824/2000 1.4s claims=1 valid=True cached=False done=stop
+1825/2000 1.0s claims=1 valid=True cached=False done=stop
+1826/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T16:07:08+00:00 HEARTBEAT step=generate-test free_gib=6.452 power=ac
+1827/2000 1.4s claims=1 valid=True cached=False done=stop
+1828/2000 1.1s claims=1 valid=True cached=False done=stop
+1829/2000 1.1s claims=1 valid=True cached=False done=stop
+1830/2000 1.3s claims=1 valid=True cached=False done=stop
+1831/2000 1.1s claims=1 valid=True cached=False done=stop
+1832/2000 1.2s claims=1 valid=True cached=False done=stop
+1833/2000 1.5s claims=1 valid=True cached=False done=stop
+1834/2000 1.1s claims=1 valid=True cached=False done=stop
+1835/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T16:08:08+00:00 HEARTBEAT step=generate-test free_gib=6.431 power=ac
+1836/2000 1.0s claims=1 valid=True cached=False done=stop
+1837/2000 1.4s claims=1 valid=True cached=False done=stop
+1838/2000 1.1s claims=1 valid=True cached=False done=stop
+1839/2000 1.3s claims=1 valid=True cached=False done=stop
+1840/2000 1.2s claims=1 valid=True cached=False done=stop
+1841/2000 1.1s claims=1 valid=True cached=False done=stop
+1842/2000 1.5s claims=1 valid=True cached=False done=stop
+1843/2000 2.3s claims=2 valid=True cached=False done=stop
+2026-11-30T16:09:08+00:00 HEARTBEAT step=generate-test free_gib=6.629 power=ac
+1844/2000 4.0s claims=4 valid=True cached=False done=stop
+1845/2000 1.2s claims=1 valid=True cached=False done=stop
+1846/2000 1.1s claims=1 valid=True cached=False done=stop
+1847/2000 1.4s claims=1 valid=True cached=False done=stop
+1848/2000 1.0s claims=1 valid=True cached=False done=stop
+1849/2000 2.0s claims=1 valid=True cached=False done=stop
+1850/2000 1.0s claims=1 valid=True cached=False done=stop
+1851/2000 1.4s claims=1 valid=True cached=False done=stop
+1852/2000 0.8s claims=0 valid=True cached=False done=stop
+2026-11-30T16:10:08+00:00 HEARTBEAT step=generate-test free_gib=6.621 power=ac
+1853/2000 1.1s claims=1 valid=True cached=False done=stop
+1854/2000 1.2s claims=1 valid=True cached=False done=stop
+1855/2000 1.2s claims=1 valid=True cached=False done=stop
+1856/2000 1.3s claims=1 valid=True cached=False done=stop
+1857/2000 1.5s claims=1 valid=True cached=False done=stop
+1858/2000 1.7s claims=1 valid=True cached=False done=stop
+1859/2000 1.1s claims=1 valid=True cached=False done=stop
+1860/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T16:11:08+00:00 HEARTBEAT step=generate-test free_gib=6.605 power=ac
+1861/2000 2.0s claims=1 valid=True cached=False done=stop
+1862/2000 1.4s claims=1 valid=True cached=False done=stop
+1863/2000 1.4s claims=1 valid=True cached=False done=stop
+1864/2000 1.4s claims=1 valid=True cached=False done=stop
+1865/2000 1.2s claims=1 valid=True cached=False done=stop
+1866/2000 1.8s claims=1 valid=True cached=False done=stop
+1867/2000 0.7s claims=0 valid=True cached=False done=stop
+1868/2000 1.5s claims=2 valid=True cached=False done=stop
+1869/2000 1.0s claims=1 valid=True cached=False done=stop
+2026-11-30T16:12:08+00:00 HEARTBEAT step=generate-test free_gib=6.687 power=ac
+1870/2000 1.2s claims=1 valid=True cached=False done=stop
+1871/2000 1.1s claims=1 valid=True cached=False done=stop
+1872/2000 1.1s claims=1 valid=True cached=False done=stop
+1873/2000 1.1s claims=1 valid=True cached=False done=stop
+1874/2000 1.0s claims=1 valid=True cached=False done=stop
+1875/2000 1.2s claims=1 valid=True cached=False done=stop
+1876/2000 1.1s claims=1 valid=True cached=False done=stop
+1877/2000 1.3s claims=1 valid=True cached=False done=stop
+1878/2000 2.8s claims=5 valid=True cached=False done=stop
+2026-11-30T16:13:08+00:00 HEARTBEAT step=generate-test free_gib=7.192 power=ac
+1879/2000 1.0s claims=1 valid=True cached=False done=stop
+1880/2000 1.7s claims=1 valid=True cached=False done=stop
+1881/2000 1.4s claims=1 valid=True cached=False done=stop
+1882/2000 1.3s claims=1 valid=True cached=False done=stop
+1883/2000 1.1s claims=1 valid=True cached=False done=stop
+1884/2000 0.9s claims=0 valid=True cached=False done=stop
+1885/2000 1.5s claims=1 valid=True cached=False done=stop
+1886/2000 0.8s claims=0 valid=True cached=False done=stop
+1887/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T16:14:08+00:00 HEARTBEAT step=generate-test free_gib=7.336 power=ac
+1888/2000 1.4s claims=1 valid=True cached=False done=stop
+1889/2000 1.2s claims=1 valid=True cached=False done=stop
+1890/2000 1.2s claims=1 valid=True cached=False done=stop
+1891/2000 1.2s claims=1 valid=True cached=False done=stop
+1892/2000 1.2s claims=1 valid=True cached=False done=stop
+1893/2000 1.4s claims=1 valid=True cached=False done=stop
+1894/2000 1.1s claims=1 valid=True cached=False done=stop
+1895/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T16:15:08+00:00 HEARTBEAT step=generate-test free_gib=6.626 power=ac
+1896/2000 1.4s claims=1 valid=True cached=False done=stop
+1897/2000 1.1s claims=1 valid=True cached=False done=stop
+1898/2000 2.0s claims=2 valid=True cached=False done=stop
+1899/2000 1.4s claims=1 valid=True cached=False done=stop
+1900/2000 1.3s claims=1 valid=True cached=False done=stop
+1901/2000 1.1s claims=1 valid=True cached=False done=stop
+1902/2000 1.1s claims=1 valid=True cached=False done=stop
+1903/2000 1.0s claims=1 valid=True cached=False done=stop
+1904/2000 1.4s claims=1 valid=True cached=False done=stop
+2026-11-30T16:16:08+00:00 HEARTBEAT step=generate-test free_gib=6.638 power=ac
+1905/2000 1.1s claims=1 valid=True cached=False done=stop
+1906/2000 1.3s claims=1 valid=True cached=False done=stop
+1907/2000 1.2s claims=1 valid=True cached=False done=stop
+1908/2000 1.2s claims=1 valid=True cached=False done=stop
+1909/2000 1.5s claims=1 valid=True cached=False done=stop
+1910/2000 1.9s claims=1 valid=True cached=False done=stop
+1911/2000 1.4s claims=1 valid=True cached=False done=stop
+1912/2000 1.1s claims=1 valid=True cached=False done=stop
+1913/2000 1.5s claims=2 valid=True cached=False done=stop
+2026-11-30T16:17:08+00:00 HEARTBEAT step=generate-test free_gib=7.013 power=ac
+1914/2000 1.1s claims=1 valid=True cached=False done=stop
+1915/2000 1.2s claims=1 valid=True cached=False done=stop
+1916/2000 1.2s claims=1 valid=True cached=False done=stop
+1917/2000 1.4s claims=1 valid=True cached=False done=stop
+1918/2000 1.2s claims=1 valid=True cached=False done=stop
+1919/2000 0.7s claims=0 valid=True cached=False done=stop
+1920/2000 1.3s claims=1 valid=True cached=False done=stop
+1921/2000 1.5s claims=1 valid=True cached=False done=stop
+1922/2000 1.0s claims=1 valid=True cached=False done=stop
+2026-11-30T16:18:08+00:00 HEARTBEAT step=generate-test free_gib=7.312 power=ac
+1923/2000 1.6s claims=1 valid=True cached=False done=stop
+1924/2000 1.2s claims=1 valid=True cached=False done=stop
+1925/2000 1.3s claims=1 valid=True cached=False done=stop
+1926/2000 2.1s claims=2 valid=True cached=False done=stop
+1927/2000 1.0s claims=1 valid=True cached=False done=stop
+1928/2000 1.2s claims=1 valid=True cached=False done=stop
+1929/2000 1.1s claims=1 valid=True cached=False done=stop
+1930/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T16:19:08+00:00 HEARTBEAT step=generate-test free_gib=6.616 power=ac
+1931/2000 1.2s claims=1 valid=True cached=False done=stop
+1932/2000 1.1s claims=1 valid=True cached=False done=stop
+1933/2000 0.7s claims=0 valid=True cached=False done=stop
+1934/2000 1.6s claims=1 valid=True cached=False done=stop
+1935/2000 1.4s claims=1 valid=True cached=False done=stop
+1936/2000 0.8s claims=0 valid=True cached=False done=stop
+1937/2000 1.0s claims=1 valid=True cached=False done=stop
+1938/2000 1.4s claims=1 valid=True cached=False done=stop
+1939/2000 1.0s claims=1 valid=True cached=False done=stop
+2026-11-30T16:20:08+00:00 HEARTBEAT step=generate-test free_gib=6.616 power=ac
+1940/2000 1.3s claims=1 valid=True cached=False done=stop
+1941/2000 1.1s claims=1 valid=True cached=False done=stop
+1942/2000 1.1s claims=1 valid=True cached=False done=stop
+1943/2000 1.2s claims=1 valid=True cached=False done=stop
+1944/2000 0.9s claims=0 valid=True cached=False done=stop
+1945/2000 1.2s claims=1 valid=True cached=False done=stop
+1946/2000 1.1s claims=1 valid=True cached=False done=stop
+1947/2000 5.9s claims=0 valid=False cached=False done=length
+2026-11-30T16:21:08+00:00 HEARTBEAT step=generate-test free_gib=6.630 power=ac
+1948/2000 1.9s claims=3 valid=True cached=False done=stop
+1949/2000 1.2s claims=1 valid=True cached=False done=stop
+1950/2000 1.2s claims=1 valid=True cached=False done=stop
+1951/2000 1.3s claims=1 valid=True cached=False done=stop
+1952/2000 1.3s claims=1 valid=True cached=False done=stop
+1953/2000 1.1s claims=1 valid=True cached=False done=stop
+1954/2000 1.4s claims=1 valid=True cached=False done=stop
+1955/2000 1.3s claims=1 valid=True cached=False done=stop
+1956/2000 1.5s claims=2 valid=True cached=False done=stop
+2026-11-30T16:22:08+00:00 HEARTBEAT step=generate-test free_gib=6.635 power=ac
+1957/2000 1.1s claims=1 valid=True cached=False done=stop
+1958/2000 1.2s claims=1 valid=True cached=False done=stop
+1959/2000 1.5s claims=2 valid=True cached=False done=stop
+1960/2000 1.3s claims=1 valid=True cached=False done=stop
+1961/2000 2.4s claims=3 valid=True cached=False done=stop
+1962/2000 0.9s claims=0 valid=True cached=False done=stop
+1963/2000 1.3s claims=1 valid=True cached=False done=stop
+1964/2000 1.2s claims=1 valid=True cached=False done=stop
+1965/2000 1.2s claims=1 valid=True cached=False done=stop
+2026-11-30T16:23:08+00:00 HEARTBEAT step=generate-test free_gib=6.593 power=ac
+1966/2000 1.1s claims=1 valid=True cached=False done=stop
+1967/2000 1.6s claims=1 valid=True cached=False done=stop
+1968/2000 0.8s claims=0 valid=True cached=False done=stop
+1969/2000 5.8s claims=0 valid=False cached=False done=length
+1970/2000 1.0s claims=1 valid=True cached=False done=stop
+1971/2000 1.5s claims=1 valid=True cached=False done=stop
+1972/2000 1.7s claims=2 valid=True cached=False done=stop
+1973/2000 1.4s claims=1 valid=True cached=False done=stop
+2026-11-30T16:24:08+00:00 HEARTBEAT step=generate-test free_gib=6.589 power=ac
+1974/2000 3.9s claims=6 valid=True cached=False done=stop
+1975/2000 0.7s claims=0 valid=True cached=False done=stop
+1976/2000 1.0s claims=1 valid=True cached=False done=stop
+1977/2000 3.7s claims=5 valid=True cached=False done=stop
+1978/2000 1.0s claims=0 valid=True cached=False done=stop
+1979/2000 1.3s claims=1 valid=True cached=False done=stop
+1980/2000 1.2s claims=1 valid=True cached=False done=stop
+1981/2000 0.7s claims=0 valid=True cached=False done=stop
+1982/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T16:25:08+00:00 HEARTBEAT step=generate-test free_gib=7.187 power=ac
+1983/2000 1.2s claims=1 valid=True cached=False done=stop
+1984/2000 1.6s claims=2 valid=True cached=False done=stop
+1985/2000 1.2s claims=1 valid=True cached=False done=stop
+1986/2000 1.1s claims=1 valid=True cached=False done=stop
+1987/2000 1.2s claims=1 valid=True cached=False done=stop
+1988/2000 1.1s claims=1 valid=True cached=False done=stop
+1989/2000 0.8s claims=0 valid=True cached=False done=stop
+1990/2000 1.6s claims=1 valid=True cached=False done=stop
+1991/2000 1.5s claims=1 valid=True cached=False done=stop
+2026-11-30T16:26:08+00:00 HEARTBEAT step=generate-test free_gib=7.196 power=ac
+1992/2000 1.3s claims=1 valid=True cached=False done=stop
+1993/2000 1.2s claims=1 valid=True cached=False done=stop
+1994/2000 0.9s claims=0 valid=True cached=False done=stop
+1995/2000 1.3s claims=1 valid=True cached=False done=stop
+1996/2000 1.2s claims=1 valid=True cached=False done=stop
+1997/2000 1.7s claims=1 valid=True cached=False done=stop
+1998/2000 1.1s claims=1 valid=True cached=False done=stop
+1999/2000 1.1s claims=1 valid=True cached=False done=stop
+2026-11-30T16:27:08+00:00 HEARTBEAT step=generate-test free_gib=6.627 power=ac
+2000/2000 1.3s claims=1 valid=True cached=False done=stop
+{
+ "n": 2000,
+ "generation_failed": 0,
+ "truncated_at_num_predict": 5,
+ "schema_valid": 1995,
+ "empty_answers": 161,
+ "empty_answers_on_unanswerable": 152,
+ "unanswerable": 1002,
+ "claims_total": 2092,
+ "atomic_claims_total": 2094,
+ "claims_without_valid_citation": 4,
+ "invalid_citation_refs": 0,
+ "fresh_calls": 2000,
+ "generate_wall_seconds": {
+  "n": 2000,
+  "median": 1.19,
+  "max": 5.9
+ },
+ "output_tokens_max": 256,
+ "memory": {
+  "peak_process_rss_gib": 0.091,
+  "peak_runner_rss_gib": 0.737,
+  "lowest_free_gib": 5.988,
+  "total_gib": 15.638,
+  "abort_below_gib": 0.4
+ }
+}
+2026-11-30T16:27:10+00:00 STEP END generate-test: exit 0 in 217.9 min
+2026-11-30T16:27:10+00:00 unloaded llama3.2:3b (frees RAM and VRAM for the verifiers)
+2026-11-30T16:27:10+00:00 RAM GATE before verify-test-V1: free 7.231 GiB (minimum 2.0)
+2026-11-30T16:27:10+00:00 STEP START verify-test-V1: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_verify --split test --n 2000 --verifier V1 (timeout 11 min)
+2026-11-30T16:28:08+00:00 HEARTBEAT step=verify-test-V1 free_gib=6.693 power=ac
+2026-11-30T16:29:08+00:00 HEARTBEAT step=verify-test-V1 free_gib=6.692 power=ac
+2026-11-30T16:30:08+00:00 HEARTBEAT step=verify-test-V1 free_gib=6.681 power=ac
+{"load_seconds": 2.47, "memory": {"peak_process_rss_gib": 0.694, "peak_runner_rss_gib": 0.05, "lowest_free_gib": 6.657, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 2000, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\test\verify_V1.jsonl sha256=af28ee122d14a4c9ea9c1ebdb31f1d360cc06c74336001141439adad79ac5b4f claims=2094 seconds_total=186.33
+2026-11-30T16:30:48+00:00 STEP END verify-test-V1: exit 0 in 3.6 min
+2026-11-30T16:30:48+00:00 RAM GATE before verify-test-V2: free 7.356 GiB (minimum 2.0)
+2026-11-30T16:30:48+00:00 STEP START verify-test-V2: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_verify --split test --n 2000 --verifier V2 (timeout 41 min)
+2026-11-30T16:31:08+00:00 HEARTBEAT step=verify-test-V2 free_gib=7.051 power=ac
+2026-11-30T16:32:08+00:00 HEARTBEAT step=verify-test-V2 free_gib=6.421 power=ac
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (638 > 512). Running this sequence through the model will result in indexing errors
+2026-11-30T16:33:08+00:00 HEARTBEAT step=verify-test-V2 free_gib=6.418 power=ac
+2026-11-30T16:34:08+00:00 HEARTBEAT step=verify-test-V2 free_gib=6.431 power=ac
+2026-11-30T16:35:08+00:00 HEARTBEAT step=verify-test-V2 free_gib=6.412 power=ac
+2026-11-30T16:36:08+00:00 HEARTBEAT step=verify-test-V2 free_gib=6.370 power=ac
+2026-11-30T16:37:08+00:00 HEARTBEAT step=verify-test-V2 free_gib=6.414 power=ac
+2026-11-30T16:38:08+00:00 HEARTBEAT step=verify-test-V2 free_gib=6.413 power=ac
+2026-11-30T16:39:08+00:00 HEARTBEAT step=verify-test-V2 free_gib=6.430 power=ac
+2026-11-30T16:40:08+00:00 HEARTBEAT step=verify-test-V2 free_gib=6.420 power=ac
+2026-11-30T16:41:08+00:00 HEARTBEAT step=verify-test-V2 free_gib=6.468 power=ac
+2026-11-30T16:42:08+00:00 HEARTBEAT step=verify-test-V2 free_gib=6.465 power=ac
+2026-11-30T16:43:08+00:00 HEARTBEAT step=verify-test-V2 free_gib=6.487 power=ac
+2026-11-30T16:44:08+00:00 HEARTBEAT step=verify-test-V2 free_gib=6.492 power=ac
+2026-11-30T16:45:08+00:00 HEARTBEAT step=verify-test-V2 free_gib=6.332 power=ac
+2026-11-30T16:46:08+00:00 HEARTBEAT step=verify-test-V2 free_gib=6.404 power=ac
+{"load_seconds": 44.05, "memory": {"peak_process_rss_gib": 1.013, "peak_runner_rss_gib": 0.047, "lowest_free_gib": 6.225, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 2000, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\test\verify_V2.jsonl sha256=9e0a617969475f2ce04a43955b164982000b104f65846fcdf1e542c1974dc3d6 claims=2094 seconds_total=855.39
+2026-11-30T16:46:11+00:00 STEP END verify-test-V2: exit 0 in 15.4 min
+2026-11-30T16:46:11+00:00 RAM GATE before verify-test-V3-17m: free 7.264 GiB (minimum 2.0)
+2026-11-30T16:46:11+00:00 STEP START verify-test-V3-17m: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_verify --split test --n 2000 --verifier V3-17m (timeout 10 min)
+
+Loading weights:   0%|          | 0/48 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 48/48 [00:00<00:00, 3798.97it/s]
+2026-11-30T16:47:08+00:00 HEARTBEAT step=verify-test-V3-17m free_gib=6.789 power=ac
+{"load_seconds": 5.17, "memory": {"peak_process_rss_gib": 0.509, "peak_runner_rss_gib": 0.048, "lowest_free_gib": 6.783, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 2000, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\test\verify_V3-17m.jsonl sha256=8ed65d044659dcd9bfde302df72b9e17e8ac8ec0f248243909c9f7d7e4f95129 claims=2094 seconds_total=46.12
+2026-11-30T16:47:13+00:00 STEP END verify-test-V3-17m: exit 0 in 1.0 min
+2026-11-30T16:47:13+00:00 RAM GATE before verify-test-V4a: free 7.270 GiB (minimum 2.0)
+2026-11-30T16:47:13+00:00 STEP START verify-test-V4a: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_verify --split test --n 2000 --verifier V4a (timeout 15 min)
+2026-11-30T16:48:08+00:00 HEARTBEAT step=verify-test-V4a free_gib=6.196 power=ac
+2026-11-30T16:49:08+00:00 HEARTBEAT step=verify-test-V4a free_gib=6.183 power=ac
+2026-11-30T16:50:08+00:00 HEARTBEAT step=verify-test-V4a free_gib=6.183 power=ac
+{"load_seconds": 1.94, "memory": {"peak_process_rss_gib": 1.129, "peak_runner_rss_gib": 0.048, "lowest_free_gib": 6.17, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 2000, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\test\verify_V4a.jsonl sha256=d431e1e64846979bd0758d01299e8967188eef4360b1a4bb80d5962ba5fd9ed7 claims=2094 seconds_total=163.82
+2026-11-30T16:50:19+00:00 STEP END verify-test-V4a: exit 0 in 3.1 min
+2026-11-30T16:50:19+00:00 RAM GATE before verify-test-V4b: free 7.295 GiB (minimum 2.0)
+2026-11-30T16:50:19+00:00 STEP START verify-test-V4b: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.stage_verify --split test --n 2000 --verifier V4b (timeout 92 min)
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   4%|▎         | 7/199 [00:00<00:02, 64.54it/s]
+Loading weights:   8%|▊         | 16/199 [00:00<00:02, 70.44it/s]
+Loading weights:  12%|█▏        | 24/199 [00:00<00:02, 70.18it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 460.14it/s]
+2026-11-30T16:51:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.394 power=ac
+2026-11-30T16:52:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.345 power=ac
+2026-11-30T16:53:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.356 power=ac
+2026-11-30T16:54:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.500 power=ac
+2026-11-30T16:55:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.512 power=ac
+2026-11-30T16:56:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.493 power=ac
+2026-11-30T16:57:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.511 power=ac
+2026-11-30T16:58:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.479 power=ac
+2026-11-30T16:59:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.514 power=ac
+2026-11-30T17:00:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.493 power=ac
+2026-11-30T17:01:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.479 power=ac
+2026-11-30T17:02:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.497 power=ac
+2026-11-30T17:03:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.491 power=ac
+2026-11-30T17:04:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.487 power=ac
+2026-11-30T17:05:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.553 power=ac
+2026-11-30T17:06:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.549 power=ac
+2026-11-30T17:07:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.550 power=ac
+2026-11-30T17:08:08+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.514 power=ac
+2026-11-30T17:09:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.534 power=ac
+2026-11-30T17:10:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.509 power=ac
+2026-11-30T17:11:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.510 power=ac
+2026-11-30T17:12:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.507 power=ac
+2026-11-30T17:13:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.502 power=ac
+2026-11-30T17:14:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.518 power=ac
+2026-11-30T17:15:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.533 power=ac
+2026-11-30T17:16:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.447 power=ac
+2026-11-30T17:17:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.500 power=ac
+2026-11-30T17:18:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.477 power=ac
+2026-11-30T17:19:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.473 power=ac
+2026-11-30T17:20:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.491 power=ac
+2026-11-30T17:21:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.469 power=ac
+2026-11-30T17:22:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.388 power=ac
+2026-11-30T17:23:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.436 power=ac
+2026-11-30T17:24:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.431 power=ac
+2026-11-30T17:25:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.440 power=ac
+2026-11-30T17:26:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.422 power=ac
+2026-11-30T17:27:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.448 power=ac
+2026-11-30T17:28:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.468 power=ac
+2026-11-30T17:29:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.500 power=ac
+2026-11-30T17:30:09+00:00 HEARTBEAT step=verify-test-V4b free_gib=6.488 power=ac
+{"load_seconds": 10.65, "memory": {"peak_process_rss_gib": 1.057, "peak_runner_rss_gib": 0.048, "lowest_free_gib": 6.325, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 2000, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\test\verify_V4b.jsonl sha256=2ac4c2790cb46a097efb27e69905df0b5f2fb3cf9c5c74b4729533b7c586d8b0 claims=2094 seconds_total=2398.53
+2026-11-30T17:30:54+00:00 STEP END verify-test-V4b: exit 0 in 40.6 min
+2026-11-30T17:30:54+00:00 RAM GATE before ragtruth-test-V1: free 7.461 GiB (minimum 2.0)
+2026-11-30T17:30:54+00:00 STEP START ragtruth-test-V1: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.ragtruth_verify --split ragtruth-test --verifier V1 (timeout 34 min)
+2026-11-30T17:31:09+00:00 HEARTBEAT step=ragtruth-test-V1 free_gib=6.290 power=ac
+2026-11-30T17:32:09+00:00 HEARTBEAT step=ragtruth-test-V1 free_gib=6.272 power=ac
+2026-11-30T17:33:09+00:00 HEARTBEAT step=ragtruth-test-V1 free_gib=6.247 power=ac
+2026-11-30T17:34:09+00:00 HEARTBEAT step=ragtruth-test-V1 free_gib=6.254 power=ac
+50/225
+2026-11-30T17:35:09+00:00 HEARTBEAT step=ragtruth-test-V1 free_gib=6.246 power=ac
+100/225
+2026-11-30T17:36:09+00:00 HEARTBEAT step=ragtruth-test-V1 free_gib=6.253 power=ac
+2026-11-30T17:37:09+00:00 HEARTBEAT step=ragtruth-test-V1 free_gib=6.245 power=ac
+2026-11-30T17:38:09+00:00 HEARTBEAT step=ragtruth-test-V1 free_gib=6.246 power=ac
+150/225
+2026-11-30T17:39:09+00:00 HEARTBEAT step=ragtruth-test-V1 free_gib=6.243 power=ac
+2026-11-30T17:40:09+00:00 HEARTBEAT step=ragtruth-test-V1 free_gib=6.247 power=ac
+2026-11-30T17:41:09+00:00 HEARTBEAT step=ragtruth-test-V1 free_gib=6.242 power=ac
+2026-11-30T17:42:09+00:00 HEARTBEAT step=ragtruth-test-V1 free_gib=6.053 power=ac
+2026-11-30T17:43:09+00:00 HEARTBEAT step=ragtruth-test-V1 free_gib=6.075 power=ac
+2026-11-30T17:44:09+00:00 HEARTBEAT step=ragtruth-test-V1 free_gib=6.074 power=ac
+200/225
+2026-11-30T17:45:09+00:00 HEARTBEAT step=ragtruth-test-V1 free_gib=6.076 power=ac
+2026-11-30T17:46:09+00:00 HEARTBEAT step=ragtruth-test-V1 free_gib=6.236 power=ac
+{"load_seconds": 3.09, "memory": {"peak_process_rss_gib": 1.229, "peak_runner_rss_gib": 0.045, "lowest_free_gib": 6.04, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 225, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\ragtruth-test\verify_V1.jsonl sha256=5097375acc5cbb1bcf662c6922353cd298560bf69f7f0dced3d25dfb429f9de0
+2026-11-30T17:47:08+00:00 STEP END ragtruth-test-V1: exit 0 in 16.2 min
+2026-11-30T17:47:08+00:00 RAM GATE before ragtruth-test-V2: free 7.253 GiB (minimum 2.0)
+2026-11-30T17:47:08+00:00 STEP START ragtruth-test-V2: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.ragtruth_verify --split ragtruth-test --verifier V2 (timeout 105 min)
+2026-11-30T17:47:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=7.234 power=ac
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (650 > 512). Running this sequence through the model will result in indexing errors
+2026-11-30T17:48:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.108 power=ac
+2026-11-30T17:49:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.162 power=ac
+2026-11-30T17:50:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.099 power=ac
+2026-11-30T17:51:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.420 power=ac
+2026-11-30T17:52:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.341 power=ac
+2026-11-30T17:53:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=4.381 power=ac
+2026-11-30T17:54:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.457 power=ac
+50/225
+2026-11-30T17:55:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.048 power=ac
+2026-11-30T17:56:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.470 power=ac
+2026-11-30T17:57:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.170 power=ac
+100/225
+2026-11-30T17:58:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=5.445 power=ac
+2026-11-30T17:59:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.454 power=ac
+2026-11-30T18:00:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=4.727 power=ac
+2026-11-30T18:01:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.342 power=ac
+2026-11-30T18:02:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.540 power=ac
+2026-11-30T18:03:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.118 power=ac
+150/225
+2026-11-30T18:04:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.208 power=ac
+2026-11-30T18:05:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.136 power=ac
+2026-11-30T18:06:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.286 power=ac
+2026-11-30T18:07:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.082 power=ac
+2026-11-30T18:08:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.180 power=ac
+2026-11-30T18:09:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.273 power=ac
+2026-11-30T18:10:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.410 power=ac
+2026-11-30T18:11:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.419 power=ac
+2026-11-30T18:12:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.158 power=ac
+2026-11-30T18:13:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.191 power=ac
+2026-11-30T18:14:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.458 power=ac
+2026-11-30T18:15:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.263 power=ac
+2026-11-30T18:16:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.670 power=ac
+200/225
+2026-11-30T18:17:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.664 power=ac
+2026-11-30T18:18:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.552 power=ac
+2026-11-30T18:19:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.473 power=ac
+2026-11-30T18:20:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.780 power=ac
+2026-11-30T18:21:09+00:00 HEARTBEAT step=ragtruth-test-V2 free_gib=6.620 power=ac
+{"load_seconds": 15.26, "memory": {"peak_process_rss_gib": 3.425, "peak_runner_rss_gib": 0.045, "lowest_free_gib": 3.934, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 225, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\ragtruth-test\verify_V2.jsonl sha256=166eeed5d6568cd97071ae0c8c442269bbeab509467244386553e0d79ec5d771
+2026-11-30T18:22:07+00:00 STEP END ragtruth-test-V2: exit 0 in 35.0 min
+2026-11-30T18:22:07+00:00 RAM GATE before ragtruth-test-V3-17m: free 7.505 GiB (minimum 2.0)
+2026-11-30T18:22:07+00:00 STEP START ragtruth-test-V3-17m: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.ragtruth_verify --split ragtruth-test --verifier V3-17m (timeout 13 min)
+2026-11-30T18:22:09+00:00 HEARTBEAT step=ragtruth-test-V3-17m free_gib=7.343 power=ac
+
+Loading weights:   0%|          | 0/48 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 48/48 [00:00<00:00, 2305.64it/s]
+50/225
+2026-11-30T18:23:09+00:00 HEARTBEAT step=ragtruth-test-V3-17m free_gib=7.035 power=ac
+100/225
+150/225
+2026-11-30T18:24:09+00:00 HEARTBEAT step=ragtruth-test-V3-17m free_gib=7.017 power=ac
+2026-11-30T18:25:09+00:00 HEARTBEAT step=ragtruth-test-V3-17m free_gib=6.997 power=ac
+200/225
+{"load_seconds": 10.17, "memory": {"peak_process_rss_gib": 0.566, "peak_runner_rss_gib": 0.043, "lowest_free_gib": 6.967, "total_gib": 15.638, "abort_below_gib": 0.4}, "power": {"label": "ac", "ac": 225, "battery": 0, "unknown": 0, "latency_quotable": true}}
+sealed C:\Users\jknm6\Desktop\GroundCheck\evals\cache\stages\ragtruth-test\verify_V3-17m.jsonl sha256=55710cf1895855e77753a388559a6650be82b9955d4712e4cc12926338874e50
+2026-11-30T18:25:46+00:00 STEP END ragtruth-test-V3-17m: exit 0 in 3.7 min
+2026-11-30T18:25:46+00:00 STEP START ragtruth-test-metrics: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.verifier_metrics --split ragtruth-test --out final/test_ragtruth_verifiers --verifiers V1 V2 V3-17m (timeout 10 min)
+V1: claims=1515 auc=0.5843156199677939 f1=0.1722550953320184 brier=0.7390 s/claim=0.5332
+V2: claims=1515 auc=0.8027267847557703 f1=0.33264033264033266 brier=0.1520 s/claim=0.9859
+V3-17m: claims=1515 auc=0.8143156199677939 f1=0.4133738601823708 brier=0.0926 s/claim=0.1033
+2026-11-30T18:25:50+00:00 STEP END ragtruth-test-metrics: exit 0 in 0.1 min
+2026-11-30T18:25:50+00:00 STEP START evaluate: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.final_test_eval --split test --out-dir evals/results/final (timeout 30 min)
+2026-11-30T18:26:09+00:00 HEARTBEAT step=evaluate free_gib=7.355 power=ac
+2026-11-30T18:27:09+00:00 HEARTBEAT step=evaluate free_gib=7.342 power=ac
+2026-11-30T18:28:09+00:00 HEARTBEAT step=evaluate free_gib=7.346 power=ac
+G0: coverage 0.9140 error 0.5306345733041575
+G1: fixed (coverage, error) {'0.1': (0.129, 0.2713), '0.2': (0.242, 0.3182), '0.5': (0.54, 0.4287)}; AURC 0.3509
+G2-V1: fixed (coverage, error) {'0.1': (0.0955, 0.4869), '0.2': (0.174, 0.4684), '0.5': (0.4295, 0.5099)}; AURC 0.4637
+G2-V2: fixed (coverage, error) {'0.1': (0.086, 0.5349), '0.2': (0.2035, 0.5086), '0.5': (0.4775, 0.4974)}; AURC 0.4638
+G2-V3-17m: fixed (coverage, error) {'0.1': (0.087, 0.569), '0.2': (0.1985, 0.5164), '0.5': (0.472, 0.5487)}; AURC 0.4860
+G2-V4a: fixed (coverage, error) {'0.1': (0.0735, 0.4354), '0.2': (0.168, 0.4821), '0.5': (0.4655, 0.5188)}; AURC 0.4626
+G2-V4b: fixed (coverage, error) {'0.1': (0.1555, 0.1383), '0.2': (0.2635, 0.1347), '0.5': (0.536, 0.2789)}; AURC 0.2411
+G3:V4a*V3: fixed (coverage, error) {'0.1': (0.0755, 0.457), '0.2': (0.1735, 0.4928), '0.5': (0.4515, 0.5205)}; AURC 0.4690
+wrote C:\Users\jknm6\Desktop\GroundCheck\evals\results\final\test_squad_selective.json and C:\Users\jknm6\Desktop\GroundCheck\evals\results\final\test_squad_sensitivity_f1.json
+2026-11-30T18:28:20+00:00 STEP END evaluate: exit 0 in 2.5 min
+2026-11-30T18:28:20+00:00 STEP START integrity: C:\Users\jknm6\Desktop\GroundCheck\backend\.venv\Scripts\python.exe -m evals.runners.final_integrity --split test --ragtruth-split ragtruth-test --out-dir evals/results/final (timeout 10 min)
+PASS  1 sealed test/retrieval: sealed, sha256 matches
+PASS  2 order test/retrieval: 2000 rows, expected 2000
+PASS  1 sealed test/generation_gpu: sealed, sha256 matches
+PASS  2 order test/generation_gpu: 2000 rows, expected 2000
+PASS  3 settings test/generation_gpu: 1 setting(s); GENCFG-3
+PASS  1 sealed test/verify_V1: sealed, sha256 matches
+PASS  2 order test/verify_V1: 2000 rows, expected 2000
+PASS  3 verifier test/verify_V1: [('V1-nli-deberta-v3-xsmall', '2')]
+PASS  1 sealed test/verify_V2: sealed, sha256 matches
+PASS  2 order test/verify_V2: 2000 rows, expected 2000
+PASS  3 verifier test/verify_V2: [('V2-hhem-2.1-open', '1')]
+PASS  1 sealed test/verify_V3-17m: sealed, sha256 matches
+PASS  2 order test/verify_V3-17m: 2000 rows, expected 2000
+PASS  3 verifier test/verify_V3-17m: [('V3-tinylettuce-ettin-17m-en', '1')]
+PASS  1 sealed test/verify_V4a: sealed, sha256 matches
+PASS  2 order test/verify_V4a: 2000 rows, expected 2000
+PASS  3 verifier test/verify_V4a: [('V4a-qnli-deberta-v3-small', '1')]
+PASS  1 sealed test/verify_V4b: sealed, sha256 matches
+PASS  2 order test/verify_V4b: 2000 rows, expected 2000
+PASS  3 verifier test/verify_V4b: [('V4b-roberta-base-squad2-noanswer', '1')]
+PASS  1 sealed ragtruth-test/verify_V1: sealed, sha256 matches
+PASS  2 order ragtruth-test/verify_V1: 225 rows, expected 225
+PASS  3 verifier ragtruth-test/verify_V1: [('V1-nli-deberta-v3-xsmall', '2')]
+PASS  1 sealed ragtruth-test/verify_V2: sealed, sha256 matches
+PASS  2 order ragtruth-test/verify_V2: 225 rows, expected 225
+PASS  3 verifier ragtruth-test/verify_V2: [('V2-hhem-2.1-open', '1')]
+PASS  1 sealed ragtruth-test/verify_V3-17m: sealed, sha256 matches
+PASS  2 order ragtruth-test/verify_V3-17m: 225 rows, expected 225
+PASS  3 verifier ragtruth-test/verify_V3-17m: [('V3-tinylettuce-ettin-17m-en', '1')]
+PASS  4 frozen thresholds sha256: file 6f9c87fb643f5397b0f7ce2a5359fe3a32fb7ef51229a8c04000f52bdf800718, protocol 6f9c87fb643f5397b0f7ce2a5359fe3a32fb7ef51229a8c04000f52bdf800718
+PASS  4 thresholds used equal frozen: all equal
+PASS  4 results record the frozen sha256: 6f9c87fb643f5397b0f7ce2a5359fe3a32fb7ef51229a8c04000f52bdf800718
+PASS  5 output test_squad_selective.json: present, done-marker matches
+PASS  5 output test_squad_sensitivity_f1.json: present, done-marker matches
+PASS  5 output test_ragtruth_verifiers.json: present, done-marker matches
+PASS  5 output figure: evals\results\final\figures\test_frontier.png
+PASS  6 exactly one final run log: run-final-test-20261130T121906Z.log
+PASS  6 protocol unchanged at the run's commit: run commit ddec4cfcb303e84d5fb801eb4b2534df58c5c7c2
+power test/retrieval: {'ac': 2000}
+power test/generation_gpu: {'ac': 2000}
+power test/verify_V1: {'ac': 2000}
+power test/verify_V2: {'ac': 2000}
+power test/verify_V3-17m: {'ac': 2000}
+power test/verify_V4a: {'ac': 2000}
+power test/verify_V4b: {'ac': 2000}
+power ragtruth-test/verify_V1: {'ac': 225}
+power ragtruth-test/verify_V2: {'ac': 225}
+power ragtruth-test/verify_V3-17m: {'ac': 225}
+INTEGRITY=PASS
+2026-11-30T18:28:21+00:00 STEP END integrity: exit 0 in 0.0 min
+2026-11-30T18:28:21+00:00 RUN final-test FINISHED OK

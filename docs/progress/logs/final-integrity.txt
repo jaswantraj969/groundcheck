@@ -1,0 +1,49 @@
+PASS  1 sealed test/retrieval: sealed, sha256 matches
+PASS  2 order test/retrieval: 2000 rows, expected 2000
+PASS  1 sealed test/generation_gpu: sealed, sha256 matches
+PASS  2 order test/generation_gpu: 2000 rows, expected 2000
+PASS  3 settings test/generation_gpu: 1 setting(s); GENCFG-3
+PASS  1 sealed test/verify_V1: sealed, sha256 matches
+PASS  2 order test/verify_V1: 2000 rows, expected 2000
+PASS  3 verifier test/verify_V1: [('V1-nli-deberta-v3-xsmall', '2')]
+PASS  1 sealed test/verify_V2: sealed, sha256 matches
+PASS  2 order test/verify_V2: 2000 rows, expected 2000
+PASS  3 verifier test/verify_V2: [('V2-hhem-2.1-open', '1')]
+PASS  1 sealed test/verify_V3-17m: sealed, sha256 matches
+PASS  2 order test/verify_V3-17m: 2000 rows, expected 2000
+PASS  3 verifier test/verify_V3-17m: [('V3-tinylettuce-ettin-17m-en', '1')]
+PASS  1 sealed test/verify_V4a: sealed, sha256 matches
+PASS  2 order test/verify_V4a: 2000 rows, expected 2000
+PASS  3 verifier test/verify_V4a: [('V4a-qnli-deberta-v3-small', '1')]
+PASS  1 sealed test/verify_V4b: sealed, sha256 matches
+PASS  2 order test/verify_V4b: 2000 rows, expected 2000
+PASS  3 verifier test/verify_V4b: [('V4b-roberta-base-squad2-noanswer', '1')]
+PASS  1 sealed ragtruth-test/verify_V1: sealed, sha256 matches
+PASS  2 order ragtruth-test/verify_V1: 225 rows, expected 225
+PASS  3 verifier ragtruth-test/verify_V1: [('V1-nli-deberta-v3-xsmall', '2')]
+PASS  1 sealed ragtruth-test/verify_V2: sealed, sha256 matches
+PASS  2 order ragtruth-test/verify_V2: 225 rows, expected 225
+PASS  3 verifier ragtruth-test/verify_V2: [('V2-hhem-2.1-open', '1')]
+PASS  1 sealed ragtruth-test/verify_V3-17m: sealed, sha256 matches
+PASS  2 order ragtruth-test/verify_V3-17m: 225 rows, expected 225
+PASS  3 verifier ragtruth-test/verify_V3-17m: [('V3-tinylettuce-ettin-17m-en', '1')]
+PASS  4 frozen thresholds sha256: file 6f9c87fb643f5397b0f7ce2a5359fe3a32fb7ef51229a8c04000f52bdf800718, protocol 6f9c87fb643f5397b0f7ce2a5359fe3a32fb7ef51229a8c04000f52bdf800718
+PASS  4 thresholds used equal frozen: all equal
+PASS  4 results record the frozen sha256: 6f9c87fb643f5397b0f7ce2a5359fe3a32fb7ef51229a8c04000f52bdf800718
+PASS  5 output test_squad_selective.json: present, done-marker matches
+PASS  5 output test_squad_sensitivity_f1.json: present, done-marker matches
+PASS  5 output test_ragtruth_verifiers.json: present, done-marker matches
+PASS  5 output figure: evals\results\final\figures\test_frontier.png
+PASS  6 exactly one final run log: run-final-test-20261130T121906Z.log
+PASS  6 protocol unchanged at the run's commit: run commit ddec4cfcb303e84d5fb801eb4b2534df58c5c7c2
+power test/retrieval: {'ac': 2000}
+power test/generation_gpu: {'ac': 2000}
+power test/verify_V1: {'ac': 2000}
+power test/verify_V2: {'ac': 2000}
+power test/verify_V3-17m: {'ac': 2000}
+power test/verify_V4a: {'ac': 2000}
+power test/verify_V4b: {'ac': 2000}
+power ragtruth-test/verify_V1: {'ac': 225}
+power ragtruth-test/verify_V2: {'ac': 225}
+power ragtruth-test/verify_V3-17m: {'ac': 225}
+INTEGRITY=PASS
