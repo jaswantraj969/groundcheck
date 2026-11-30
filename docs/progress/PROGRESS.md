@@ -138,3 +138,9 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
   (docs/progress/logs/e2e-playwright.txt). Demo corpus: The Twelve-Factor App (ADR-0015).
 - Demo probe: the default point goes on to generate for 1 of 11 covered author-drafted questions
   (docs/progress/logs/demo-corpus-scores.txt). Report: docs/progress/reports/phase-7-application.md.
+
+## 2026-12-01 — P10 security
+
+- Leak matrix 0/304; injection A 6/20, B 0/20, C 0/20 (20 author-drafted cases); pip-audit
+  fixed (python-dotenv override), npm audit 0, gitleaks clean. docs/security-review.md,
+  docs/progress/reports/phase-10-security.md.
