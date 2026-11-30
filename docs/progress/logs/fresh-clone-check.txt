@@ -1,0 +1,525 @@
+fresh-clone check, 2026-11-30T20:27:47Z
+source commit 2bfb358ccf24774d027376faafd0f81a0b5fd61c; clone at /C/gcfc; COMPOSE_PROJECT_NAME=gcfresh
+
+=== clone
+$ git clone --quiet /C/Users/jknm6/Desktop/GroundCheck /C/gcfc
+STEP_EXIT[clone]=0 (1 s)
+
+=== env-file
+$ bash -c cp .env.example .env && python - <<EOF
+import re, secrets
+text = open(".env", encoding="utf-8").read()
+text = re.sub(r"change-me[\w-]*", lambda m: secrets.token_urlsafe(18), text)
+open(".env", "w", encoding="utf-8", newline="\n").write(text)
+EOF
+grep -c change-me .env | grep -qx 0
+STEP_EXIT[env-file]=0 (0 s)
+
+=== stack-up
+$ bash scripts/tasks.sh stack-up
+ Image groundcheck-backend:local Building 
+ Image groundcheck-backend:local Building 
+ Image groundcheck-backend:local Building 
+ Image groundcheck-backend:local Building 
+ Image groundcheck-web:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.12kB done
+#1 DONE 0.0s
+
+#2 [web internal] load build definition from Dockerfile
+#2 transferring dockerfile: 584B 0.0s done
+#2 DONE 0.1s
+
+#3 [worker internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.48kB 0.0s done
+#3 DONE 0.1s
+
+#4 [web internal] load metadata for docker.io/nginxinc/nginx-unprivileged:1.27-alpine@sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0
+#4 ...
+
+#5 [web internal] load metadata for docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#5 DONE 1.9s
+
+#4 [web internal] load metadata for docker.io/nginxinc/nginx-unprivileged:1.27-alpine@sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0
+#4 DONE 1.9s
+
+#6 [worker internal] load metadata for docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 DONE 2.0s
+
+#7 [models internal] load metadata for ghcr.io/astral-sh/uv:0.11.29@sha256:eb2843a1e56fd9e30c7276ce1a52cba86e64c7b385f5e3279a0e08e02dd058fc
+#7 DONE 2.0s
+
+#8 [web internal] load .dockerignore
+#8 transferring context: 105B 0.0s done
+#8 DONE 0.0s
+
+#9 [migrate internal] load .dockerignore
+#9 transferring context: 105B done
+#9 DONE 0.0s
+
+#10 [web internal] load build context
+#10 DONE 0.0s
+
+#11 [migrate internal] load build context
+#11 DONE 0.0s
+
+#12 [migrate uv 1/1] FROM ghcr.io/astral-sh/uv:0.11.29@sha256:eb2843a1e56fd9e30c7276ce1a52cba86e64c7b385f5e3279a0e08e02dd058fc
+#12 resolve ghcr.io/astral-sh/uv:0.11.29@sha256:eb2843a1e56fd9e30c7276ce1a52cba86e64c7b385f5e3279a0e08e02dd058fc
+#12 resolve ghcr.io/astral-sh/uv:0.11.29@sha256:eb2843a1e56fd9e30c7276ce1a52cba86e64c7b385f5e3279a0e08e02dd058fc 0.1s done
+#12 resolve ghcr.io/astral-sh/uv:0.11.29@sha256:eb2843a1e56fd9e30c7276ce1a52cba86e64c7b385f5e3279a0e08e02dd058fc 0.1s done
+#12 DONE 0.2s
+
+#13 [web stage-1 1/3] FROM docker.io/nginxinc/nginx-unprivileged:1.27-alpine@sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0
+#13 resolve docker.io/nginxinc/nginx-unprivileged:1.27-alpine@sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0 0.1s done
+#13 DONE 0.2s
+
+#14 [migrate stage-1 1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#14 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#14 DONE 0.2s
+
+#15 [web build 1/6] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#15 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.1s done
+#15 DONE 0.2s
+
+#11 [api internal] load build context
+#11 ...
+
+#10 [web internal] load build context
+#10 transferring context: 154.38kB 0.3s done
+#10 DONE 0.4s
+
+#16 [web build 4/6] RUN npm ci --no-audit --no-fund
+#16 CACHED
+
+#17 [web build 2/6] WORKDIR /web
+#17 CACHED
+
+#18 [web build 3/6] COPY package.json package-lock.json ./
+#18 CACHED
+
+#19 [web build 5/6] COPY . .
+#19 CACHED
+
+#20 [web build 6/6] RUN npm run build
+#20 CACHED
+
+#21 [web stage-1 2/3] COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+#21 CACHED
+
+#22 [web stage-1 3/3] COPY --from=build /web/dist /usr/share/nginx/html
+#22 CACHED
+
+#11 [api internal] load build context
+#11 transferring context: 440.01kB 0.5s done
+#11 DONE 0.6s
+
+#23 [api stage-1 4/9] COPY pyproject.toml uv.lock ./
+#23 CACHED
+
+#24 [api stage-1 6/9] COPY alembic.ini ./
+#24 CACHED
+
+#25 [api stage-1 7/9] COPY alembic ./alembic
+#25 CACHED
+
+#26 [api stage-1 2/9] COPY --from=uv /uv /usr/local/bin/uv
+#26 CACHED
+
+#27 [api stage-1 3/9] WORKDIR /app
+#27 CACHED
+
+#28 [api stage-1 5/9] RUN --mount=type=cache,target=/root/.cache/uv     uv sync --frozen --no-dev --no-install-project --extra verifiers     && rm /usr/local/bin/uv
+#28 CACHED
+
+#29 [api stage-1 8/9] COPY src ./src
+#29 CACHED
+
+#30 [migrate stage-1 9/9] RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin groundcheck     && mkdir -p /models /demo && chown groundcheck /models /demo
+#30 CACHED
+
+#31 [api] exporting to image
+#31 exporting layers
+#31 exporting layers done
+#31 exporting manifest sha256:e1111d24782c6b02b65942a73ef278ab931f338af1da546751c5ab6d23a2e6dc
+#31 exporting manifest sha256:e1111d24782c6b02b65942a73ef278ab931f338af1da546751c5ab6d23a2e6dc 0.2s done
+#31 exporting config sha256:53360c521bb5366bbc6d3d22ab7734b936e84993a8d79c4952149f1984eccc45
+#31 exporting config sha256:53360c521bb5366bbc6d3d22ab7734b936e84993a8d79c4952149f1984eccc45 0.2s done
+#31 ...
+
+#32 [web] exporting to image
+#32 exporting layers 0.0s done
+#32 exporting manifest sha256:64040df647fe1ec4c69169b524af0fead41824ea270bcf324deff4df0cd6132b 0.1s done
+#32 exporting config sha256:fbba886851729c2b26988f90f71de227982a987d213fbda55c56ae3c64ab6234 0.0s done
+#32 exporting attestation manifest sha256:7068a60d09a921037f62299521fe6308c55bec6a0acb976807abd13e1fff1a07 0.2s done
+#32 exporting manifest list sha256:52928f78b33de0d1912e3f53adcc19fd0bb0b4015b25b8839765f6177cf70f77 0.2s done
+#32 naming to docker.io/library/groundcheck-web:local 0.1s done
+#32 unpacking to docker.io/library/groundcheck-web:local 0.2s done
+#32 DONE 0.9s
+
+#31 [api] exporting to image
+#31 exporting attestation manifest sha256:6dfedf3f69b809c892a36671aed1824fd5f02d65e88295d45cd556b842d2ac78
+#31 exporting attestation manifest sha256:6dfedf3f69b809c892a36671aed1824fd5f02d65e88295d45cd556b842d2ac78 0.2s done
+#31 exporting manifest list sha256:321876560b5140dd1014bd426da71ef8a85771191fdfdcb88e7ae5ff6486f4f1
+#31 exporting manifest list sha256:321876560b5140dd1014bd426da71ef8a85771191fdfdcb88e7ae5ff6486f4f1 0.2s done
+#31 naming to docker.io/library/groundcheck-backend:local 0.1s done
+#31 unpacking to docker.io/library/groundcheck-backend:local
+#31 unpacking to docker.io/library/groundcheck-backend:local 0.1s done
+#31 DONE 1.1s
+
+#33 [worker] exporting to image
+#33 exporting layers done
+#33 exporting manifest sha256:00f0c9b6a5226fd430e46bcf942633ecfd50d46bf39fd893455ccf8a99fec7d4 0.1s done
+#33 exporting config sha256:19423b464a10026d5492f970b64e7c05ee9de2d5351038ef428e0eac2633426a 0.2s done
+#33 exporting attestation manifest sha256:7864b4d327c6cf0f4541a116a64d358f53ec81199385605af9ae2f6a227b2577 0.2s done
+#33 exporting manifest list sha256:d98758f3d96e6b980c3d33452ff69e37ed04f4cf28c9517eb8703aa5fd668bf4 0.2s done
+#33 naming to docker.io/library/groundcheck-backend:local 0.1s done
+#33 unpacking to docker.io/library/groundcheck-backend:local 0.1s done
+#33 DONE 1.1s
+
+#34 [migrate] exporting to image
+#34 exporting layers done
+#34 exporting manifest sha256:76c1db63ee32fb36927765a2efa7c39f7799fe95515fb351a570c032529b2bc3 0.2s done
+#34 exporting config sha256:d55f0f10e731cbb5bcc4d7205d226db14afac34f4f2944fba83bfd34b985287b 0.2s done
+#34 exporting attestation manifest sha256:14efec7e86a59838a84e3dbab16997346f3b3dd5f166d7d2bbbd2fceb678b0da 0.2s done
+#34 exporting manifest list sha256:9e219d5274459c1113f865aa34f67a228917b947cedbe135a53a697ddec01b8e 0.2s done
+#34 naming to docker.io/library/groundcheck-backend:local 0.0s done
+#34 unpacking to docker.io/library/groundcheck-backend:local 0.1s done
+#34 DONE 1.1s
+
+#35 [models] exporting to image
+#35 exporting layers done
+#35 exporting manifest sha256:acfb603d6f19434e703b586fe43aced06189426cb97b3c2373c082d52816d4e3 0.2s done
+#35 exporting config sha256:448a557a655ef4f3c4abb858b6df0f1229b47c56499f60746bdf913f6242e4f0 0.2s done
+#35 exporting attestation manifest sha256:67602dbe04f11db8429a6edf521640ad89787f4a53e1d858de053d86e28bdff0 0.2s done
+#35 exporting manifest list sha256:65a344934c1b9cf656d3f70a079d6bc656eade76a1b142f57e1bb392b5c58fb7 0.2s done
+#35 naming to docker.io/library/groundcheck-backend:local 0.0s done
+#35 unpacking to docker.io/library/groundcheck-backend:local 0.1s done
+#35 DONE 1.2s
+
+#36 [web] resolving provenance for metadata file
+#36 ...
+
+#37 [models] resolving provenance for metadata file
+#37 DONE 0.1s
+
+#36 [web] resolving provenance for metadata file
+#36 DONE 0.4s
+
+#38 [migrate] resolving provenance for metadata file
+#38 DONE 0.3s
+
+#39 [worker] resolving provenance for metadata file
+#39 DONE 0.4s
+
+#40 [api] resolving provenance for metadata file
+#40 DONE 0.0s
+ Image groundcheck-backend:local Built 
+ Image groundcheck-backend:local Built 
+ Image groundcheck-backend:local Built 
+ Image groundcheck-web:local Built 
+ Image groundcheck-backend:local Built 
+ Volume gcfresh_demo Creating 
+ Volume gcfresh_pgdata Creating 
+ Network gcfresh_default Creating 
+ Volume gcfresh_models Creating 
+ Network gcfresh_default Creating 
+ Volume gcfresh_demo Creating 
+ Volume gcfresh_models Creating 
+ Volume gcfresh_pgdata Creating 
+ Volume gcfresh_models Created 
+ Volume gcfresh_models Created 
+ Volume gcfresh_demo Created 
+ Volume gcfresh_demo Created 
+ Volume gcfresh_pgdata Created 
+ Volume gcfresh_pgdata Created 
+ Network gcfresh_default Created 
+ Network gcfresh_default Created 
+ Container gcfresh-postgres-1 Creating 
+ Container gcfresh-redis-1 Creating 
+ Container gcfresh-models-1 Creating 
+ Container gcfresh-models-1 Created 
+ Container gcfresh-postgres-1 Created 
+ Container gcfresh-migrate-1 Creating 
+ Container gcfresh-redis-1 Created 
+ Container gcfresh-migrate-1 Created 
+ Container gcfresh-worker-1 Creating 
+ Container gcfresh-api-1 Creating 
+ Container gcfresh-api-1 Created 
+ Container gcfresh-web-1 Creating 
+ Container gcfresh-worker-1 Created 
+ Container gcfresh-web-1 Created 
+ Container gcfresh-redis-1 Starting 
+ Container gcfresh-models-1 Starting 
+ Container gcfresh-postgres-1 Starting 
+ Container gcfresh-redis-1 Started 
+ Container gcfresh-postgres-1 Started 
+ Container gcfresh-postgres-1 Waiting 
+ Container gcfresh-models-1 Started 
+ Container gcfresh-postgres-1 Healthy 
+ Container gcfresh-migrate-1 Starting 
+ Container gcfresh-migrate-1 Started 
+ Container gcfresh-migrate-1 Waiting 
+ Container gcfresh-models-1 Waiting 
+ Container gcfresh-redis-1 Waiting 
+ Container gcfresh-redis-1 Waiting 
+ Container gcfresh-migrate-1 Waiting 
+ Container gcfresh-models-1 Waiting 
+ Container gcfresh-redis-1 Healthy 
+ Container gcfresh-redis-1 Healthy 
+ Container gcfresh-migrate-1 Exited 
+ Container gcfresh-migrate-1 Exited 
+ Container gcfresh-models-1 Exited 
+ Container gcfresh-worker-1 Starting 
+ Container gcfresh-models-1 Exited 
+ Container gcfresh-api-1 Starting 
+ Container gcfresh-api-1 Started 
+ Container gcfresh-api-1 Waiting 
+ Container gcfresh-worker-1 Started 
+ Container gcfresh-api-1 Healthy 
+ Container gcfresh-web-1 Starting 
+ Container gcfresh-web-1 Started 
+ Container gcfresh-postgres-1 Waiting 
+ Container gcfresh-worker-1 Waiting 
+ Container gcfresh-models-1 Waiting 
+ Container gcfresh-migrate-1 Waiting 
+ Container gcfresh-api-1 Waiting 
+ Container gcfresh-web-1 Waiting 
+ Container gcfresh-redis-1 Waiting 
+ Container gcfresh-api-1 Healthy 
+ Container gcfresh-web-1 Healthy 
+ Container gcfresh-redis-1 Healthy 
+ Container gcfresh-postgres-1 Healthy 
+ Container gcfresh-migrate-1 Exited 
+ Container gcfresh-worker-1 Healthy 
+ Container gcfresh-models-1 Exited 
+NAME                 IMAGE                                                                                                  COMMAND                  SERVICE    CREATED              STATUS                        PORTS
+gcfresh-api-1        groundcheck-backend:local                                                                              "uvicorn groundcheck…"   api        About a minute ago   Up 12 seconds (healthy)       8000/tcp
+gcfresh-postgres-1   pgvector/pgvector:0.8.0-pg16@sha256:a132765ec351c65111b5b675928a3a0515a466a40f97277329db8b8209ad8bc9   "docker-entrypoint.s…"   postgres   About a minute ago   Up About a minute (healthy)   127.0.0.1:5433->5432/tcp
+gcfresh-redis-1      redis:7-alpine@sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f                 "docker-entrypoint.s…"   redis      About a minute ago   Up About a minute (healthy)   127.0.0.1:6380->6379/tcp
+gcfresh-web-1        groundcheck-web:local                                                                                  "/docker-entrypoint.…"   web        About a minute ago   Up 1 second                   127.0.0.1:8180->8080/tcp
+gcfresh-worker-1     groundcheck-backend:local                                                                              "python -m groundche…"   worker     About a minute ago   Up 12 seconds                 8000/tcp
+STEP_EXIT[stack-up]=0 (123 s)
+
+=== seed-demo
+$ bash scripts/tasks.sh seed-demo
+ Container gcfresh-postgres-1 Running 
+ Container gcfresh-models-1 Starting 
+ Container gcfresh-postgres-1 Waiting 
+ Container gcfresh-models-1 Started 
+ Container gcfresh-postgres-1 Healthy 
+ Container gcfresh-migrate-1 Starting 
+ Container gcfresh-migrate-1 Started 
+ Container gcfresh-migrate-1 Waiting 
+ Container gcfresh-models-1 Waiting 
+ Container gcfresh-models-1 Exited 
+ Container gcfresh-migrate-1 Exited 
+ Container gcfresh-seed-run-f1d91dc919e8 Creating 
+ Container gcfresh-seed-run-f1d91dc919e8 Created 
+[0;93m2026-11-30 20:29:58.022681511 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+seeded workspace 'demo': 15 pages, 2 users
+STEP_EXIT[seed-demo]=0 (30 s)
+
+=== npm-ci
+$ npm --prefix frontend ci --no-audit --no-fund
+
+added 126 packages in 8s
+STEP_EXIT[npm-ci]=0 (9 s)
+
+=== playwright-install
+$ npx --prefix frontend playwright install chromium
+STEP_EXIT[playwright-install]=0 (3 s)
+
+=== e2e
+$ bash scripts/tasks.sh e2e
+
+Running 1 test using 1 worker
+
+  ok 1 [chromium] › e2e\flow.spec.ts:14:1 › upload, cited answer, abstention (30.8s)
+
+  1 passed (32.0s)
+STEP_EXIT[e2e]=0 (36 s)
+
+=== uv-sync
+$ bash -c cd backend && uv sync && cd ..
+Using CPython 3.12.13
+Creating virtual environment at: .venv
+Resolved 117 packages in 50ms
+   Building groundcheck @ file:///C:/gcfc/backend
+      Built groundcheck @ file:///C:/gcfc/backend
+Prepared 1 package in 4.42s
+Installed 82 packages in 2.46s
+ + alembic==1.20.1
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + argon2-cffi==25.1.0
+ + argon2-cffi-bindings==26.2.0
+ + ast-serialize==0.13.1
+ + certifi==2026.11.20
+ + cffi==2.1.1
+ + cfgv==3.5.0
+ + click==8.5.1
+ + colorama==0.4.6
+ + coverage==7.17.5
+ + croniter==7.0.0
+ + distlib==0.4.4
+ + fastapi==0.165.0
+ + filelock==4.3.1
+ + flatbuffers==25.12.19
+ + fsspec==2026.9.0
+ + groundcheck==0.1.0 (from file:///C:/gcfc/backend)
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore==1.0.9
+ + httpcore2==2.16.2
+ + httptools==0.9.0
+ + httpx==0.28.1
+ + httpx2==2.16.2
+ + huggingface-hub==2.4.0
+ + hypothesis==6.170.17
+ + identify==2.6.20
+ + idna==3.20
+ + iniconfig==2.3.1
+ + librt==0.17.0
+ + mako==1.4.3
+ + markupsafe==3.0.4
+ + mypy==2.4.1
+ + mypy-extensions==1.2.0
+ + nodeenv==1.12.0
+ + numpy==2.5.5
+ + onnxruntime==1.32.0
+ + opentelemetry-api==1.45.2
+ + packaging==26.4
+ + pathspec==1.1.1
+ + pgvector==0.5.1
+ + platformdirs==4.14.8
+ + pluggy==1.7.0
+ + pre-commit==4.7.0
+ + protobuf==7.36.2
+ + psutil==7.2.2
+ + psycopg==3.3.9
+ + psycopg-binary==3.3.9
+ + pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pydantic-settings==2.15.0
+ + pygments==2.21.0
+ + pyjwt==2.15.1
+ + pypdfium2==5.15.2
+ + pytest==9.2.0
+ + pytest-cov==7.1.0
+ + python-dateutil==4.0.0
+ + python-discovery==1.9.7
+ + python-dotenv==1.2.4
+ + python-multipart==0.0.34
+ + pyyaml==6.0.4
+ + redis==8.2.0
+ + rq==3.0.0
+ + ruff==0.17.6
+ + scipy==1.18.1
+ + sortedcontainers==2.4.0
+ + sqlalchemy==2.1.9
+ + starlette==1.10.0
+ + tokenizers==0.23.3
+ + tqdm==4.70.1
+ + truststore==0.10.5
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + uvicorn==0.54.0
+ + virtualenv==21.15.13
+ + watchfiles==1.3.0
+ + websockets==17.4
+STEP_EXIT[uv-sync]=0 (10 s)
+
+=== lint
+$ bash scripts/tasks.sh lint
+All checks passed!
+133 files already formatted
+STEP_EXIT[lint]=0 (4 s)
+
+=== typecheck
+$ bash scripts/tasks.sh typecheck
+C:\gcfc\evals\runners\calibrate_squad.py:94: error: Cannot find implementation or library stub for module named "matplotlib"  [import-not-found]
+C:\gcfc\evals\runners\calibrate_squad.py:97: error: Cannot find implementation or library stub for module named "matplotlib.pyplot"  [import-not-found]
+C:\gcfc\evals\runners\calibrate_squad.py:97: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+Found 2 errors in 1 file (checked 107 source files)
+STEP_EXIT[typecheck]=1 (18 s)
+
+=== test
+$ bash scripts/tasks.sh test
+........................................................................ [ 54%]
+...........................................................              [100%]
+131 passed, 19 deselected in 24.48s
+
+> groundcheck-frontend@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.0 C:/gcfc/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  01:32:14
+   Duration  5.44s (environment 69%, setup 14%, tests 9%, import 6%, transform 2%, worker 1%)
+
+STEP_EXIT[test]=0 (39 s)
+
+=== db-up
+$ bash scripts/tasks.sh db-up
+ Container gcfresh-postgres-1 Running 
+ Container gcfresh-redis-1 Running 
+ Container gcfresh-redis-1 Waiting 
+ Container gcfresh-postgres-1 Waiting 
+ Container gcfresh-postgres-1 Healthy 
+ Container gcfresh-redis-1 Healthy 
+STEP_EXIT[db-up]=0 (1 s)
+
+=== test-integration
+$ bash scripts/tasks.sh test-integration
+..............                                                           [100%]
+14 passed, 136 deselected in 26.92s
+STEP_EXIT[test-integration]=0 (30 s)
+
+=== tracked-files-unchanged
+$ bash -c out=$(git status --porcelain --untracked-files=no); echo "${out:-clean}"; [ -z "$out" ]
+clean
+STEP_EXIT[tracked-files-unchanged]=0 (0 s)
+
+=== stack-down
+$ bash scripts/tasks.sh stack-down
+ Container gcfresh-web-1 Stopping 
+ Container gcfresh-worker-1 Stopping 
+ Container gcfresh-web-1 Stopped 
+ Container gcfresh-web-1 Removing 
+ Container gcfresh-web-1 Removed 
+ Container gcfresh-api-1 Stopping 
+ Container gcfresh-worker-1 Stopped 
+ Container gcfresh-worker-1 Removing 
+ Container gcfresh-worker-1 Removed 
+ Container gcfresh-api-1 Stopped 
+ Container gcfresh-api-1 Removing 
+ Container gcfresh-api-1 Removed 
+ Container gcfresh-migrate-1 Stopping 
+ Container gcfresh-redis-1 Stopping 
+ Container gcfresh-models-1 Stopping 
+ Container gcfresh-migrate-1 Stopped 
+ Container gcfresh-migrate-1 Removing 
+ Container gcfresh-models-1 Stopped 
+ Container gcfresh-models-1 Removing 
+ Container gcfresh-migrate-1 Removed 
+ Container gcfresh-postgres-1 Stopping 
+ Container gcfresh-models-1 Removed 
+ Container gcfresh-redis-1 Stopped 
+ Container gcfresh-redis-1 Removing 
+ Container gcfresh-redis-1 Removed 
+ Container gcfresh-postgres-1 Stopped 
+ Container gcfresh-postgres-1 Removing 
+ Container gcfresh-postgres-1 Removed 
+ Network gcfresh_default Removing 
+ Network gcfresh_default Removed 
+STEP_EXIT[stack-down]=0 (5 s)
+
+cleanup: removing the clone's volumes and the clone
+FAILED_STEPS=1
