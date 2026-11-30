@@ -74,3 +74,20 @@ Recorded as they are found (R13). Each entry says where it came from.
   Per-task RAGTruth figures rest on 395-669 claims each.
 - The test split has been read. Any further design change cannot be evaluated on it without
   reusing it; new held-out data would be needed.
+
+## From the application (P7, 2026-12-01)
+
+- The frozen operating points were calibrated on SQuAD 2.0, whose questions reuse the wording of
+  their paragraphs. On the demo corpus (The Twelve-Factor App) retrieval finds the right page
+  for each of 11 author-drafted, covered questions, but their top rerank scores are lower
+  (1.389-8.741): the default 20% point goes on to generate for 1 of the 11, the 50% point for 7
+  of 11, and no point for the 3 off-topic questions (docs/progress/logs/demo-corpus-scores.txt;
+  questions not independently labelled, no error rate measured). On other documents the
+  default point may therefore abstain far more often than the 24.2% coverage measured on SQuAD
+  2.0 test suggests. The thresholds are not re-tuned (ADR-0014); an admin can choose the 50%
+  point.
+- Claim labels ("found in source") come from LettuceDetect 17m and describe faithfulness to the
+  cited passage only; on SQuAD 2.0 such checks did not predict correctness.
+- The injection screen is a pattern filter (security/injection.py); it removes matching
+  sentences from passages and can miss rephrased instructions or remove an ordinary sentence
+  that matches a pattern (measured in P10).

@@ -31,6 +31,9 @@ case "${1:-}" in
   test-integration)
     (cd backend && ../"$python" -m pytest -q -m integration) ;;
   db-up) "${compose[@]}" up -d --wait postgres redis ;;
+  # The whole application in containers (needs .env; see README Quickstart). UI on :8080.
+  stack-up) "${compose[@]}" --profile app up -d --build --wait api web worker &&     "${compose[@]}" --profile app ps ;;
+  stack-down) "${compose[@]}" --profile app down ;;
   db-down) "${compose[@]}" down ;;
   migrate) (cd backend && ../"$python" -m alembic upgrade head) ;;
   models) "$python" -m groundcheck.models.registry ;;

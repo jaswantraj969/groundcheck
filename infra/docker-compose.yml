@@ -1,6 +1,25 @@
-# Development services. Ports are bound to 127.0.0.1 only and differ from the defaults
-# (5433, 6380) so they do not collide with other local projects.
+# GroundCheck services. Ports are bound to 127.0.0.1 only and differ from the defaults
+# (5433, 6380, 8080) so they do not collide with other local projects.
+#
+# Development databases only:  docker compose -f infra/docker-compose.yml up -d postgres redis
+# Whole application:           bash scripts/tasks.sh stack-up   (see README, Quickstart)
+# The LLM runs in Ollama on the host (host.docker.internal:11434), not in a container.
 name: groundcheck
+
+x-backend: &backend
+  build: ../backend
+  image: groundcheck-backend:local
+  env_file: [../.env]
+  environment: &backend-env
+    GROUNDCHECK_DATABASE_URL: postgresql+psycopg://groundcheck:${GROUNDCHECK_DB_PASSWORD:-groundcheck}@postgres:5432/groundcheck
+    GROUNDCHECK_APP_DATABASE_URL: postgresql+psycopg://groundcheck_app:${GROUNDCHECK_APP_DB_PASSWORD:-groundcheck_app}@postgres:5432/groundcheck
+    GROUNDCHECK_REDIS_URL: redis://redis:6379/0
+    GROUNDCHECK_OLLAMA_URL: ${GROUNDCHECK_OLLAMA_URL:-http://host.docker.internal:11434}
+  volumes: [models:/models, demo:/demo]
+  extra_hosts: ["host.docker.internal:host-gateway"]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  profiles: [app]
 
 services:
   postgres:
@@ -26,5 +45,67 @@ services:
       timeout: 3s
       retries: 20
 
+  # One-shot: download and verify the pinned model files into the models volume.
+  models:
+    <<: *backend
+    command: ["python", "-m", "groundcheck.models.registry", "bge-small-en-v1.5",
+              "ms-marco-MiniLM-L6-v2", "tinylettuce-ettin-17m-en"]
+    restart: "no"
+
+  # One-shot: database migrations (owner connection; creates the application role).
+  migrate:
+    <<: *backend
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: "no"
+
+  # One-shot: demo workspace, its two users (from .env) and the Twelve-Factor pages.
+  seed:
+    <<: *backend
+    command: ["python", "-m", "groundcheck.demo", "seed"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      models: {condition: service_completed_successfully}
+    restart: "no"
+
+  api:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      GROUNDCHECK_TRUST_PROXY: "true"
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      models: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "groundcheck.worker"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      models: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+
+  web:
+    build: ../frontend
+    image: groundcheck-web:local
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      api: {condition: service_healthy}
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    profiles: [app]
+    restart: unless-stopped
+
 volumes:
   pgdata:
+  models:
+  demo:
