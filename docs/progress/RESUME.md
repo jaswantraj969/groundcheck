@@ -4,7 +4,7 @@ Any new session reads this file, then [PROGRESS.md](PROGRESS.md) and [TASKS.md](
 
 | Item | Value |
 |---|---|
-| Current phase | P10 done (security). Next: P11 docs and portfolio |
+| Current phase | P11 done (docs). Next: P12 release preparation, then STOP at G2 |
 | Last verified commit | see `git log -1`; 131 unit + 13 integration + 5 frontend tests, e2e pass |
 | Running now | compose stack may be up (`bash scripts/tasks.sh stack-down` to stop) |
 | Next | P10: security-review.md, pip-audit, npm audit, gitleaks, tenant leak matrix, injection eval; then P11, P12, STOP at G2 |

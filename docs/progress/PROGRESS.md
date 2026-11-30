@@ -144,3 +144,8 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
 - Leak matrix 0/304; injection A 6/20, B 0/20, C 0/20 (20 author-drafted cases); pip-audit
   fixed (python-dotenv override), npm audit 0, gitleaks clean. docs/security-review.md,
   docs/progress/reports/phase-10-security.md.
+
+## 2026-12-01 — P11 documentation
+
+- README, architecture, portfolio texts and 4 demo screenshots; every number traced
+  (docs/progress/logs/check-numbers.txt). Report: docs/progress/reports/phase-11-docs.md.

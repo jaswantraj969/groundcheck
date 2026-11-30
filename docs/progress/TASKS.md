@@ -23,7 +23,7 @@ VERIFIED needs a log or result file as evidence.
 | A14 | Chat UI with claim highlighting, sources, abstention reasons and feedback; admin pages; traces | VERIFIED | docs/progress/logs/e2e-playwright.txt, frontend/src/components/AnswerView.test.tsx, backend/tests/integration/test_api.py |
 | A15 | Docker Compose up from a fresh clone, Playwright e2e test passing | IN PROGRESS (stack up and e2e pass on this machine; fresh-clone check is P12) | docs/progress/logs/e2e-playwright.txt |
 | A16 | Security review, audits and gitleaks clean or risk accepted with reasons | VERIFIED | docs/security-review.md, docs/progress/logs/pip-audit.txt, npm-audit.txt, gitleaks.txt |
-| A17 | README, limitations, architecture, portfolio texts; every number traced to a file | NOT STARTED | |
+| A17 | README, limitations, architecture, portfolio texts; every number traced to a file | VERIFIED | README.md, docs/limitations.md, docs/architecture.md, docs/portfolio/; docs/progress/logs/check-numbers.txt (NUMBERS_CHECK=PASS) |
 | A18 | Pre-push audit clean, fresh clone passing, v1.0.0 tag on a verified commit; GitHub CI passing after G2 | NOT STARTED | |
 
 ## Phase tasks
@@ -61,3 +61,4 @@ VERIFIED needs a log or result file as evidence.
 | P9 | Results tables generated from evals/results/final | VERIFIED | docs/evaluation/results-tables.md, evals/runners/results_tables.py |
 | P9 | README results, limitations, supervisor report | VERIFIED | README.md, docs/limitations.md, docs/progress/reports/phase-9-test-results.md |
 | P10 | Security review, audits, gitleaks, leak matrix, injection evaluation | VERIFIED | docs/progress/reports/phase-10-security.md |
+| P11 | Documentation, portfolio texts, screenshots, number check | VERIFIED | docs/progress/reports/phase-11-docs.md |
