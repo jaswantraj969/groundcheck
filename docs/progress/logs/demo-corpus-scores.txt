@@ -1,0 +1,23 @@
+demo corpus probe, 2026-11-30T19:06:12+00:00
+questions: author-drafted, not independently labelled
+thresholds: 0.1: 7.8432, 0.2: 6.9215, 0.5: 4.5250
+
+score    covered  pt 0.1  pt 0.2  pt 0.5  question -> top page
+  4.657  yes     abst   abst   gen   Where should an app store its config? -> 'Store config in the environment'
+  5.803  yes     abst   abst   gen   Where does a twelve-factor app store config? -> 'Store config in the environment'
+  5.773  yes     abst   abst   gen   What does the twelve-factor app say about logs? -> 'Treat logs as event streams'
+  3.909  yes     abst   abst   abst  How should a twelve-factor app treat logs? -> 'Treat logs as event streams'
+  8.741  yes     gen    gen    gen   What is a backing service? -> 'Treat backing services as attached resources'
+  5.126  yes     abst   abst   gen   How are build, release and run stages separated? -> 'Strictly separate build and run stages'
+  5.611  yes     abst   abst   gen   What is port binding in a twelve-factor app? -> 'Export services via port binding'
+  1.389  yes     abst   abst   abst  Why should processes be stateless? -> 'Execute the app as one or more stateless proc'
+  1.486  yes     abst   abst   abst  What does dev/prod parity mean? -> 'Keep development, staging, and production as '
+  4.444  yes     abst   abst   abst  How should admin processes be run? -> 'Run admin/management tasks as one-off process'
+  5.161  yes     abst   abst   gen   What does disposability mean for processes? -> 'Maximize robustness with fast startup and gra'
+-11.166  no      abst   abst   abst  What is the capital of Australia? -> 'Strictly separate build and run stages'
+-11.102  no      abst   abst   abst  How do I bake sourdough bread? -> 'Strictly separate build and run stages'
+-10.971  no      abst   abst   abst  Who won the 2018 football world cup? -> 'Strictly separate build and run stages'
+
+point 0.1: goes on to generate for 1/11 covered and 0/3 not-covered questions
+point 0.2: goes on to generate for 1/11 covered and 0/3 not-covered questions
+point 0.5: goes on to generate for 7/11 covered and 0/3 not-covered questions

@@ -30,7 +30,7 @@ train, cal and test 0 pairs at word 5-gram Jaccard >= 0.8 (4 pairs at >= 0.3, 0 
 |---|---|---|---|---|
 | D1 | RAGTruth (commit c103204, after release v1.1) | Verifier evaluation | MIT ("MIT License / Copyright (c) 2023 Particle Media", repository LICENSE file, covers `dataset/`) | https://github.com/ParticleMedia/RAGTruth |
 | D2 | SQuAD 2.0 dev | End-to-end answer/abstain evaluation | CC BY-SA 4.0 ("distributed under the CC BY-SA 4.0 license", official site) | https://rajpurkar.github.io/SQuAD-explorer/ |
-| D3 | Kubernetes documentation (subset) | Demo corpus for the app and screenshots | CC BY 4.0 ("Documentation Distributed under CC BY 4.0", kubernetes.io footer; LICENSE in kubernetes/website) | https://github.com/kubernetes/website |
+| D3 | The Twelve-Factor App (15 pages; ADR-0015, replaces the Kubernetes documentation subset) | Demo corpus for the app and screenshots | MIT (LICENSE in heroku/12factor) | https://github.com/heroku/12factor |
 | D4 | FinanceBench or an owner-reviewed set | Optional | Not checked; not planned | — |
 
 ## D1. RAGTruth
@@ -71,3 +71,16 @@ train, cal and test 0 pairs at word 5-gram Jaccard >= 0.8 (4 pairs at >= 0.3, 0 
   the demo uses the text only, not the logo.
 - Alternative considered: GOV.UK content under the Open Government Licence v3.0. Kept as a
   fallback.
+
+**Superseded by ADR-0015 (2026-12-01):** the demo corpus is The Twelve-Factor App instead.
+
+- Source: https://github.com/heroku/12factor, pinned commit
+  5d2c4da9b8886d5284000c273fac40cacc4f31a1 (2026-11-19), the 15 English pages in content/en
+  (toc.md excluded). Files, URLs and sha256: backend/src/groundcheck/data/demo_corpus.json.
+- Licence: MIT. LICENSE file at that commit: "Copyright (c) 2012 Adam Wiggins" followed by the
+  standard MIT grant (checked 2026-12-01 from the repository's LICENSE file and README, which
+  says "Released under the MIT License").
+- Attribution used in the app and screenshots: "The Twelve-Factor App, by Adam Wiggins and
+  contributors, MIT licence, https://github.com/heroku/12factor (commit 5d2c4da)".
+- Downloaded by `python -m groundcheck.demo download` into data/demo/ (gitignored); never
+  committed (R8).
