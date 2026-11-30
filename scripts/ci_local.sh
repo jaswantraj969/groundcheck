@@ -25,6 +25,7 @@ step typecheck bash scripts/tasks.sh typecheck
 step tests bash scripts/tasks.sh test
 step tests-integration bash scripts/tasks.sh test-integration
 step attribution bash scripts/check_attribution.sh
+step numbers-traced bash scripts/tasks.sh check-numbers
 
 if [ -f frontend/package.json ]; then
   cd "$root/frontend" || exit 2

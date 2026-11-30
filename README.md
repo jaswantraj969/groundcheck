@@ -47,8 +47,17 @@ questions too (1 of 11 author-drafted covered questions goes on to generation;
 [docs/progress/logs/demo-corpus-scores.txt](docs/progress/logs/demo-corpus-scores.txt)); an
 admin can choose the 50% point under Admin, Settings.
 
+Create `.env` before the first `stack-up` or `db-up`: the database passwords are fixed when its
+volume is first created.
+
 End-to-end test (upload, cited answer, abstention) against the running stack:
-`npx --prefix frontend playwright install chromium` once, then `bash scripts/tasks.sh e2e`.
+
+```bash
+npm --prefix frontend ci
+npx --prefix frontend playwright install chromium
+bash scripts/tasks.sh e2e
+```
+
 Stop everything with `bash scripts/tasks.sh stack-down`.
 
 ## Security

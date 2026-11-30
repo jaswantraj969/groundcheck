@@ -149,3 +149,8 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
 
 - README, architecture, portfolio texts and 4 demo screenshots; every number traced
   (docs/progress/logs/check-numbers.txt). Report: docs/progress/reports/phase-11-docs.md.
+
+## 2026-12-01 — P12 release preparation
+
+- Pre-push audit, fresh-clone check and local CI mirror on the release commit; tag v1.0.0;
+  CHANGELOG.md and docs/progress/final-report.md. STOPPED at G2.

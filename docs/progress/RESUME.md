@@ -4,13 +4,14 @@ Any new session reads this file, then [PROGRESS.md](PROGRESS.md) and [TASKS.md](
 
 | Item | Value |
 |---|---|
-| Current phase | P11 done (docs). Next: P12 release preparation, then STOP at G2 |
-| Last verified commit | see `git log -1`; 131 unit + 13 integration + 5 frontend tests, e2e pass |
-| Running now | compose stack may be up (`bash scripts/tasks.sh stack-down` to stop) |
-| Next | P10: security-review.md, pip-audit, npm audit, gitleaks, tenant leak matrix, injection eval; then P11, P12, STOP at G2 |
+| Current phase | P12 done: v1.0.0 tagged on a verified commit. STOPPED at owner gate G2 |
+| Last verified commit | the commit tagged v1.0.0 (docs/progress/logs/release-tag.txt); later commits add logs only |
+| Running now | nothing |
+| Next | Owner gives the private GitHub repository URL (G2): gh repo view (private, empty), add origin, push main and v1.0.0 (no force), watch CI (at most 3 fixes), record the CI run in docs/progress/logs/release-ci-github.txt; fill the repository link in docs/portfolio/upwork-entry.md |
 
-Owner instructions (2026-12-01): continue P10-P12, report at the end of each phase, stop at G2
-and wait for the private repo URL. Demo credentials are in the local .env (gitignored).
+Owner instructions (2026-12-01): stop at G2 and wait for the private repo URL; never guess a
+URL. G3 (Upwork) only when the owner says "publish GroundCheck to Upwork". Demo credentials are
+in the local .env (gitignored).
 
 ## Standing rules (short form; the full brief is the owner's prompt)
 

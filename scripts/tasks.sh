@@ -19,7 +19,12 @@ export PYTHONPATH="$root$separator$root/backend/src"
 compose=(docker compose -f infra/docker-compose.yml)
 # Variables for the compose file (passwords, ports) come from the root .env when it exists.
 if [ -f .env ]; then compose=(docker compose --env-file .env -f infra/docker-compose.yml); fi
-export GROUNDCHECK_TEST_POSTGRES="${GROUNDCHECK_TEST_POSTGRES:-postgresql+psycopg://groundcheck:groundcheck@127.0.0.1:5433}"
+# The database passwords come from .env when it exists (they are fixed when the database volume
+# is first created, so create .env before the first db-up or stack-up).
+if [ -f .env ]; then
+  set -a; . ./.env; set +a
+fi
+export GROUNDCHECK_TEST_POSTGRES="${GROUNDCHECK_TEST_POSTGRES:-postgresql+psycopg://groundcheck:${GROUNDCHECK_DB_PASSWORD:-groundcheck}@127.0.0.1:5433}"
 
 usage() {
   echo "usage: scripts/tasks.sh <test|test-integration|lint|format|typecheck|ci|db-up|db-down|stack-up|stack-down|seed-demo|e2e|migrate|models|data|reproduce|retrieval-eval>"
@@ -41,7 +46,7 @@ case "${1:-}" in
   # Demo workspace, its two users (from .env) and the Twelve-Factor pages; safe to repeat.
   seed-demo) "${compose[@]}" --profile app run --rm seed ;;
   # Playwright flow against the running stack, signed in as the demo admin from .env.
-  e2e) (set -a; . ./.env; set +a; cd frontend && npx playwright test) ;;
+  e2e) (cd frontend && npx playwright test) ;;
   stack-down) "${compose[@]}" --profile app down ;;
   db-down) "${compose[@]}" down ;;
   migrate) (cd backend && ../"$python" -m alembic upgrade head) ;;

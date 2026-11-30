@@ -7,12 +7,12 @@ VERIFIED needs a log or result file as evidence.
 
 | ID | Criterion | Status | Evidence |
 |---|---|---|---|
-| A1 | Repo, CI, RESUME/PROGRESS/TASKS/ADRs in place | IMPLEMENTED BUT UNVERIFIED (local CI mirror passes; GitHub CI runs only after G2) | docs/progress/logs/ci-local.txt |
-| A2 | Licences and sources of all data and models verified and documented | IN PROGRESS (licences recorded; revision pins and checksums added when files are downloaded) | docs/datasets.md, docs/models.md |
+| A1 | Repo, CI, RESUME/PROGRESS/TASKS/ADRs in place | IMPLEMENTED BUT UNVERIFIED (local CI mirror passes; GitHub CI runs only after G2) | docs/progress/logs/ci-local.txt (CI_LOCAL_EXIT=0), .github/workflows/ci.yml, docs/adr/ (15 ADRs) |
+| A2 | Licences and sources of all data and models verified and documented | VERIFIED | docs/datasets.md, docs/models.md (pinned revisions and sha256), docs/progress/logs/sources-check.txt, docs/progress/logs/prepush-audit.txt (check 5) |
 | A3 | Splits fixed, cross-split duplicates checked before any test read | VERIFIED | evals/splits/, docs/progress/logs/cross-split-duplicates.txt (commit d161a8a) |
 | A4 | Hybrid retrieval with recall@k and MRR reported (calibration split) | VERIFIED | evals/results/retrieval_squad_calibration.json (n=1000, commit 08a1273) |
 | A5 | Cited generation with schema validation; claim splitting tested | VERIFIED | evals/results/dev/generation_gpu_calibration_20.json (20/20 schema-valid), backend/tests/unit/test_claims.py |
-| A6 | At least 3 verifiers implemented, with measured RAM, latency and RAGTruth metrics | VERIFIED (calibration side) | evals/results/verifiers_ragtruth_cal.json, docs/progress/logs/verifier-throughput.txt, docs/progress/logs/hhem-parity-check.txt |
+| A6 | At least 3 verifiers implemented, with measured RAM, latency and RAGTruth metrics | VERIFIED | evals/results/final/test_ragtruth_verifiers.json (test half), evals/results/verifiers_ragtruth_cal.json, docs/progress/logs/verifier-throughput.txt, docs/progress/logs/hhem-parity-check.txt |
 | A7 | Threshold selection implemented with unit-tested statistics; thresholds fixed per alpha before the test read | VERIFIED (frozen before the test read; every alpha threshold is inf except G2-V4b at alpha 0.20, the negative finding kept) | evals/frozen/final_thresholds.json (sha256 6f9c87fb...), evals/runners/freeze_thresholds.py |
 | A8 | Pre-registered protocol committed before the test read (commit hash and time shown) | VERIFIED | docs/evaluation/final-test-protocol.md, commit 977bdfd1778328efcc1fc197a52e7d14db6d9ee2 at 2026-11-27T16:02:23+05:00; no test stage file exists (docs/progress/logs/run-check-final-test-20261127T111806Z.log) |
 | A9 | Test split read once; integrity check passes | VERIFIED | docs/progress/logs/run-final-test-20261130T121906Z.log (RUN final-test FINISHED OK, one run log), docs/progress/logs/final-integrity.txt (INTEGRITY=PASS), commit bfc2895 |
@@ -21,10 +21,10 @@ VERIFIED needs a log or result file as evidence.
 | A12 | Multi-tenant isolation, cross-tenant leak test equal to 0 | VERIFIED | 0 leaks in 304 attempts: evals/results/security/tenant_leak.json, docs/progress/logs/tenant-leak-test.txt; backend/tests/integration/test_api.py |
 | A13 | Prompt-injection tests, attack success rate before and after defences | VERIFIED (20 author-drafted cases) | no defences 6/20, GEN-2 0/20, GEN-2 + screen 0/20: evals/results/security/injection.json, docs/progress/logs/injection-eval.txt |
 | A14 | Chat UI with claim highlighting, sources, abstention reasons and feedback; admin pages; traces | VERIFIED | docs/progress/logs/e2e-playwright.txt, frontend/src/components/AnswerView.test.tsx, backend/tests/integration/test_api.py |
-| A15 | Docker Compose up from a fresh clone, Playwright e2e test passing | IN PROGRESS (stack up and e2e pass on this machine; fresh-clone check is P12) | docs/progress/logs/e2e-playwright.txt |
+| A15 | Docker Compose up from a fresh clone, Playwright e2e test passing | VERIFIED | docs/progress/logs/fresh-clone-check.txt (FAILED_STEPS=0: stack-up, seed-demo, e2e, unit and integration tests in a fresh clone), docs/progress/logs/e2e-playwright.txt |
 | A16 | Security review, audits and gitleaks clean or risk accepted with reasons | VERIFIED | docs/security-review.md, docs/progress/logs/pip-audit.txt, npm-audit.txt, gitleaks.txt |
 | A17 | README, limitations, architecture, portfolio texts; every number traced to a file | VERIFIED | README.md, docs/limitations.md, docs/architecture.md, docs/portfolio/; docs/progress/logs/check-numbers.txt (NUMBERS_CHECK=PASS) |
-| A18 | Pre-push audit clean, fresh clone passing, v1.0.0 tag on a verified commit; GitHub CI passing after G2 | NOT STARTED | |
+| A18 | Pre-push audit clean, fresh clone passing, v1.0.0 tag on a verified commit; GitHub CI passing after G2 | READY FOR RELEASE (GitHub CI only after G2) | docs/progress/logs/prepush-audit.txt (PREPUSH_AUDIT=PASS), docs/progress/logs/fresh-clone-check.txt (FAILED_STEPS=0), docs/progress/logs/ci-local.txt (CI_LOCAL_EXIT=0), tag v1.0.0, docs/progress/logs/release-tag.txt |
 
 ## Phase tasks
 
@@ -62,3 +62,4 @@ VERIFIED needs a log or result file as evidence.
 | P9 | README results, limitations, supervisor report | VERIFIED | README.md, docs/limitations.md, docs/progress/reports/phase-9-test-results.md |
 | P10 | Security review, audits, gitleaks, leak matrix, injection evaluation | VERIFIED | docs/progress/reports/phase-10-security.md |
 | P11 | Documentation, portfolio texts, screenshots, number check | VERIFIED | docs/progress/reports/phase-11-docs.md |
+| P12 | Pre-push audit, fresh-clone check, local CI mirror, v1.0.0 tag, CHANGELOG, final report | READY FOR RELEASE (stopped at G2) | docs/progress/final-report.md, docs/progress/logs/release-tag.txt |

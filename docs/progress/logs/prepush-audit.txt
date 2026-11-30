@@ -1,0 +1,18 @@
+pre-push audit at commit 7b373ccaee1cba0c6fca2c439627de9e87caeed0
+PASS 1 identities and attribution: ATTRIBUTION_CHECK=clean
+PASS 2 gitleaks over the full history: 1:24AM INF no leaks found
+PASS 3a no tracked file over 5 MB: 356 files
+PASS 3b no blob over 5 MB in history: none
+PASS 4 no dataset files, weights, stage caches or .env tracked: none
+PASS 5a LICENSE and NOTICE
+PASS 5b every dataset and model documented with its licence: 3 datasets, 10 models
+PASS 5c Python dependencies: no GPL/AGPL: 114 packages
+     Python weak copyleft (allowed, unmodified libraries): certifi (Mozilla Public License 2.0 (MPL 2.0)), easydict (GNU Lesser General Public License v3 (LGPLv3)), hypothesis (MPL-2.0), pathspec (Mozilla Public License 2.0 (MPL 2.0)), psycopg (LGPL-3.0-only), psycopg-binary (LGPL-3.0-only), tqdm (MPL-2.0 AND MIT)
+     Python licence not stated in metadata: none
+     Python most common: MIT 41, BSD-3-Clause 20, MIT License 10, BSD License 9, Apache-2.0 6, Apache Software License 5
+PASS 5c npm dependencies: no GPL/AGPL: 204 packages
+     npm weak copyleft (allowed, unmodified libraries): lightningcss (MPL-2.0), lightningcss-android-arm64 (MPL-2.0), lightningcss-darwin-arm64 (MPL-2.0), lightningcss-darwin-x64 (MPL-2.0), lightningcss-freebsd-x64 (MPL-2.0), lightningcss-linux-arm-gnueabihf (MPL-2.0), lightningcss-linux-arm64-gnu (MPL-2.0), lightningcss-linux-arm64-musl (MPL-2.0), lightningcss-linux-x64-gnu (MPL-2.0), lightningcss-linux-x64-musl (MPL-2.0), lightningcss-win32-arm64-msvc (MPL-2.0), lightningcss-win32-x64-msvc (MPL-2.0)
+     npm licence not stated in metadata: none
+     npm most common: MIT 152, Apache-2.0 28, MPL-2.0 12, MIT-0 2, BSD-2-Clause 2, BlueOak-1.0.0 2
+PASS 6 no uncommitted changes to tracked files: clean
+PREPUSH_AUDIT=PASS (0 failure(s))
