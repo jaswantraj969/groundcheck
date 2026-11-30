@@ -14,7 +14,7 @@ STEP_EXIT[typecheck]=0
 $ bash scripts/tasks.sh test
 ........................................................................ [ 54%]
 ...........................................................              [100%]
-131 passed, 19 deselected in 15.53s
+131 passed, 19 deselected in 11.52s
 
 > groundcheck-frontend@0.1.0 test
 > vitest run
@@ -25,37 +25,16 @@ $ bash scripts/tasks.sh test
 
  Test Files  2 passed (2)
       Tests  6 passed (6)
-   Start at  01:41:27
-   Duration  5.15s (environment 66%, setup 17%, tests 9%, import 5%, transform 2%)
+   Start at  01:48:12
+   Duration  4.26s (environment 72%, setup 13%, tests 9%, import 4%, transform 1%)
 
 STEP_EXIT[tests]=0
 
 === tests-integration
 $ bash scripts/tasks.sh test-integration
-...........F..                                                           [100%]
-================================== FAILURES ===================================
-___________________ test_ask_rate_limit_and_question_length ___________________
-
-client = <starlette.testclient.TestClient object at 0x000001FC10AC9EB0>
-tenants = {'a': {'id': UUID('dd23f539-5624-404e-8486-6241d0806ad1'), 'name': 'ws-a-5130a8', 'admin': 'admin-a-7c5544@example.tes...1040f'), 'name': 'ws-b-7e6a92', 'admin': 'admin-b-242a2f@example.test', 'member': 'member-b-8fdad0@example.test', ...}}
-
-    def test_ask_rate_limit_and_question_length(client: TestClient, tenants: dict[str, Any]) -> None:
-        member = tenants["a"]["member_headers"]
-        too_long = {"question": "x" * 1001}
-        assert client.post("/ask", headers=member, json=too_long).status_code == 422
-        codes = [
-            client.post("/ask", headers=member, json={"question": "Anything here?"}).status_code
-            for _ in range(31)
-        ]
-        assert codes[:30] == [200] * 30
->       assert codes[30] == 429
-E       assert 200 == 429
-
-tests\integration\test_api.py:300: AssertionError
-=========================== short test summary info ===========================
-FAILED tests/integration/test_api.py::test_ask_rate_limit_and_question_length
-1 failed, 13 passed, 136 deselected in 26.78s
-STEP_EXIT[tests-integration]=1
+..............                                                           [100%]
+14 passed, 136 deselected in 22.89s
+STEP_EXIT[tests-integration]=0
 
 === attribution
 $ bash scripts/check_attribution.sh
@@ -111,15 +90,15 @@ dist/index.html                   0.39 kB │ gzip:  0.26 kB
 dist/assets/index-oppNhzQK.css    9.46 kB │ gzip:  2.83 kB
 dist/assets/index-BwiyDBhY.js   329.04 kB │ gzip: 98.74 kB
 
-[32m✓ built in 398ms[39m
+[32m✓ built in 318ms[39m
 STEP_EXIT[npm-build]=0
 
 === gitleaks-full-history
 $ /c/Users/jknm6/.cache/pre-commit/repomsx10mrf/golangenv-default/bin/gitleaks.exe detect --source . --no-banner --redact --log-opts=--all
-[90m1:42AM[0m [32mINF[0m 62 commits scanned.
-[90m1:42AM[0m [32mINF[0m scan completed in 447ms
-[90m1:42AM[0m [32mINF[0m no leaks found
+[90m1:48AM[0m [32mINF[0m 63 commits scanned.
+[90m1:48AM[0m [32mINF[0m scan completed in 411ms
+[90m1:48AM[0m [32mINF[0m no leaks found
 STEP_EXIT[gitleaks-full-history]=0
 
-CI_LOCAL_EXIT=1
-COMMIT=a2c82553475140a54d58fb93b74f4a9f988725d2
+CI_LOCAL_EXIT=0
+COMMIT=1c2286e5815a367b2bc6c7ef3e09492e8314a37d
