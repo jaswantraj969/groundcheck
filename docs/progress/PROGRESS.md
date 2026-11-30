@@ -119,3 +119,14 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
   reproduces the frozen calibration coverage and error. Without GROUNDCHECK_FINAL_TEST_READ=1 the
   test split is refused (StageError). No test stage file exists.
 - Report: docs/progress/reports/phase-8-g1-ready.md. STOPPED at owner gate G1.
+
+## 2026-11-30 — final test read (G1) and results (P9)
+
+- Owner ran scripts/run_final_test.ps1: RUN final-test FINISHED OK in one log
+  (docs/progress/logs/run-final-test-20261130T121906Z.log), INTEGRITY=PASS (38 checks). Outputs
+  committed unchanged (bfc2895).
+- Results tables generated from evals/results/final/ (docs/evaluation/results-tables.md). No
+  deployable system meets alpha 0.05/0.10/0.20; G1 is the best deployable system (AURC 0.3509);
+  verifier-based systems 43.5-56.9% error; V4b (in-domain upper bound) 13.5-13.8% error.
+- README results section, limitations and supervisor report
+  (docs/progress/reports/phase-9-test-results.md) written. Next: P7 application.

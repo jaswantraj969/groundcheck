@@ -49,3 +49,28 @@ Recorded as they are found (R13). Each entry says where it came from.
 - V4b (deepset/roberta-base-squad2) was trained on SQuAD 2.0. It is an in-domain upper bound and
   will not transfer to real documents. Its card reports evaluation on the SQuAD 2.0 dev set but
   does not name its training split, so that dev was excluded is not explicitly confirmed.
+
+## From the final test (2026-11-30; docs/evaluation/results-tables.md)
+
+- The claim verifiers do not predict answer correctness on SQuAD 2.0. HHEM-2.1-Open and
+  LettuceDetect 17m reach claim-level ROC-AUC 0.8027 and 0.8143 on the RAGTruth test half, yet
+  every verifier-based system has 43.5-56.9% error at every fixed-coverage point on SQuAD 2.0
+  test (G0: 53.1%). Most errors are answers to unanswerable questions (839 of G0's 970 wrong
+  answers), which support checking does not detect. Claim verification is not, on this evidence,
+  a way to decide whether to answer.
+- No deployable system meets an error target of 5%, 10% or 20% under the ADR-0004 rule: all got
+  threshold inf on calibration and answered nothing on test. The application therefore does not
+  offer an error guarantee; it runs at a fixed-coverage operating point and shows the error
+  measured for it.
+- Measured coverage and error are specific to the data they were measured on. Thresholds frozen
+  at 10%, 20% and 50% calibration coverage gave different coverage on test (G1: 12.9% and 24.2%
+  at the 10% and 20% points; 8 of 21 points drifted outside their interval), and G1's error was
+  lower on test than on calibration (27.1% against 35.5% at the 10% point). On a client's
+  documents both will differ again.
+- The only strong system, G2-V4b, uses a reader trained on SQuAD 2.0 itself. It is reported as an
+  in-domain upper bound and is not used by the application.
+- One generator (llama3.2:3b, 4-bit), one answer-correctness dataset (SQuAD 2.0, 17 test
+  articles) and one hallucination dataset (RAGTruth, 225 test responses, one per source).
+  Per-task RAGTruth figures rest on 395-669 claims each.
+- The test split has been read. Any further design change cannot be evaluated on it without
+  reusing it; new held-out data would be needed.
