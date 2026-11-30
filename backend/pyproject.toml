@@ -43,6 +43,11 @@ dev = [
     "ruff>=0.6",
 ]
 
+[tool.uv]
+# rag-fact-checker 0.1.5 (pulled in by lettucedetect) pins python-dotenv==1.0.1, which has a known
+# vulnerability (PYSEC-2026-2270, fixed in 1.2.2; docs/progress/logs/pip-audit.txt).
+override-dependencies = ["python-dotenv>=1.2.2"]
+
 [tool.uv.sources]
 torch = [{ index = "pytorch-cpu" }]
 

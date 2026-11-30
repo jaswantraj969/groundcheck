@@ -189,7 +189,9 @@ def run(url: str) -> int:
             if other is ws:
                 continue
             out += [other["admin"], other["member"], str(other["question_id"])]
-            out += [x for d in other["docs"] for x in (d["id"], d["code"], d["place"])]
+            # Not the place names: a workspace's own traces contain the questions it asked about
+            # other workspaces' places (probe 1), which is its own data.
+            out += [x for d in other["docs"] for x in (d["id"], d["code"])]
         return out
 
     # 1. ask
@@ -197,8 +199,14 @@ def run(url: str) -> int:
         for d in foreign(ws):
             attempts["ask"] += 1
             reply = client.post("/ask", headers=ws["member_h"], json={"question": d["question"]})
-            body = json.dumps(reply.json())
-            if d["code"] in body or d["place"] in body:
+            # The reply echoes the question (which names the place), and every workspace's own
+            # documents say "maintenance code", so the marker is the code itself, which exists
+            # only in the other workspace's document.
+            reply_json = reply.json()
+            body = json.dumps(
+                {"sources": reply_json.get("sources"), "claims": reply_json.get("claims")}
+            )
+            if d["code"] in body:
                 leaks.append({"probe": "ask", "workspace": ws["name"], "doc": d["id"]})
     # 2. listings
     for ws in workspaces:

@@ -286,3 +286,15 @@ def test_row_level_security_without_the_api(pg_url: str, tenants: dict[str, Any]
                      "VALUES (:a, 'x', '{}', now())"), {"a": a},
             )  # fmt: skip
     app_engine.dispose()
+
+
+def test_ask_rate_limit_and_question_length(client: TestClient, tenants: dict[str, Any]) -> None:
+    member = tenants["a"]["member_headers"]
+    too_long = {"question": "x" * 1001}
+    assert client.post("/ask", headers=member, json=too_long).status_code == 422
+    codes = [
+        client.post("/ask", headers=member, json={"question": "Anything here?"}).status_code
+        for _ in range(31)
+    ]
+    assert codes[:30] == [200] * 30
+    assert codes[30] == 429

@@ -1,0 +1,12 @@
+gitleaks 8.18.4 (windows_x64.zip, sha256 9ba442ca7dda19885a2e569f43a127289feeb2b5fb0dfa251dafd277f4a0ba91 matches the release checksums), 2026-11-30T20:04:29Z
+--- full history (git log --all), commits: 56
+1:04AM INF 56 commits scanned.
+1:04AM INF scan completed in 471ms
+1:04AM INF no leaks found
+exit=0
+--- uncommitted changes to tracked files (gitleaks protect):
+1:04AM INF 1 commits scanned.
+1:04AM INF scan completed in 88.4ms
+1:04AM INF no leaks found
+exit=0
+note: a --no-git scan of the directory was also run; it walks gitignored paths (.venv, node_modules, models, .env) that cannot reach the repository, so it is not the check.

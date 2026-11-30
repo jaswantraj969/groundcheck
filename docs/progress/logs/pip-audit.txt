@@ -1,0 +1,7 @@
+pip-audit 2.9.0 over backend/uv.lock (no dev; extras verifiers, eval), 2026-11-30T19:57:42Z
+first run: 1 known vulnerability, python-dotenv 1.0.1 PYSEC-2026-2270 (fix 1.2.2), pinned exactly by rag-fact-checker 0.1.5 (via lettucedetect); fixed with a uv override to python-dotenv>=1.2.2 (now 1.2.4); V3-17m known-answer test passes after the change. Rerun:
+No known vulnerabilities found
+Name  Skip Reason
+----- -------------------------------------------------------------------------
+torch Dependency not found on PyPI and could not be audited: torch (2.15.0+cpu)
+torch is the CPU build from download.pytorch.org (not on PyPI), so pip-audit cannot check it: risk accepted in docs/security-review.md.

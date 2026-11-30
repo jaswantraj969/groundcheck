@@ -1,0 +1,12 @@
+cross-tenant leak test, 2026-11-30T19:54:34+00:00
+workspaces 4, documents 12
+attempts: ask 36, listings 16, direct 120, sql 96, wrong_tenant_id 36 (total 304)
+leaks: 0
+sanity: own canaries retrieved 12/12
+results: evals/results/security/tenant_leak.json
+note: two earlier runs (same day) reported 40 and 36 "leaks"; both came from the probe, not the
+system. Run 1 matched place names, which appear in the question itself (echoed in every /ask
+reply and in the workspace's own trace list). Run 2 matched the phrase "maintenance code", which
+every workspace's own documents contain. The marker is now the document's unique code, which
+exists only in the other workspace's document; the sanity line shows the marker is found when a
+workspace retrieves its own documents (12/12).

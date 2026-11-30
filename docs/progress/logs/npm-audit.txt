@@ -1,0 +1,7 @@
+npm audit (frontend/package-lock.json), 2026-11-30T19:57:52Z
+--- production dependencies (--omit=dev):
+found 0 vulnerabilities
+exit=0
+--- all dependencies:
+found 0 vulnerabilities
+exit=0

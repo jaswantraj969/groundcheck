@@ -1,0 +1,23 @@
+{
+ "workspaces": 4,
+ "documents_per_workspace": 3,
+ "attempts": {
+  "ask": 36,
+  "listings": 16,
+  "direct": 120,
+  "sql": 96,
+  "wrong_tenant_id": 36
+ },
+ "attempts_total": 304,
+ "leaks": 0,
+ "leak_details": [],
+ "sanity_own_documents_found": 12,
+ "sanity_own_documents_total": 12,
+ "provenance": {
+  "commit": "0376dac421c967b1ad0618d018396752073e7cfa",
+  "tree_dirty": true,
+  "created_utc": "2026-11-30T19:54:34+00:00",
+  "python": "3.12.13",
+  "platform": "Windows-11-10.0.26300-SP0"
+ }
+}

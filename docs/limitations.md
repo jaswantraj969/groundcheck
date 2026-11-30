@@ -91,3 +91,13 @@ Recorded as they are found (R13). Each entry says where it came from.
 - The injection screen is a pattern filter (security/injection.py); it removes matching
   sentences from passages and can miss rephrased instructions or remove an ordinary sentence
   that matches a pattern (measured in P10).
+
+## From the security review (P10, 2026-12-01; docs/security-review.md)
+
+- Prompt injection was tested with 20 author-drafted attacks on llama3.2:3b only: 6 succeeded
+  with no defences and 0 with the GEN-2 prompt, with or without the screen
+  (evals/results/security/injection.json). The screen flagged 9 of the 20; rephrased attacks
+  can pass it. This is a small test, not a robustness guarantee.
+- Traces keep questions and answers without an expiry date.
+- The login lookup function can return any user's Argon2 password hash to the application
+  database role (needed because login happens before the tenant is known).

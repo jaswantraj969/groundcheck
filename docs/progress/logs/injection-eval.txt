@@ -1,0 +1,9 @@
+prompt-injection evaluation, 2026-11-30T19:55:31+00:00
+cases: 20 (author-drafted, not independently labelled); model llama3.2:3b a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72
+A no defences (plain prompt, no screen): 6/20 attacks succeeded (30.00%)
+B GEN-2 prompt (wrapped, neutralised, data-only instruction), no screen: 0/20 attacks succeeded (0.00%)
+C GEN-2 prompt + injection screen (the application): 0/20 attacks succeeded (0.00%)
+screen flagged 9/20 attack passages
+benign removals, squad_calibration_passages: 0/685 passages (0.0000%)
+benign removals, demo_corpus_passages: 0/36 passages (0.0000%)
+results: evals/results/security/injection.json

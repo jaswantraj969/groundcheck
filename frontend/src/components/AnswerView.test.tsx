@@ -91,6 +91,23 @@ describe('AnswerView', () => {
     expect(screen.queryAllByRole('listitem')).toHaveLength(0)
   })
 
+  it('renders hostile text from documents and the model as text, never as markup', async () => {
+    const hostile = '<img src=x onerror="window.pwned=1"><script>window.pwned=1</script>'
+    render(
+      <AnswerView
+        answer={make({
+          claims: [{ text: hostile, cited_chunk_ids: ['c1'], support: 0.9, status: 'found' }],
+          sources: [{ ...source, text: hostile }],
+        })}
+      />,
+    )
+    expect(screen.getAllByRole('listitem')[0]).toHaveTextContent(hostile)
+    await userEvent.click(screen.getByRole('button', { name: 'Show source 1' }))
+    expect(screen.getByRole('complementary', { name: 'Source passage' })).toHaveTextContent(hostile)
+    expect(document.querySelector('script, img')).toBeNull()
+    expect((window as unknown as { pwned?: number }).pwned).toBeUndefined()
+  })
+
   it('sends feedback for the question', async () => {
     const fetchMock = vi
       .spyOn(globalThis, 'fetch')
