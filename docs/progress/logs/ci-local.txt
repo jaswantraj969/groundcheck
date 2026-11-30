@@ -2,18 +2,19 @@
 === lint
 $ bash scripts/tasks.sh lint
 All checks passed!
-18 files already formatted
+133 files already formatted
 STEP_EXIT[lint]=0
 
 === typecheck
 $ bash scripts/tasks.sh typecheck
-Success: no issues found in 19 source files
+Success: no issues found in 107 source files
 STEP_EXIT[typecheck]=0
 
 === tests
 $ bash scripts/tasks.sh test
-....................................                                     [100%]
-36 passed in 11.25s
+........................................................................ [ 54%]
+...........................................................              [100%]
+131 passed, 19 deselected in 15.53s
 
 > groundcheck-frontend@0.1.0 test
 > vitest run
@@ -22,17 +23,62 @@ $ bash scripts/tasks.sh test
  RUN  v5.1.0 C:/Users/jknm6/Desktop/GroundCheck/frontend
 
 
- Test Files  1 passed (1)
-      Tests  1 passed (1)
-   Start at  21:21:51
-   Duration  9.19s (environment 76%, setup 18%, import 2%, tests 2%, transform 1%)
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  01:41:27
+   Duration  5.15s (environment 66%, setup 17%, tests 9%, import 5%, transform 2%)
 
 STEP_EXIT[tests]=0
+
+=== tests-integration
+$ bash scripts/tasks.sh test-integration
+...........F..                                                           [100%]
+================================== FAILURES ===================================
+___________________ test_ask_rate_limit_and_question_length ___________________
+
+client = <starlette.testclient.TestClient object at 0x000001FC10AC9EB0>
+tenants = {'a': {'id': UUID('dd23f539-5624-404e-8486-6241d0806ad1'), 'name': 'ws-a-5130a8', 'admin': 'admin-a-7c5544@example.tes...1040f'), 'name': 'ws-b-7e6a92', 'admin': 'admin-b-242a2f@example.test', 'member': 'member-b-8fdad0@example.test', ...}}
+
+    def test_ask_rate_limit_and_question_length(client: TestClient, tenants: dict[str, Any]) -> None:
+        member = tenants["a"]["member_headers"]
+        too_long = {"question": "x" * 1001}
+        assert client.post("/ask", headers=member, json=too_long).status_code == 422
+        codes = [
+            client.post("/ask", headers=member, json={"question": "Anything here?"}).status_code
+            for _ in range(31)
+        ]
+        assert codes[:30] == [200] * 30
+>       assert codes[30] == 429
+E       assert 200 == 429
+
+tests\integration\test_api.py:300: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_api.py::test_ask_rate_limit_and_question_length
+1 failed, 13 passed, 136 deselected in 26.78s
+STEP_EXIT[tests-integration]=1
 
 === attribution
 $ bash scripts/check_attribution.sh
 ATTRIBUTION_CHECK=clean
 STEP_EXIT[attribution]=0
+
+=== numbers-traced
+$ bash scripts/tasks.sh check-numbers
+ok   README.md: 170 numbers checked
+ok   docs/architecture.md: 8 numbers checked
+ok   docs/portfolio/case-study.md: 40 numbers checked
+ok   docs/portfolio/summary.md: 11 numbers checked
+ok   docs/portfolio/upwork-entry.md: 14 numbers checked
+ok   docs/portfolio/screenshots/captions.md: 16 numbers checked
+ok   title 65 characters (<= 70)
+ok   title length 65 stated in the entry
+ok   description 490 characters (<= 600)
+ok   description contains the prototype line
+ok   5 skills (exactly 5)
+ok   role is Sole developer
+ok   summary 133 words (<= 150)
+NUMBERS_CHECK=PASS (0 failure(s))
+STEP_EXIT[numbers-traced]=0
 
 === npm-lint
 $ npm run lint
@@ -58,22 +104,22 @@ $ npm run build
 
 [36mvite v8.3.6 [32mbuilding client environment for production...[36m[39m
 transforming...
-✓ 16 modules transformed.
+✓ 115 modules transformed.
 rendering chunks...
 computing gzip size...
 dist/index.html                   0.39 kB │ gzip:  0.26 kB
-dist/assets/index-J3u6sAt8.css    4.97 kB │ gzip:  1.72 kB
-dist/assets/index-CFkA-eyK.js   219.76 kB │ gzip: 68.71 kB
+dist/assets/index-oppNhzQK.css    9.46 kB │ gzip:  2.83 kB
+dist/assets/index-BwiyDBhY.js   329.04 kB │ gzip: 98.74 kB
 
-[32m✓ built in 314ms[39m
+[32m✓ built in 398ms[39m
 STEP_EXIT[npm-build]=0
 
 === gitleaks-full-history
 $ /c/Users/jknm6/.cache/pre-commit/repomsx10mrf/golangenv-default/bin/gitleaks.exe detect --source . --no-banner --redact --log-opts=--all
-[90m9:22PM[0m [32mINF[0m 4 commits scanned.
-[90m9:22PM[0m [32mINF[0m scan completed in 77.1ms
-[90m9:22PM[0m [32mINF[0m no leaks found
+[90m1:42AM[0m [32mINF[0m 62 commits scanned.
+[90m1:42AM[0m [32mINF[0m scan completed in 447ms
+[90m1:42AM[0m [32mINF[0m no leaks found
 STEP_EXIT[gitleaks-full-history]=0
 
-CI_LOCAL_EXIT=0
-COMMIT=6b34a25c09cef4a9d77aec34ae06b837e1edacec
+CI_LOCAL_EXIT=1
+COMMIT=a2c82553475140a54d58fb93b74f4a9f988725d2

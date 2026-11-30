@@ -128,7 +128,15 @@ def test_members_cannot_use_admin_routes(client: TestClient, tenants: dict[str, 
             assert client.request(method, url, headers=member).status_code == 403, (method, path)
 
 
-def test_login_failures_and_rate_limit(client: TestClient, tenants: dict[str, Any]) -> None:
+def freeze_limiter_clock(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Fixed-window limits reset at window edges; a fixed clock keeps the count deterministic."""
+    monkeypatch.setattr("groundcheck.ratelimit.time.time", lambda: 1_800_000_030.0)
+
+
+def test_login_failures_and_rate_limit(
+    client: TestClient, tenants: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    freeze_limiter_clock(monkeypatch)
     email = tenants["a"]["member"]
     assert client.post("/auth/login", json={"email": email, "password": "wrong"}).status_code == 401
     unknown = {"email": "nobody@example.test", "password": "wrong"}
@@ -288,7 +296,10 @@ def test_row_level_security_without_the_api(pg_url: str, tenants: dict[str, Any]
     app_engine.dispose()
 
 
-def test_ask_rate_limit_and_question_length(client: TestClient, tenants: dict[str, Any]) -> None:
+def test_ask_rate_limit_and_question_length(
+    client: TestClient, tenants: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    freeze_limiter_clock(monkeypatch)
     member = tenants["a"]["member_headers"]
     too_long = {"question": "x" * 1001}
     assert client.post("/ask", headers=member, json=too_long).status_code == 422
