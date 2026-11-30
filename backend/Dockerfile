@@ -7,6 +7,7 @@ FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0
 COPY --from=uv /uv /usr/local/bin/uv
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
+    UV_HTTP_TIMEOUT=180 \
     UV_PROJECT_ENVIRONMENT=/opt/venv \
     PATH=/opt/venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \
@@ -15,7 +16,9 @@ ENV UV_COMPILE_BYTECODE=1 \
     GROUNDCHECK_DEMO_DIR=/demo
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen --no-dev --no-install-project --extra verifiers \
+# The cache mount keeps downloaded wheels between builds, so a failed download is cheap to retry.
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --frozen --no-dev --no-install-project --extra verifiers \
     && rm /usr/local/bin/uv
 COPY alembic.ini ./
 COPY alembic ./alembic

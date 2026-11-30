@@ -1,5 +1,5 @@
 # GroundCheck services. Ports are bound to 127.0.0.1 only and differ from the defaults
-# (5433, 6380, 8080) so they do not collide with other local projects.
+# (5433, 6380, 8180) so they do not collide with other local projects.
 #
 # Development databases only:  docker compose -f infra/docker-compose.yml up -d postgres redis
 # Whole application:           bash scripts/tasks.sh stack-up   (see README, Quickstart)
@@ -97,7 +97,7 @@ services:
   web:
     build: ../frontend
     image: groundcheck-web:local
-    ports: ["127.0.0.1:8080:8080"]
+    ports: ["127.0.0.1:${GROUNDCHECK_WEB_PORT:-8180}:8080"]
     depends_on:
       api: {condition: service_healthy}
     security_opt: ["no-new-privileges:true"]

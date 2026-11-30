@@ -1,0 +1,9 @@
+Playwright e2e against the compose stack (bash scripts/tasks.sh stack-up), 2026-11-30T19:49:44Z
+commit c27b499f1189415656b6e682c0a12430451b38f5 + working tree; UI http://127.0.0.1:8180; Ollama on host, llama3.2:3b
+
+Running 1 test using 1 worker
+
+  ok 1 [chromium] › e2e\flow.spec.ts:14:1 › upload, cited answer, abstention (15.6s)
+
+  1 passed (17.4s)
+E2E_EXIT=0

@@ -5,11 +5,16 @@ A RAG assistant that knows when not to answer.
 **Research prototype evaluated on public datasets. Not validated for production use.**
 
 GroundCheck answers questions over a document collection with an inline citation for every
-claim, checks each claim against the passages it cites, and drops unsupported claims or
-abstains. It was designed to keep the error rate of the answers it gives below a target the
-client chooses. On the public benchmarks below, no deployable configuration could promise that,
-so the application runs at a fixed-coverage operating point and shows the error measured for
-it, not a guaranteed one.
+claim, and abstains (hands the question to a person) when retrieval is not confident enough.
+It was designed to keep the error rate of the answers it gives below a target the client
+chooses. On the public benchmarks below, no deployable configuration could promise that, so the
+application runs at a fixed-coverage operating point and shows the error measured for it, not a
+guaranteed one: by default "24.2% answered, 31.8% of those wrong — measured on SQuAD 2.0 test;
+may differ on your documents" (ADR-0014). Each claim is labelled "found in source" or "not found
+in source" by a faithfulness checker.
+
+Source support is not the same as correctness: on SQuAD 2.0 these checks did not predict whether
+an answer was right.
 
 ## Results
 
