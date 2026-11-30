@@ -60,7 +60,7 @@ def main(argv: list[str] | None = None) -> int:
         name = f"eval-squad-{args.split}"
         tenant = session.scalar(select(Tenant).where(Tenant.name == name))
         if tenant is None:
-            tenant = Tenant(id=uuid.uuid4(), name=name, alpha=0.10)
+            tenant = Tenant(id=uuid.uuid4(), name=name)
             session.add(tenant)
             session.flush()
         for title in split["titles"]:

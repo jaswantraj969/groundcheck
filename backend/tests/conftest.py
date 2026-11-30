@@ -62,10 +62,18 @@ def pg_url() -> Iterator[str]:
     url = f"{server}/{name}"
     from alembic import command
     from alembic.config import Config
+    from sqlalchemy.engine import make_url
 
     config = Config(str(BACKEND / "alembic.ini"))
     config.set_main_option("script_location", str(BACKEND / "alembic"))
     os.environ["GROUNDCHECK_DATABASE_URL"] = url
+    # The application role (created by migration 0002), subject to row-level security.
+    app_password = os.environ.get("GROUNDCHECK_APP_DB_PASSWORD", "groundcheck_app")
+    os.environ["GROUNDCHECK_APP_DATABASE_URL"] = (
+        make_url(url)
+        .set(username="groundcheck_app", password=app_password)
+        .render_as_string(hide_password=False)
+    )
     from groundcheck.config import get_settings
 
     get_settings.cache_clear()

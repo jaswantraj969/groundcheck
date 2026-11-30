@@ -102,7 +102,7 @@ def test_threshold_search_end_to_end_known_answer() -> None:
 
 
 def test_absence_statements() -> None:
-    from evals.selective import is_absence_only, is_absence_statement
+    from groundcheck.policy.absence import is_absence_only, is_absence_statement
 
     yes = [
         "There is no information about Raymond Sullivan in the passages.",

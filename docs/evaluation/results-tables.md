@@ -12,6 +12,7 @@ and not changed.
 | evals/results/final/test_ragtruth_verifiers.json | 61b4e8951a3b3924fd1893ac33247a4a28e1e546a85a66477155c16c272314e8 |
 | evals/results/verifiers_ragtruth_cal.json | 2bed42716a1fc07756ede14a23ebf46b620f3d7d104c58bd24daa84060202159 |
 | evals/results/final/integrity.json | f4c03b14edd8e2e7f3895814f7441eb90a5f84c02f6f9db69a1bc334aefbb4ab |
+| evals/frozen/final_thresholds.json | 6f9c87fb643f5397b0f7ce2a5359fe3a32fb7ef51229a8c04000f52bdf800718 |
 
 SQuAD 2.0 test: 2000 questions (998 answerable, 1002 unanswerable); generation failures 0; absence-only drafts (counted as abstentions) 11.
 

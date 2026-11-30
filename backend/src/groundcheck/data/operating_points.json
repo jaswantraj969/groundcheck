@@ -1,0 +1,71 @@
+{
+ "caveat": "may differ on your documents",
+ "default": "0.2",
+ "measured_on": "SQuAD 2.0 test",
+ "points": {
+  "0.1": {
+   "calibration_coverage": 0.1,
+   "calibration_error": 0.355,
+   "test_answered": 258,
+   "test_coverage": 0.129,
+   "test_coverage_ci95": [
+    0.10256226053639847,
+    0.15707844574780055
+   ],
+   "test_error": 0.2713178294573643,
+   "test_error_ci95": [
+    0.2180329072855005,
+    0.3299413083837323
+   ],
+   "test_n": 2000,
+   "test_wrong": 70,
+   "threshold": 7.843230247497559
+  },
+  "0.2": {
+   "calibration_coverage": 0.2,
+   "calibration_error": 0.4025,
+   "test_answered": 484,
+   "test_coverage": 0.242,
+   "test_coverage_ci95": [
+    0.21240350175262976,
+    0.27374708915428236
+   ],
+   "test_error": 0.3181818181818182,
+   "test_error_ci95": [
+    0.2768742449808931,
+    0.3617280193171878
+   ],
+   "test_n": 2000,
+   "test_wrong": 154,
+   "threshold": 6.921546936035156
+  },
+  "0.5": {
+   "calibration_coverage": 0.5,
+   "calibration_error": 0.474,
+   "test_answered": 1080,
+   "test_coverage": 0.54,
+   "test_coverage_ci95": [
+    0.49575411395366326,
+    0.5789238410681297
+   ],
+   "test_error": 0.4287037037037037,
+   "test_error_ci95": [
+    0.39895422969998173,
+    0.45884267776858834
+   ],
+   "test_n": 2000,
+   "test_wrong": 463,
+   "threshold": 4.525023460388184
+  }
+ },
+ "score": "rerank logit of the top retrieved passage (ms-marco-MiniLM-L6-v2)",
+ "sources": {
+  "evals/frozen/final_thresholds.json": "6f9c87fb643f5397b0f7ce2a5359fe3a32fb7ef51229a8c04000f52bdf800718",
+  "evals/results/final/integrity.json": "f4c03b14edd8e2e7f3895814f7441eb90a5f84c02f6f9db69a1bc334aefbb4ab",
+  "evals/results/final/test_ragtruth_verifiers.json": "61b4e8951a3b3924fd1893ac33247a4a28e1e546a85a66477155c16c272314e8",
+  "evals/results/final/test_squad_selective.json": "9b78f1593b7380d1e93d0c064389d698bd1f4f21ed26183585e05e3784fbe318",
+  "evals/results/final/test_squad_sensitivity_f1.json": "5a9646f30f3ffe62c53c254a428b010b99c4cec834487c81dd448168c0d8fb12",
+  "evals/results/verifiers_ragtruth_cal.json": "2bed42716a1fc07756ede14a23ebf46b620f3d7d104c58bd24daa84060202159"
+ },
+ "system": "G1"
+}

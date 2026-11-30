@@ -82,7 +82,7 @@ def main(argv: list[str] | None = None) -> int:
         tenant_name = f"eval-squad-{args.split}"
         tenant = session.scalar(select(Tenant).where(Tenant.name == tenant_name))
         if tenant is None:
-            tenant = Tenant(id=uuid.uuid4(), name=tenant_name, alpha=0.10)
+            tenant = Tenant(id=uuid.uuid4(), name=tenant_name)
             session.add(tenant)
             session.flush()
         chunks_by_title: dict[str, list[Any]] = {}

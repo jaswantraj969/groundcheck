@@ -36,6 +36,8 @@ case "${1:-}" in
   models) "$python" -m groundcheck.models.registry ;;
   data) "$python" -m evals.data.download ;;
   retrieval-eval) "$python" -m evals.runners.retrieval_squad "${@:2}" ;;
+  # All final tables and the application copies, from the committed result files (P9).
+  reproduce) "$python" -m evals.runners.results_tables ;;
   lint)
     (cd backend &&
       ../"$python" -m ruff check . ../evals ../scripts --config pyproject.toml &&

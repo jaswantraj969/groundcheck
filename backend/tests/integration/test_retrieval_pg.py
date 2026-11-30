@@ -13,7 +13,7 @@ pytestmark = pytest.mark.integration
 
 
 def make_tenant(session: Session, name: str) -> uuid.UUID:
-    tenant = Tenant(id=uuid.uuid4(), name=f"{name}-{uuid.uuid4().hex[:6]}", alpha=0.1)
+    tenant = Tenant(id=uuid.uuid4(), name=f"{name}-{uuid.uuid4().hex[:6]}")
     session.add(tenant)
     session.flush()
     return tenant.id

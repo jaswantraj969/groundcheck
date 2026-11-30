@@ -8,8 +8,9 @@ from typing import Any
 
 from evals.data.download import path_of
 from evals.data.squad import iter_questions
-from evals.selective import Record, is_absence_only, reader_agreement
+from evals.selective import Record, reader_agreement
 from evals.stages import check_split, read_rows, sealed_rows, stage_path
+from groundcheck.policy.absence import is_absence_only
 
 
 def _as_list(value: object, name: str) -> list[Any]:

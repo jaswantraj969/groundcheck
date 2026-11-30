@@ -46,6 +46,19 @@ def ingest_sections(
     )
     session.add(document)
     session.flush()  # the document row must exist before its chunks (foreign key)
+    add_chunks(session, document, sections, embedder, max_words)
+    return document
+
+
+def add_chunks(
+    session: Session,
+    document: Document,
+    sections: list[Section],
+    embedder: TextEmbedder,
+    max_words: int = 200,
+) -> int:
+    """Chunk, embed and store the sections of an existing document. Returns the chunk count."""
+    tenant_id, sha256 = document.tenant_id, document.sha256
     chunks = chunk_sections(sections, sha256, max_words=max_words)
     vectors: list[np.ndarray] = list(embedder.embed([c.text for c in chunks])) if chunks else []
     for chunk, vector in zip(chunks, vectors, strict=True):
@@ -64,7 +77,7 @@ def ingest_sections(
             )
         )
     session.flush()
-    return document
+    return len(chunks)
 
 
 def ingest_bytes(

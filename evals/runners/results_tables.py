@@ -5,6 +5,12 @@ verifier metrics) and writes docs/evaluation/results-tables.md. Nothing is recom
 here: every number is copied from a result file, rounded for display. The sha256 of every input
 file is written into the output so a reader can check which files it came from.
 
+It also writes the application's copies (backend/src/groundcheck/data/):
+- results_tables.json: the same tables, parsed from the Markdown just written (admin evaluation
+  page), so the two cannot differ;
+- operating_points.json: G1 at the frozen 10/20/50% thresholds with the coverage and error
+  measured on SQuAD 2.0 test and on calibration (the application's answer policy, ADR-0014).
+
 Coverage drift rule (stated in the output): a fixed-coverage point is marked "drifted" when its
 nominal target lies outside the 95% article-bootstrap interval of the realised test coverage.
 
@@ -27,8 +33,68 @@ INPUTS = {
     "ragtruth_test": FINAL / "test_ragtruth_verifiers.json",
     "ragtruth_cal": ROOT / "evals" / "results" / "verifiers_ragtruth_cal.json",
     "integrity": FINAL / "integrity.json",
+    "frozen": ROOT / "evals" / "frozen" / "final_thresholds.json",
 }
 OUT = ROOT / "docs" / "evaluation" / "results-tables.md"
+APP_DATA = ROOT / "backend" / "src" / "groundcheck" / "data"
+POLICY_SYSTEM = "G1"
+
+
+def to_sections(lines: list[str]) -> list[dict[str, Any]]:
+    """Parse the generated Markdown into sections of notes and tables (for the admin page)."""
+    sections: list[dict[str, Any]] = [{"title": "", "notes": [], "tables": []}]
+    rows: list[list[str]] = []
+
+    def cells(line: str) -> list[str]:
+        return [c.strip() for c in line.strip().strip("|").split("|")]
+
+    def flush() -> None:
+        if rows:
+            sections[-1]["tables"].append({"header": rows[0], "rows": rows[2:]})
+            rows.clear()
+
+    for line in lines:
+        if line.startswith("|"):
+            rows.append(cells(line))
+            continue
+        flush()
+        if line.startswith("## "):
+            sections.append({"title": line[3:], "notes": [], "tables": []})
+        elif line.strip() and not line.startswith("# "):
+            sections[-1]["notes"].append(line.strip())
+    flush()
+    return [s for s in sections if s["title"] or s["notes"] or s["tables"]]
+
+
+def operating_points(selective: dict[str, Any], frozen: dict[str, Any]) -> dict[str, Any]:
+    """G1 at its frozen fixed-coverage thresholds, with measured test and calibration numbers."""
+    system = next(s for s in selective["systems"] if s["name"] == POLICY_SYSTEM)
+    frozen_points = frozen["systems"][POLICY_SYSTEM]["fixed_coverage"]
+    points = {}
+    for level, p in system["fixed_coverage"].items():
+        f = frozen_points[level]
+        if f["threshold"] != p["threshold"]:
+            raise SystemExit(f"{POLICY_SYSTEM} {level}: test threshold differs from the frozen one")
+        points[level] = {
+            "threshold": f["threshold"],
+            "test_n": p["n"],
+            "test_answered": p["answered"],
+            "test_wrong": p["wrong"],
+            "test_coverage": p["coverage"],
+            "test_coverage_ci95": p["coverage_ci95_by_article"],
+            "test_error": p["selective_error"],
+            "test_error_ci95": p["error_ci95"],
+            "calibration_coverage": f["calibration_coverage"],
+            "calibration_error": f["calibration_error"],
+        }
+    return {
+        "system": POLICY_SYSTEM,
+        "score": "rerank logit of the top retrieved passage (ms-marco-MiniLM-L6-v2)",
+        "default": "0.2",
+        "measured_on": "SQuAD 2.0 test",
+        "caveat": "may differ on your documents",
+        "points": points,
+    }
 
 
 def pct(x: float | None, digits: int = 1) -> str:
@@ -242,6 +308,19 @@ def main() -> int:
     lines += table(["Verifier", "Task", "Claims", "ROC-AUC", "ECE", "F1"], rows)
     OUT.write_text("\n".join(lines).rstrip("\n") + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {OUT.relative_to(ROOT).as_posix()}")
+    sources = {
+        p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in INPUTS.values()
+    }
+    APP_DATA.mkdir(parents=True, exist_ok=True)
+    app_files = {
+        "results_tables.json": {"sources": sources, "sections": to_sections(lines)},
+        "operating_points.json": {"sources": sources} | operating_points(sel, data["frozen"]),
+    }
+    for name, payload in app_files.items():
+        text = json.dumps(payload, indent=1, sort_keys=True) + "\n"
+        (APP_DATA / name).write_text(text, encoding="utf-8", newline="\n")
+        print(f"wrote {(APP_DATA / name).relative_to(ROOT).as_posix()}")
     print("drift:", "; ".join(drift_notes) or "none")
     return 0
 
