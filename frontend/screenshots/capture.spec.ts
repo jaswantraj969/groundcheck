@@ -14,14 +14,14 @@ async function signIn(page: Page) {
 test('portfolio screenshots (demo corpus only)', async ({ page, request }) => {
   test.skip(!admin.email || !admin.password, 'set GROUNDCHECK_DEMO_ADMIN_EMAIL and _PASSWORD')
 
-  // Only the demo corpus in the workspace, and the default operating point.
+  // Only the demo corpus in the workspace, at the demo's operating point (50%, as seeded).
   const login = await request.post('/api/auth/login', { data: admin })
   const headers = { Authorization: `Bearer ${(await login.json()).token}` }
   const docs = (await (await request.get('/api/admin/documents', { headers })).json()) as { id: string; attribution: string }[]
   for (const d of docs.filter((d) => !d.attribution.startsWith('The Twelve-Factor App'))) {
     await request.delete(`/api/admin/documents/${d.id}`, { headers })
   }
-  await request.put('/api/admin/settings', { headers, data: { operating_point: '0.2' } })
+  await request.put('/api/admin/settings', { headers, data: { operating_point: '0.5' } })
 
   await signIn(page)
 

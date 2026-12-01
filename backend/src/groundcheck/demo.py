@@ -1,7 +1,8 @@
 """Demo corpus (D3, ADR-0015): The Twelve-Factor App, MIT, pinned commit, sha256-verified.
 
   python -m groundcheck.demo download   # fetch the 15 pages into data/demo/ (gitignored, R8)
-  python -m groundcheck.demo seed       # workspace "demo", its admin and member, the 15 pages
+  python -m groundcheck.demo seed       # workspace "demo" at the 50% operating point, its admin
+                                        # and member, the 15 pages
 
 Seeding reads the users' e-mails and passwords from the environment, never from arguments:
 GROUNDCHECK_DEMO_ADMIN_EMAIL, GROUNDCHECK_DEMO_ADMIN_PASSWORD, GROUNDCHECK_DEMO_MEMBER_EMAIL,
@@ -28,6 +29,10 @@ from groundcheck.db.models import AuditEntry, Tenant, User
 from groundcheck.db.session import session_scope
 
 WORKSPACE = "demo"
+# The demo workspace uses the frozen 50% operating point: on these pages the product default
+# (20%) goes on to generate for 1 of 11 covered questions, the 50% point for 7 of 11
+# (docs/progress/logs/demo-corpus-scores.txt). The product default stays 20% (ADR-0014).
+DEMO_OPERATING_POINT = "0.5"
 
 
 def manifest() -> dict[str, Any]:
@@ -91,9 +96,21 @@ def seed() -> int:
     with session_scope() as session:
         tenant = session.scalar(select(Tenant).where(Tenant.name == WORKSPACE))
         if tenant is None:
-            tenant = Tenant(id=uuid.uuid4(), name=WORKSPACE, operating_point="0.2")
+            tenant = Tenant(id=uuid.uuid4(), name=WORKSPACE, operating_point=DEMO_OPERATING_POINT)
             session.add(tenant)
             session.flush()
+        if tenant.operating_point != DEMO_OPERATING_POINT:
+            session.add(
+                AuditEntry(
+                    tenant_id=tenant.id,
+                    user_id=None,
+                    action="settings.operating_point",
+                    detail={"by": "demo seed", "before": tenant.operating_point,
+                            "after": DEMO_OPERATING_POINT},
+                    created_at=datetime.now(UTC),
+                )
+            )  # fmt: skip
+            tenant.operating_point = DEMO_OPERATING_POINT
         for email, password, role in users:
             if session.scalar(select(User).where(User.email == email.strip().lower())) is None:
                 session.add(auth.new_user(tenant.id, email, password, role))

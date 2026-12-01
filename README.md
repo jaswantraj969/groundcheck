@@ -42,10 +42,12 @@ bash scripts/tasks.sh seed-demo   # demo workspace, its admin and member from .e
 Open http://127.0.0.1:8180 and sign in with the demo admin or member from `.env`. The demo
 corpus is [The Twelve-Factor App](https://github.com/heroku/12factor) (MIT). Try "What is a
 backing service?" (answered with a citation) and "What is the capital of Australia?"
-(abstains). Note that on these pages the default operating point abstains on most covered
-questions too (1 of 11 author-drafted covered questions goes on to generation;
-[docs/progress/logs/demo-corpus-scores.txt](docs/progress/logs/demo-corpus-scores.txt)); an
-admin can choose the 50% point under Admin, Settings.
+(abstains). The demo workspace is seeded at the frozen 50% operating point, so its banner reads
+"54.0% answered, 42.9% of those wrong — measured on SQuAD 2.0 test; may differ on your
+documents". New workspaces start at the product default, the 20% point. The reason: on these
+pages the 20% point goes on to generation for 1 of 11 author-drafted covered questions and the
+50% point for 7 of 11
+([docs/progress/logs/demo-corpus-scores.txt](docs/progress/logs/demo-corpus-scores.txt)).
 
 Create `.env` before the first `stack-up` or `db-up`: the database passwords are fixed when its
 volume is first created.
@@ -148,6 +150,18 @@ The main ones, all recorded with their sources in [docs/limitations.md](docs/lim
   demo note in Quickstart).
 - Claim labels describe faithfulness to the cited passage, not correctness.
 - The prompt-injection test is small (20 author-drafted cases).
+
+## Future work
+
+- **Per-workspace recalibration from user feedback.** The operating points were frozen on SQuAD
+  2.0 and sit high for other documents: on the demo pages the 20% point goes on to generation
+  for 1 of 11 covered questions
+  ([docs/progress/logs/demo-corpus-scores.txt](docs/progress/logs/demo-corpus-scores.txt)).
+  The feedback the application already records per answer could, once enough of it is labelled,
+  set a workspace's threshold on its own documents, with the measured coverage and error shown
+  as they are now.
+- Evaluation on documents closer to real use, with independently labelled questions.
+- Answerability models that do not depend on SQuAD training data.
 
 ## Data and model licences
 

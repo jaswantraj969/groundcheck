@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.0.1 (2026-12-01)
+
+Changes after v1.0.0 (the v1.0.0 tag is unchanged). No threshold, rule or result changed.
+
+- The demo workspace is seeded at the frozen 50% operating point, with its measured SQuAD 2.0
+  banner ("54.0% answered, 42.9% of those wrong — measured on SQuAD 2.0 test; may differ on
+  your documents"); new workspaces still start at the product default, the 20% point. Reason: on
+  the demo pages the 20% point goes on to generation for 1 of 11 author-drafted covered
+  questions, the 50% point for 7 of 11 (docs/progress/logs/demo-corpus-scores.txt).
+- Screenshots retaken with the demo at the 50% point; captions, README quickstart and case
+  study updated.
+- README: future work, including per-workspace recalibration from user feedback.
+
 ## v1.0.0 (2026-12-01)
 
 First release. Research prototype evaluated on public datasets. Not validated for production

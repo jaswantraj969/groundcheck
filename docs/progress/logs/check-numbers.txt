@@ -1,9 +1,9 @@
-ok   README.md: 170 numbers checked
+ok   README.md: 182 numbers checked
 ok   docs/architecture.md: 8 numbers checked
-ok   docs/portfolio/case-study.md: 40 numbers checked
+ok   docs/portfolio/case-study.md: 45 numbers checked
 ok   docs/portfolio/summary.md: 11 numbers checked
 ok   docs/portfolio/upwork-entry.md: 14 numbers checked
-ok   docs/portfolio/screenshots/captions.md: 16 numbers checked
+ok   docs/portfolio/screenshots/captions.md: 22 numbers checked
 ok   title 65 characters (<= 70)
 ok   title length 65 stated in the entry
 ok   description 490 characters (<= 600)

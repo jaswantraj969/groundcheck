@@ -53,7 +53,8 @@ in source" or "not found in source", with the note that source support is not co
 On the demo documents the thresholds turned out to sit high: the default point goes on to
 generate for 1 of 11 covered, author-drafted questions, the 50% point for 7 of 11. This is
 recorded as a limitation rather than tuned away, because the thresholds were fixed before the
-test.
+test. The demo workspace therefore runs at the frozen 50% point, with its own measured banner
+(54.0% answered, 42.9% of those wrong on SQuAD 2.0 test); the product default stays at 20%.
 
 ## Security results
 
