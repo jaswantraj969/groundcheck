@@ -12,6 +12,8 @@ Changes after v1.0.0 (the v1.0.0 tag is unchanged). No threshold, rule or result
 - Screenshots retaken with the demo at the 50% point; captions, README quickstart and case
   study updated.
 - README: future work, including per-workspace recalibration from user feedback.
+- The repository link (https://github.com/jaswantraj969/groundcheck) in the README and the
+  Upwork entry, added at gate G2.
 
 ## v1.0.0 (2026-12-01)
 

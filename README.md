@@ -33,7 +33,10 @@ Requirements: Docker Desktop, and [Ollama](https://ollama.com) on the host with 
 pulled (`ollama pull llama3.2:3b`). On Windows use Git Bash, and keep the clone path short (see
 Development).
 
+Repository: https://github.com/jaswantraj969/groundcheck (private).
+
 ```bash
+git clone https://github.com/jaswantraj969/groundcheck.git && cd groundcheck
 cp .env.example .env              # then replace every value marked change-me
 bash scripts/tasks.sh stack-up    # builds the images, downloads the models, migrates the database
 bash scripts/tasks.sh seed-demo   # demo workspace, its admin and member from .env, the demo pages

@@ -23,8 +23,8 @@ validated for production use.
 4. React
 5. Retrieval Augmented Generation
 
-**Repository link:** REPOSITORY-URL-PENDING-G2 (the private repository URL is added at gate G2;
-nothing is published before G3)
+**Repository link:** https://github.com/jaswantraj969/groundcheck (private; added at gate G2.
+Nothing is published before G3.)
 
 **First media item and thumbnail:** evals/results/final/figures/test_frontier.png
 
