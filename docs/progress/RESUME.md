@@ -4,10 +4,10 @@ Any new session reads this file, then [PROGRESS.md](PROGRESS.md) and [TASKS.md](
 
 | Item | Value |
 |---|---|
-| Current phase | G2 in progress, STOPPED: gh cannot find jaswantraj969/groundcheck (docs/progress/logs/release-g2-check.txt). Demo-at-50% change committed (31c0720), CI mirror 0 failures; v1.0.1 not tagged yet |
-| Last verified commit | 31c0720 (CI_LOCAL_EXIT=0); v1.0.0 tag unchanged on 1c2286e |
-| Running now | compose stack may be up (`bash scripts/tasks.sh stack-down`); Ollama started on the host |
-| Next | Owner confirms the repository (name/account) or creates it; then gh repo view (PRIVATE, empty), add origin, URL in README and Upwork entry, tag v1.0.1, push main and tags (no force), watch CI (at most 3 fixes), record the run in docs/progress/logs/release-ci-github.txt |
+| Current phase | G2 done: pushed main, v1.0.0, v1.0.1 to the private repository; GitHub CI success. Next gate: G3 (Upwork), only when the owner says "publish GroundCheck to Upwork" |
+| Last verified commit | v1.0.1 (496e2b7); GitHub CI run 46595783565 success on c4ba6b5 |
+| Running now | nothing (the local compose stack may be up: bash scripts/tasks.sh stack-down) |
+| Next | Wait for the owner. G3 rules: visible browser with a dedicated profile outside the repo, the owner logs in, fill docs/portfolio/upwork-entry.md, frontier image first, publish only after the owner types "publish" |
 
 Owner instructions (2026-12-01): stop at G2 and wait for the private repo URL; never guess a
 URL. G3 (Upwork) only when the owner says "publish GroundCheck to Upwork". Demo credentials are

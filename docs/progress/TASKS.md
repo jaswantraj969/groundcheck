@@ -7,7 +7,7 @@ VERIFIED needs a log or result file as evidence.
 
 | ID | Criterion | Status | Evidence |
 |---|---|---|---|
-| A1 | Repo, CI, RESUME/PROGRESS/TASKS/ADRs in place | IMPLEMENTED BUT UNVERIFIED (local CI mirror passes; GitHub CI runs only after G2) | docs/progress/logs/ci-local.txt (CI_LOCAL_EXIT=0), .github/workflows/ci.yml, docs/adr/ (15 ADRs) |
+| A1 | Repo, CI, RESUME/PROGRESS/TASKS/ADRs in place | VERIFIED | GitHub CI success: https://github.com/jaswantraj969/groundcheck/actions/runs/46595783565 (docs/progress/logs/release-ci-github.txt); docs/progress/logs/ci-local.txt; docs/adr/ |
 | A2 | Licences and sources of all data and models verified and documented | VERIFIED | docs/datasets.md, docs/models.md (pinned revisions and sha256), docs/progress/logs/sources-check.txt, docs/progress/logs/prepush-audit.txt (check 5) |
 | A3 | Splits fixed, cross-split duplicates checked before any test read | VERIFIED | evals/splits/, docs/progress/logs/cross-split-duplicates.txt (commit d161a8a) |
 | A4 | Hybrid retrieval with recall@k and MRR reported (calibration split) | VERIFIED | evals/results/retrieval_squad_calibration.json (n=1000, commit 08a1273) |
@@ -24,7 +24,7 @@ VERIFIED needs a log or result file as evidence.
 | A15 | Docker Compose up from a fresh clone, Playwright e2e test passing | VERIFIED | docs/progress/logs/fresh-clone-check.txt (FAILED_STEPS=0: stack-up, seed-demo, e2e, unit and integration tests in a fresh clone), docs/progress/logs/e2e-playwright.txt |
 | A16 | Security review, audits and gitleaks clean or risk accepted with reasons | VERIFIED | docs/security-review.md, docs/progress/logs/pip-audit.txt, npm-audit.txt, gitleaks.txt |
 | A17 | README, limitations, architecture, portfolio texts; every number traced to a file | VERIFIED | README.md, docs/limitations.md, docs/architecture.md, docs/portfolio/; docs/progress/logs/check-numbers.txt (NUMBERS_CHECK=PASS) |
-| A18 | Pre-push audit clean, fresh clone passing, v1.0.0 tag on a verified commit; GitHub CI passing after G2 | READY FOR RELEASE (GitHub CI only after G2) | docs/progress/logs/prepush-audit.txt (PREPUSH_AUDIT=PASS), docs/progress/logs/fresh-clone-check.txt (FAILED_STEPS=0), docs/progress/logs/ci-local.txt (CI_LOCAL_EXIT=0), tag v1.0.0, docs/progress/logs/release-tag.txt |
+| A18 | Pre-push audit clean, fresh clone passing, v1.0.0 tag on a verified commit; GitHub CI passing after G2 | VERIFIED | docs/progress/logs/prepush-audit.txt, fresh-clone-check.txt, ci-local.txt, release-tag.txt; GitHub CI success (docs/progress/logs/release-ci-github.txt) |
 
 ## Phase tasks
 

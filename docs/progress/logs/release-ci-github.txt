@@ -1,0 +1,7 @@
+GitHub CI after gate G2, recorded 2026-12-01
+repository: https://github.com/jaswantraj969/groundcheck (visibility PRIVATE, checked with gh repo view before and after the push)
+pushed without force: main (c4ba6b5d226bf86ea3b23fbed275ef650f0d5849), tags v1.0.0 (-> 1c2286e5815a367b2bc6c7ef3e09492e8314a37d) and v1.0.1 (-> 496e2b72798f5003ebaf86331a92da7b469d0491)
+workflow: ci (.github/workflows/ci.yml), event push, head c4ba6b5d226bf86ea3b23fbed275ef650f0d5849
+run: https://github.com/jaswantraj969/groundcheck/actions/runs/46595783565
+conclusion: success (jobs: backend success, frontend success, secrets success); first attempt, 0 fixes
+annotation (warning, not a failure): actions/checkout at the pinned commit targets Node.js 20, which GitHub runs on Node.js 24 (deprecation notice)

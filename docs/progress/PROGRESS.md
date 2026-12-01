@@ -154,3 +154,9 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
 
 - Pre-push audit, fresh-clone check and local CI mirror on the release commit; tag v1.0.0;
   CHANGELOG.md and docs/progress/final-report.md. STOPPED at G2.
+
+## 2026-12-01 — G2 push
+
+- Repository https://github.com/jaswantraj969/groundcheck verified PRIVATE and empty; main and
+  tags v1.0.0, v1.0.1 pushed without force. GitHub CI success on the first run
+  (docs/progress/logs/release-ci-github.txt). Demo workspace at the 50% point (v1.0.1).
