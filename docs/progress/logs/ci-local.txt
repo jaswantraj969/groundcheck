@@ -2,7 +2,7 @@
 === lint
 $ bash scripts/tasks.sh lint
 All checks passed!
-133 files already formatted
+134 files already formatted
 STEP_EXIT[lint]=0
 
 === typecheck
@@ -13,8 +13,8 @@ STEP_EXIT[typecheck]=0
 === tests
 $ bash scripts/tasks.sh test
 ........................................................................ [ 54%]
-...........................................................              [100%]
-131 passed, 19 deselected in 11.52s
+............................................................             [100%]
+132 passed, 19 deselected in 7.33s
 
 > groundcheck-frontend@0.1.0 test
 > vitest run
@@ -25,15 +25,15 @@ $ bash scripts/tasks.sh test
 
  Test Files  2 passed (2)
       Tests  6 passed (6)
-   Start at  01:48:12
-   Duration  4.26s (environment 72%, setup 13%, tests 9%, import 4%, transform 1%)
+   Start at  11:47:35
+   Duration  3.35s (environment 67%, tests 13%, setup 12%, import 7%, transform 1%, worker 1%)
 
 STEP_EXIT[tests]=0
 
 === tests-integration
 $ bash scripts/tasks.sh test-integration
 ..............                                                           [100%]
-14 passed, 136 deselected in 22.89s
+14 passed, 137 deselected in 18.12s
 STEP_EXIT[tests-integration]=0
 
 === attribution
@@ -43,12 +43,12 @@ STEP_EXIT[attribution]=0
 
 === numbers-traced
 $ bash scripts/tasks.sh check-numbers
-ok   README.md: 170 numbers checked
+ok   README.md: 182 numbers checked
 ok   docs/architecture.md: 8 numbers checked
-ok   docs/portfolio/case-study.md: 40 numbers checked
+ok   docs/portfolio/case-study.md: 45 numbers checked
 ok   docs/portfolio/summary.md: 11 numbers checked
 ok   docs/portfolio/upwork-entry.md: 14 numbers checked
-ok   docs/portfolio/screenshots/captions.md: 16 numbers checked
+ok   docs/portfolio/screenshots/captions.md: 22 numbers checked
 ok   title 65 characters (<= 70)
 ok   title length 65 stated in the entry
 ok   description 490 characters (<= 600)
@@ -90,15 +90,15 @@ dist/index.html                   0.39 kB │ gzip:  0.26 kB
 dist/assets/index-oppNhzQK.css    9.46 kB │ gzip:  2.83 kB
 dist/assets/index-BwiyDBhY.js   329.04 kB │ gzip: 98.74 kB
 
-[32m✓ built in 318ms[39m
+[32m✓ built in 397ms[39m
 STEP_EXIT[npm-build]=0
 
 === gitleaks-full-history
 $ /c/Users/jknm6/.cache/pre-commit/repomsx10mrf/golangenv-default/bin/gitleaks.exe detect --source . --no-banner --redact --log-opts=--all
-[90m1:48AM[0m [32mINF[0m 63 commits scanned.
-[90m1:48AM[0m [32mINF[0m scan completed in 411ms
-[90m1:48AM[0m [32mINF[0m no leaks found
+[90m11:48AM[0m [32mINF[0m 65 commits scanned.
+[90m11:48AM[0m [32mINF[0m scan completed in 317ms
+[90m11:48AM[0m [32mINF[0m no leaks found
 STEP_EXIT[gitleaks-full-history]=0
 
 CI_LOCAL_EXIT=0
-COMMIT=1c2286e5815a367b2bc6c7ef3e09492e8314a37d
+COMMIT=31c072091102417f197ec44fec12a68dd85befd0
