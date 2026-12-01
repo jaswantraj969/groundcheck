@@ -14,7 +14,7 @@ STEP_EXIT[typecheck]=0
 $ bash scripts/tasks.sh test
 ........................................................................ [ 54%]
 ............................................................             [100%]
-132 passed, 19 deselected in 7.33s
+132 passed, 19 deselected in 9.18s
 
 > groundcheck-frontend@0.1.0 test
 > vitest run
@@ -25,15 +25,15 @@ $ bash scripts/tasks.sh test
 
  Test Files  2 passed (2)
       Tests  6 passed (6)
-   Start at  11:47:35
-   Duration  3.35s (environment 67%, tests 13%, setup 12%, import 7%, transform 1%, worker 1%)
+   Start at  12:10:23
+   Duration  4.28s (environment 67%, setup 15%, tests 9%, import 8%, transform 1%)
 
 STEP_EXIT[tests]=0
 
 === tests-integration
 $ bash scripts/tasks.sh test-integration
 ..............                                                           [100%]
-14 passed, 137 deselected in 18.12s
+14 passed, 137 deselected in 18.09s
 STEP_EXIT[tests-integration]=0
 
 === attribution
@@ -90,15 +90,15 @@ dist/index.html                   0.39 kB │ gzip:  0.26 kB
 dist/assets/index-oppNhzQK.css    9.46 kB │ gzip:  2.83 kB
 dist/assets/index-BwiyDBhY.js   329.04 kB │ gzip: 98.74 kB
 
-[32m✓ built in 397ms[39m
+[32m✓ built in 331ms[39m
 STEP_EXIT[npm-build]=0
 
 === gitleaks-full-history
 $ /c/Users/jknm6/.cache/pre-commit/repomsx10mrf/golangenv-default/bin/gitleaks.exe detect --source . --no-banner --redact --log-opts=--all
-[90m11:48AM[0m [32mINF[0m 65 commits scanned.
-[90m11:48AM[0m [32mINF[0m scan completed in 317ms
-[90m11:48AM[0m [32mINF[0m no leaks found
+[90m12:10PM[0m [32mINF[0m 69 commits scanned.
+[90m12:10PM[0m [32mINF[0m scan completed in 259ms
+[90m12:10PM[0m [32mINF[0m no leaks found
 STEP_EXIT[gitleaks-full-history]=0
 
 CI_LOCAL_EXIT=0
-COMMIT=31c072091102417f197ec44fec12a68dd85befd0
+COMMIT=496e2b72798f5003ebaf86331a92da7b469d0491

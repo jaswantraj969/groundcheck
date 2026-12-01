@@ -5,3 +5,8 @@ pre-push audit at commit 1c2286e5815a367b2bc6c7ef3e09492e8314a37d
 fresh clone source commit 1c2286e5815a367b2bc6c7ef3e09492e8314a37d
 ci mirror COMMIT=1c2286e5815a367b2bc6c7ef3e09492e8314a37d
 commits after the tag add logs only; nothing pushed: 0 remotes configured
+
+release tag v1.0.1, 2026-12-01T07:11:03Z
+tag v1.0.1 (annotated, tag object be0e6b3f80a7226401cab573c5e5dc8dc405b962) -> commit 496e2b72798f5003ebaf86331a92da7b469d0491; tagger jaswantraj969 <jaswantraj969@gmail.com>, 2026-12-01T12:11:03+05:00
+checks on that commit: CI_LOCAL_EXIT=0, NUMBERS_CHECK=PASS; ci mirror COMMIT=496e2b72798f5003ebaf86331a92da7b469d0491
+v1.0.0 unchanged -> 1c2286e5815a367b2bc6c7ef3e09492e8314a37d
