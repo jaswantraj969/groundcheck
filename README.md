@@ -33,7 +33,7 @@ Requirements: Docker Desktop, and [Ollama](https://ollama.com) on the host with 
 pulled (`ollama pull llama3.2:3b`). On Windows use Git Bash, and keep the clone path short (see
 Development).
 
-Repository: https://github.com/jaswantraj969/groundcheck (private).
+Repository: https://github.com/jaswantraj969/groundcheck
 
 ```bash
 git clone https://github.com/jaswantraj969/groundcheck.git && cd groundcheck
