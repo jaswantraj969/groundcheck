@@ -160,3 +160,8 @@ Newest entries at the bottom. Dates are local (UTC+05:00).
 - Repository https://github.com/jaswantraj969/groundcheck verified PRIVATE and empty; main and
   tags v1.0.0, v1.0.1 pushed without force. GitHub CI success on the first run
   (docs/progress/logs/release-ci-github.txt). Demo workspace at the 50% point (v1.0.1).
+
+## 2026-12-01 — G3
+
+- GroundCheck published to the Upwork portfolio (by the owner, from the owner's own browser;
+  confirmed by the owner on the profile).

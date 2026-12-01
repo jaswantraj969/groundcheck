@@ -62,4 +62,6 @@ VERIFIED needs a log or result file as evidence.
 | P9 | README results, limitations, supervisor report | VERIFIED | README.md, docs/limitations.md, docs/progress/reports/phase-9-test-results.md |
 | P10 | Security review, audits, gitleaks, leak matrix, injection evaluation | VERIFIED | docs/progress/reports/phase-10-security.md |
 | P11 | Documentation, portfolio texts, screenshots, number check | VERIFIED | docs/progress/reports/phase-11-docs.md |
-| P12 | Pre-push audit, fresh-clone check, local CI mirror, v1.0.0 tag, CHANGELOG, final report | READY FOR RELEASE (stopped at G2) | docs/progress/final-report.md, docs/progress/logs/release-tag.txt |
+| P12 | Pre-push audit, fresh-clone check, local CI mirror, v1.0.0 tag, CHANGELOG, final report | VERIFIED | docs/progress/final-report.md, docs/progress/logs/release-tag.txt |
+| G2 | Push to the private repository, GitHub CI | VERIFIED (2026-12-01) | docs/progress/logs/release-ci-github.txt |
+| G3 | Upwork portfolio | VERIFIED by the owner (2026-12-01): published to the Upwork portfolio, by the owner from the owner's own browser | owner confirmation, docs/progress/PROGRESS.md |

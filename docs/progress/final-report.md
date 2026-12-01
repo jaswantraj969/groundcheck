@@ -1,8 +1,9 @@
-# GroundCheck: final report (v1.0.0)
+# GroundCheck: final report (v1.0.0, v1.0.1)
 
-Prepared for the project supervisor on 2026-12-01. **Status: READY FOR RELEASE, stopped at owner
-gate G2.** Nothing has been pushed or published. Every number below is copied from a file in this
-repository, and the file is named next to it.
+Prepared for the project supervisor on 2026-12-01. **Status: all owner gates complete (G1, G2,
+G3).** The repository is public at https://github.com/jaswantraj969/groundcheck, and GroundCheck
+was published to the Upwork portfolio on 2026-12-01. Every number below is copied from a file in
+this repository, and the file is named next to it.
 
 Research prototype evaluated on public datasets. Not validated for production use.
 
@@ -29,7 +30,7 @@ found in its source.
 
 | ID | Status | Evidence |
 |---|---|---|
-| A1 Repo, CI, progress files, ADRs | IMPLEMENTED BUT UNVERIFIED: GitHub CI runs only after G2 | docs/progress/logs/ci-local.txt, docs/adr/ |
+| A1 Repo, CI, progress files, ADRs | VERIFIED | docs/progress/logs/release-ci-github.txt (GitHub CI success), docs/adr/ |
 | A2 Licences and sources | VERIFIED | docs/datasets.md, docs/models.md, docs/progress/logs/prepush-audit.txt |
 | A3 Splits and duplicate check before the test read | VERIFIED | docs/progress/logs/cross-split-duplicates.txt |
 | A4 Retrieval metrics (calibration) | VERIFIED | evals/results/retrieval_squad_calibration.json |
@@ -46,7 +47,7 @@ found in its source.
 | A15 Fresh clone and e2e | VERIFIED | docs/progress/logs/fresh-clone-check.txt |
 | A16 Security review and audits | VERIFIED | docs/security-review.md |
 | A17 Docs and portfolio, numbers traced | VERIFIED | docs/progress/logs/check-numbers.txt |
-| A18 Pre-push audit, fresh clone, v1.0.0 tag; GitHub CI after G2 | READY FOR RELEASE | docs/progress/logs/prepush-audit.txt, docs/progress/logs/release-tag.txt |
+| A18 Pre-push audit, fresh clone, v1.0.0 tag; GitHub CI after G2 | VERIFIED | docs/progress/logs/prepush-audit.txt, docs/progress/logs/release-tag.txt, docs/progress/logs/release-ci-github.txt |
 
 ## Release checks (P12)
 
@@ -90,13 +91,14 @@ docs/progress/reports/:
 - phase-10-security;
 - phase-11-docs.
 
-## Next: gate G2
+## Owner gates
 
-The owner creates an empty private GitHub repository and gives its URL. Then:
-1. check with `gh repo view` that the repository is private and empty;
-2. add it as origin;
-3. push main and v1.0.0, with no force;
-4. watch CI, fixing it at most 3 times with normal commits;
-5. record the CI run URL in docs/progress/logs/release-ci-github.txt.
+| Gate | Date | Status | Evidence |
+|---|---|---|---|
+| G1, final test read | 2026-11-30 | complete | docs/progress/logs/run-final-test-20261130T121906Z.log, docs/progress/logs/final-integrity.txt |
+| G2, push | 2026-12-01 | complete: main, v1.0.0 and v1.0.1 pushed without force to a private repository (verified private and empty first); GitHub CI passed on the first run | docs/progress/logs/release-ci-github.txt |
+| G3, Upwork | 2026-12-01 | complete: published to the Upwork portfolio by the owner, from the owner's own browser, using docs/portfolio/upwork-entry.md | owner confirmation, 2026-12-01 (docs/progress/PROGRESS.md) |
 
-The Upwork entry's repository link is filled in at that point. Nothing is published before G3.
+After G2 the owner made the repository public, and the README and Upwork entry link to
+https://github.com/jaswantraj969/groundcheck. The demo workspace runs at the frozen 50%
+operating point since v1.0.1; the product default stays at 20% (CHANGELOG.md).

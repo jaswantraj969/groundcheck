@@ -4,10 +4,10 @@ Any new session reads this file, then [PROGRESS.md](PROGRESS.md) and [TASKS.md](
 
 | Item | Value |
 |---|---|
-| Current phase | G2 done: pushed main, v1.0.0, v1.0.1 to the private repository; GitHub CI success. Next gate: G3 (Upwork), only when the owner says "publish GroundCheck to Upwork" |
-| Last verified commit | v1.0.1 (496e2b7); GitHub CI run 46595783565 success on c4ba6b5 |
+| Current phase | All owner gates complete (G1 2026-11-30, G2 and G3 2026-12-01). GroundCheck published to the Upwork portfolio on 2026-12-01 |
+| Last verified commit | see `git log -1`; tags v1.0.0 (1c2286e) and v1.0.1 (496e2b7); repository public at https://github.com/jaswantraj969/groundcheck |
 | Running now | nothing (the local compose stack may be up: bash scripts/tasks.sh stack-down) |
-| Next | Wait for the owner. G3 rules: visible browser with a dedicated profile outside the repo, the owner logs in, fill docs/portfolio/upwork-entry.md, frontier image first, publish only after the owner types "publish" |
+| Next | Nothing scheduled; wait for the owner |
 
 Owner instructions (2026-12-01): stop at G2 and wait for the private repo URL; never guess a
 URL. G3 (Upwork) only when the owner says "publish GroundCheck to Upwork". Demo credentials are
